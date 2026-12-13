@@ -41,7 +41,7 @@ main 未见 AT 文件、FMLAT 声明、ASM 转换器、Mixin 配置或 coremod �
 | entity/tier5/EntityEnderDragon.java | 1,952 | EntityFriendlyCreature，含 IEntityMultiPart。核对 getParts、attackEntityFromPart、PhaseManager、飞行及 DragonPhase、CarryingCrystal、ID 重载 |
 | entity/tier6/EntityWitherStorm.java | 1,650 | EntityFriendlyCreature，含 IMusicInteractable。核对 Growth、NoCommandBlock、阶段、头部、两种触手、骷髅弹、移动控制和死亡清理 |
 
-[存储表](audit/storage.tsv)覆盖 42 个文件中 102 个同步键创建点和全树 399 处按方法名匹配的 NBT 访问候选。动态键标为 dynamic。未把 getter 次数当作独立键数。另列[游戏规则](audit/rules.tsv)，包括 friendlyFire、disableExpItemDrops、disableCorpses，旧版加入世界时按需创建。
+[存储表](audit/storage.tsv)覆盖 42 个文件中 102 个同步键创建点和全树 399 处按方法名匹配的 NBT 访问候选。动态键标为 dynamic。未把 getter 次数当作独立键数。另列[游戏规则](audit/rules.tsv)，以 1 起算的行号和字节列区分同一行多次调用，包括 friendlyFire、disableExpItemDrops、disableCorpses，旧版加入世界时按需创建。
 
 父类读写见 347–478 行。OwnerUUID 为字符串并兼容 Owner，读取优先 Level 再回退 TotalEXP，写入 TotalEXP。保留 CurrentBook 列表、PolymorpherData、七个属性缩写、英雄与计时字段、GPX/GPY/GPZ 守卫坐标。Nexudium 以队伍 UUID 为动态根键，含 leader 与 hasHealthBoostI。跨维度及重载时同时核对 MobChunkLoader 的实体票据、强载列表和移除清理。未承诺旧档直接升级。
 

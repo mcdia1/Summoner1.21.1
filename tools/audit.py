@@ -146,7 +146,7 @@ def scan_java(root, files):
                 if name == "createKey" and field(n, "object") == "EntityDataManager":
                     storage.append((path, line, owner, "sync", name, field(n.parent, "name"), value(args[-1])))
                 if args and field(n, "object").endswith("getGameRules()"):
-                    rules.append((path, line, method, name, value(args[0])))
+                    rules.append((path, line, n.start_point.column + 1, method, name, value(args[0])))
                 elif args and NBT.fullmatch(name):
                     key = value(args[0]) if args[0].type == "string_literal" else "dynamic"
                     storage.append((path, line, owner, method, name, key, field(n, "object")[:64]))
@@ -179,7 +179,7 @@ def scan_java(root, files):
     write("imports", "source line import", imports)
     write("external", "source line type method librarySymbol member", calls)
     write("events", "source line type annotation target parameters", events)
-    write("rules", "source line method operation key", rules)
+    write("rules", "source line column method operation key", rules)
     write("storage", "source line type method operation keyOrField receiverOrSerializer", storage)
     write("references", "source target lines", refs)
     print("files, lines, declarations, edges:", len(files), sum(s[0] for s in stats.values()),
