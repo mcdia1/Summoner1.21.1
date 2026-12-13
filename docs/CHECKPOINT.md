@@ -4,3 +4,4 @@
 - A0 已审计，A1 注册层在执行首次编译。委托方已允许源码编译。继续禁止打包模组和启动游戏，资源等上传后处理。旧版静态检查记录仅适用于上一轮。
 - A2 第一批 PORT_DONE_UNVERIFIED。EngenderTeam 与 Nexudium 实现队伍索引、主世界 SavedData 和 NBT 双长整型 UUID 兼容，加入单元测试源码。按要求先上传再编译。
 - 下一批接入登录同步和断线清理，再核对旧版压缩 NBT 导入。上游 MAC 2.5 的版本证据为 Mrbt0907/Minecraft-Adventures-Core 的 cc6e470bac91a76fd1677b10a67526db1dc1cad4。未复制旧库代码或资源。
+- 第一批队伍持久化已保存为 3625609。第二批 PORT_DONE_UNVERIFIED，接入只发往客户端的 NexudiumSync、服务端登录与启动事件、客户端原子替换和断线清理。下一步编译、核验分页传输和存档测试。

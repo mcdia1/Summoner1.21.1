@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender;
 
+import io.github.mcdia1.engender.nexudium.NexudiumSync;
 import io.github.mcdia1.engender.registry.EngenderGameRules;
 import io.github.mcdia1.engender.registry.EngenderRegistries;
 import net.neoforged.bus.api.IEventBus;
@@ -12,5 +13,6 @@ public final class EngenderMod {
     public EngenderMod(IEventBus modBus) {
         EngenderRegistries.register(modBus);
         modBus.addListener(EngenderGameRules::onCommonSetup);
+        modBus.addListener(NexudiumSync::register);
     }
 }
