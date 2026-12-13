@@ -1,6 +1,6 @@
 # Engender 移植工作区
 
-目标为 Minecraft 1.21.1、NeoForge 21.1.x 和 Java 21，保留模组 ID `ageofminecraft`。已完成 A0 静态审计，A1 注册骨架尚未编译。目前没有可运行版本。每轮从[检查点](docs/CHECKPOINT.md)继续。
+目标为 Minecraft 1.21.1、NeoForge 21.1.x 和 Java 21，保留模组 ID `ageofminecraft`。A1 注册层与 A2 已接入的队伍、同步、对话、音乐、向量模块已通过源码编译，21 项单元测试通过。实体和主要玩法仍待迁移，暂无可运行版本。每轮从[检查点](docs/CHECKPOINT.md)继续。
 
 * [基线与分支选择](docs/BASELINE.md)
 * [源码和注册清单](docs/SOURCE_INVENTORY.md)

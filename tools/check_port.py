@@ -94,4 +94,4 @@ def check_baseline():
 if __name__ == "__main__":
     check_baseline()
     check_sources(check_metadata())
-    print("A1 static checks passed. Compilation and runtime are untested.")
+    print("Static checks passed. This command does not compile or run the game.")
