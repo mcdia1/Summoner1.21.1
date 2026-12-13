@@ -1,8 +1,8 @@
 # Checkpoint
 
-- 上游 main 固定在 5972042a900176ce118993269e047df818faf03a，分支比较见 [基线](BASELINE.md)。
-- 目标 main 起点 2821a00a614fa59704e53ed48d075e0adc9092a0。当前快照提交以 git log -1 为准。
-- A0 已完成静态盘点。基线与依赖报告提交 20d18494dabdab502dd6aff5c68ef72fac4a089b。已解析 425 个源文件和 850 个资源条目，见 [源码清单](SOURCE_INVENTORY.md)，尚无已迁移的玩法类。
-- 未执行编译、打包或启动，无退出码或编译诊断。初始环境为 OpenJDK 21.0.13，约 7.5 GiB 可用。
-- MAC 协议细节、授权条件待核对。原美术、音频与数据未导入，WAITING_RESOURCE。
-- A0 快照 2e339816cdac37c53afe32866557d50d717cf6e8。A1 IN_PROGRESS，已加入 [构建配置与元数据](BUILD_REPORT.md)。下一步建立 Java 入口、事件与注册表。
+- 原始分支 main，提交 5972042a900176ce118993269e047df818faf03a，见[分支与权利范围](BASELINE.md)。
+- 工作仓库 mcdia1/Summoner1.21.1，分支 main。初始 2821a00，依赖 20d1849，静态清单 2e33981，构建配置 9fef1fe02171efa5c386644958aec195f3c3e935。当前快照用 git log -1 查看。
+- A0 完成静态盘点。A1 已编写 [Java 入口和注册骨架](MIGRATION_REPORT.md)，PORT_DONE_UNVERIFIED。78 个声音事件、7 个自定义属性、3 条游戏规则均只覆盖注册层。实体、物品、方块和 GUI 尚待实现。
+- OpenJDK 21.0.13，初始剩余磁盘约 7.5 GiB。没有运行编译、打包和游戏启动命令，无退出码或编译诊断。保持此限制，见[验证记录](BUILD_REPORT.md)。
+- 已知差异包括游戏规则注册时机、资源 ID 大小写与属性命名空间。原资源 WAITING_RESOURCE，[缺口表](audit/unmatched.tsv)列出 47 个未匹配路径。授权已由委托方确认，衍生实现的具体分发条件待补。
+- 下一步复核 A1 静态一致性。后续批次 A2 从 [MAC 接口](DEPENDENCY_REPORT.md) 开始，优先核实 NexudiumServer、NetworkReciever、FileUtil 对应的存档与同步协议。未证实的外部语义继续标记 BLOCKED。

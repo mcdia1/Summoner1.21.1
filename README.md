@@ -4,6 +4,7 @@
 
 * [基线与分支选择](docs/BASELINE.md)
 * [源码和注册清单](docs/SOURCE_INVENTORY.md)
+* [已迁移内容和待办](docs/MIGRATION_REPORT.md)
 * [资源清单与缺口](docs/RESOURCE_MANIFEST.md)
 * [版本与验证范围](docs/BUILD_REPORT.md)
 * [旧版依赖与替代方案](docs/DEPENDENCY_REPORT.md)
