@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender;
 
+import io.github.mcdia1.engender.dialogue.Dialogue;
 import io.github.mcdia1.engender.nexudium.NexudiumSync;
 import io.github.mcdia1.engender.registry.EngenderGameRules;
 import io.github.mcdia1.engender.registry.EngenderRegistries;
@@ -14,5 +15,6 @@ public final class EngenderMod {
         EngenderRegistries.register(modBus);
         modBus.addListener(EngenderGameRules::onCommonSetup);
         modBus.addListener(NexudiumSync::register);
+        modBus.addListener(Dialogue::register);
     }
 }

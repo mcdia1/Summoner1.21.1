@@ -6,3 +6,4 @@
 - 下一批接入登录同步和断线清理，再核对旧版压缩 NBT 导入。上游 MAC 2.5 的版本证据为 Mrbt0907/Minecraft-Adventures-Core 的 cc6e470bac91a76fd1677b10a67526db1dc1cad4。未复制旧库代码或资源。
 - 第一批队伍持久化已保存为 3625609。第二批 PORT_DONE_UNVERIFIED，接入只发往客户端的 NexudiumSync、服务端登录与启动事件、客户端原子替换和断线清理。下一步编译、核验分页传输和存档测试。
 - 第二批 e339556 已推送。JDK 21.0.13.1 下主源码 compileJava 通过，测试源码因缺少 Minecraft 与 Netty 类路径失败。第三批为测试源集接入 ModDevGradle 依赖和旧版 engender/nexudium.dat 只读导入，待重跑。
+- 第三批 f5780c2 执行 clean compileJava test 成功，11 项测试全通过。第四批 PORT_DONE_UNVERIFIED，新增本模组使用的定向对话、翻译键与客户端 HUD 队列，资源仍待上传。下一步核实新代码编译与对话测试。
