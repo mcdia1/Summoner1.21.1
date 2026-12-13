@@ -27,3 +27,7 @@
 | MACCore / SubDialogueMessage | EntityDarkness 中仅见导入 | 无调用证据，避免臆造功能 |
 
 A2 需补齐上游对应 MAC 版本的接口约定及许可。行为未确认项维持 BLOCKED，不以同名实现或固定返回值替代。
+
+## 可追溯位置
+
+[逐行导入](audit/imports.tsv)含 48 个 MAC 导入。[外部符号](audit/external.tsv)另列限定名访问、Baubles、网络发送和 Forge 反射。原始 TranslateUtil 调用有 41 处 getTranslationKey、35 处 translateServer，其中两行各含一次条件分支的两个 translateServer 表达式。反射包括 8 次 MAC 读写与 4 次 Forge findField。

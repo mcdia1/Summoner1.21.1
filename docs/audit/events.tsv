@@ -1,0 +1,293 @@
+source	line	type	annotation	target	parameters
+EngenderMod.java	56	EngenderMod	Mod.EventHandler	preInit	(FMLPreInitializationEvent e)
+EngenderMod.java	76	EngenderMod	Mod.EventHandler	init	(FMLInitializationEvent e)
+EngenderMod.java	84	EngenderMod	Mod.EventHandler	postInit	(FMLPostInitializationEvent e)
+EngenderMod.java	101	EngenderMod	SubscribeEvent	onConfigChanged	(ConfigChangedEvent.OnConfigChangedEvent event)
+blocks/BlockBeaconSPC.java	126	BlockBeaconSPC	SideOnly	getBlockLayer	()
+blocks/BlockGuardBlock.java	51	BlockGuardBlock	SideOnly	randomDisplayTick	(IBlockState stateIn, World worldIn, BlockPos pos, Random rand)
+blocks/BlockMonsterSpawnerSPC.java	52	BlockMonsterSpawnerSPC	SideOnly	getBlockLayer	()
+blocks/ContainerMobSpawner.java	98	ContainerMobSpawner	SideOnly	updateProgressBar	(int id, int data)
+blocks/TileEntityBeaconSPC.java	43	TileEntityBeaconSPC	SideOnly	—	—
+blocks/TileEntityBeaconSPC.java	45	TileEntityBeaconSPC	SideOnly	—	—
+blocks/TileEntityBeaconSPC.java	218	TileEntityBeaconSPC	SideOnly	getBeamSegments	()
+blocks/TileEntityBeaconSPC.java	224	TileEntityBeaconSPC	SideOnly	shouldBeamRender	()
+blocks/TileEntityBeaconSPC.java	273	TileEntityBeaconSPC	SideOnly	getMaxRenderDistanceSquared	()
+blocks/TileEntityBeaconSPC.java	554	TileEntityBeaconSPC.BeamSegment	SideOnly	getHeight	()
+blocks/TileEntityMonsterSpawnerSPC.java	149	TileEntityMonsterSpawnerSPC	SideOnly	isBurning	(IInventory p_174903_0_)
+blocks/TileEntityRenderBeaconSPC.java	14	TileEntityRenderBeaconSPC	SideOnly	TileEntityRenderBeaconSPC	—
+effects/EngenderExplosion.java	58	EngenderExplosion	SideOnly	EngenderExplosion	(World worldIn, Entity entityIn, double x, double y, double z, float size, List<BlockPos> affectedPositions)
+effects/EngenderExplosion.java	64	EngenderExplosion	SideOnly	EngenderExplosion	(World worldIn, Entity entityIn, double x, double y, double z, float size, boolean flaming, boolean smoking, List<BlockPos> affectedPositions)
+entity/EntityAbstractIllagers.java	28	EntityAbstractIllagers	SideOnly	isAggressive	(int mask)
+entity/EntityAbstractIllagers.java	59	EntityAbstractIllagers	SideOnly	getArmPose	()
+entity/EntityAbstractIllagers.java	65	EntityAbstractIllagers.IllagerArmPose	SideOnly	IllagerArmPose	—
+entity/EntityFriendlyCreature.java	156	EntityFriendlyCreature	Interface	EntityFriendlyCreature	—
+entity/EntityFriendlyCreature.java	2305	EntityFriendlyCreature	SideOnly	isInRangeToRenderDist	(double distance)
+entity/EntityFriendlyCreature.java	3660	EntityFriendlyCreature	SideOnly	isInRangeToRender3d	(double x, double y, double z)
+entity/EntityFriendlyCreature.java	4318	EntityFriendlyCreature	SideOnly	handleStatusUpdate	(byte id)
+entity/EntityManaOrb.java	87	EntityManaOrb	SideOnly	getBrightnessForRender	()
+entity/EntityManaOrb.java	109	EntityManaOrb	SideOnly	getRenderDistanceWeight	()
+entity/EntitySpellcasterIllager.java	88	EntitySpellcasterIllager	SideOnly	getArmPose	()
+entity/cameos/Darkness/EntityDarkProjectile.java	263	EntityDarkProjectile	SideOnly	isInRangeToRenderDist	(double distance)
+entity/cameos/Darkness/EntityDarkness.java	1030	EntityDarkness	SideOnly	getHeadPartYOffset	(int p_184667_1_, double[] p_184667_2_, double[] p_184667_3_)
+entity/cameos/Darkness/EntityDarkness.java	1564	EntityDarkness	SideOnly	isMusicDead	()
+entity/cameos/Darkness/EntityDarkness.java	1571	EntityDarkness	SideOnly	getMusicPriority	()
+entity/cameos/Darkness/EntityDarkness.java	1578	EntityDarkness	SideOnly	getMusic	()
+entity/tier1/EntityRabbit.java	359	EntityRabbit	SideOnly	func_175521_o	(float p_175521_1_)
+entity/tier1/EntityRabbit.java	400	EntityRabbit	SideOnly	handleStatusUpdate	(byte id)
+entity/tier1/EntitySheep.java	230	EntitySheep	SideOnly	handleStatusUpdate	(byte id)
+entity/tier1/EntitySheep.java	372	EntitySheep	SideOnly	getHeadRotationPointY	(float p_70894_1_)
+entity/tier1/EntitySheep.java	377	EntitySheep	SideOnly	getHeadRotationAngleX	(float p_70890_1_)
+entity/tier2/EntityLlama.java	195	EntityLlama	SideOnly	hasColor	()
+entity/tier2/EntityLlamaSpitOther.java	41	EntityLlamaSpitOther	SideOnly	EntityLlamaSpitOther	(World worldIn, double x, double y, double z, double p_i47274_8_, double p_i47274_10_, double p_i47274_12_)
+entity/tier2/EntitySquid.java	286	EntitySquid	SideOnly	handleStatusUpdate	(byte id)
+entity/tier2/EntityVillager.java	550	EntityVillager	SideOnly	setRecipes	(MerchantRecipeList p_70930_1_)
+entity/tier2/EntityVillager.java	664	EntityVillager	SideOnly	handleStatusUpdate	(byte id)
+entity/tier2/EntityVillager.java	684	EntityVillager	SideOnly	spawnParticles	(EnumParticleTypes particleType)
+entity/tier2/EntityWolf.java	226	EntityWolf	SideOnly	isWolfWet	()
+entity/tier2/EntityWolf.java	231	EntityWolf	SideOnly	getShadingWhileWet	(float p_70915_1_)
+entity/tier2/EntityWolf.java	236	EntityWolf	SideOnly	getShakeAngle	(float p_70923_1_, float p_70923_2_)
+entity/tier2/EntityWolf.java	250	EntityWolf	SideOnly	getInterestedAngle	(float p_70917_1_)
+entity/tier2/EntityWolf.java	284	EntityWolf	SideOnly	handleStatusUpdate	(byte id)
+entity/tier2/EntityWolf.java	298	EntityWolf	SideOnly	getTailRotation	()
+entity/tier3/EntityCreeper.java	306	EntityCreeper	SideOnly	getCreeperFlashIntensity	(float p_70831_1_)
+entity/tier3/EntityMagmaCube.java	69	EntityMagmaCube	SideOnly	getBrightnessForRender	()
+entity/tier3/EntityPolarBear.java	284	EntityPolarBear	SideOnly	getStandingAnimationScale	(float p_189795_1_)
+entity/tier3/EntityPrisonSlime.java	29	EntityPrisonSlime	SideOnly	getBrightnessForRender	()
+entity/tier3/EntitySpider.java	422	EntitySpider	SideOnly	handleStatusUpdate	(byte id)
+entity/tier3/EntityVex.java	278	EntityVex	SideOnly	getBrightnessForRender	()
+entity/tier3/EntityZombie.java	933	EntityZombie	SideOnly	handleStatusUpdate	(byte id)
+entity/tier4/EntityBlaze.java	158	EntityBlaze	SideOnly	getBrightnessForRender	()
+entity/tier4/EntityCreeder.java	319	EntityCreeder	SideOnly	getCreeperFlashIntensity	(float p_70831_1_)
+entity/tier4/EntityGhast.java	115	EntityGhast	SideOnly	isAttacking	()
+entity/tier4/EntityGuardian.java	206	EntityGuardian	SideOnly	setElder	()
+entity/tier4/EntityGuardian.java	457	EntityGuardian	SideOnly	func_175471_a	(float p_175471_1_)
+entity/tier4/EntityGuardian.java	462	EntityGuardian	SideOnly	func_175469_o	(float p_175469_1_)
+entity/tier4/EntityLargeFireballOther.java	27	EntityLargeFireballOther	SideOnly	EntityLargeFireballOther	(World worldIn, double p_i1768_2_, double p_i1768_4_, double p_i1768_6_, double p_i1768_8_, double p_i1768_10_, double p_i1768_12_)
+entity/tier4/EntityShulker.java	621	EntityShulker	SideOnly	isAttachedToBlock	()
+entity/tier4/EntityShulker.java	708	EntityShulker	SideOnly	setPositionAndRotation2	(double x, double y, double z, float yaw, float pitch, int posRotationIncrements, boolean p_180426_10_)
+entity/tier4/EntityShulker.java	790	EntityShulker	SideOnly	getClientPeekAmount	(float p_184688_1_)
+entity/tier4/EntityShulker.java	796	EntityShulker	SideOnly	getClientTeleportInterp	()
+entity/tier4/EntityShulker.java	802	EntityShulker	SideOnly	getOldAttachPos	()
+entity/tier4/EntityShulkerBulletFriendly.java	41	EntityShulkerBulletFriendly	SideOnly	EntityShulkerBulletFriendly	(World worldIn, double x, double y, double z, double motionXIn, double motionYIn, double motionZIn)
+entity/tier4/EntityVindicator.java	59	EntityVindicator	SideOnly	getArmPose	()
+entity/tier4/EntityVindicator.java	145	EntityVindicator	SideOnly	getVindicatorFlag	(int p_190637_1_)
+entity/tier4/EntityVindicator.java	173	EntityVindicator	SideOnly	isAggressive	()
+entity/tier4/EntityWitch.java	267	EntityWitch	SideOnly	handleStatusUpdate	(byte id)
+entity/tier5/EntityAbomniableSnowman.java	311	EntityAbomniableSnowman	SideOnly	handleStatusUpdate	(byte id)
+entity/tier5/EntityEnderDragon.java	1863	EntityEnderDragon	SideOnly	getHeadPartYOffset	(int p_184667_1_, double[] p_184667_2_, double[] p_184667_3_)
+entity/tier5/EntityEvokerFangOther.java	171	EntityEvokerFangOther	SideOnly	handleStatusUpdate	(byte id)
+entity/tier5/EntityEvokerFangOther.java	187	EntityEvokerFangOther	SideOnly	getAnimationProgress	(float p_190550_1_)
+entity/tier5/EntityGhasther.java	131	EntityGhasther	SideOnly	isAttacking	()
+entity/tier5/EntityGhasther.java	407	EntityGhasther	SideOnly	getBrightnessForRender	()
+entity/tier5/EntityGhasther.java	985	EntityGhasther	SideOnly	isMusicDead	()
+entity/tier5/EntityGhasther.java	992	EntityGhasther	SideOnly	getMusicPriority	()
+entity/tier5/EntityGhasther.java	999	EntityGhasther	SideOnly	getMusic	()
+entity/tier5/EntityIceGolem.java	317	EntityIceGolem	SideOnly	handleStatusUpdate	(byte id)
+entity/tier5/EntityIllusioner.java	288	EntityIllusioner	SideOnly	getArmPose	()
+entity/tier5/EntityIronGolem.java	414	EntityIronGolem	SideOnly	handleStatusUpdate	(byte id)
+entity/tier5/EntityMagmaGolem.java	322	EntityMagmaGolem	SideOnly	getBrightnessForRender	()
+entity/tier5/EntityMagmaGolem.java	331	EntityMagmaGolem	SideOnly	handleStatusUpdate	(byte id)
+entity/tier5/EntityPrisonGolem.java	337	EntityPrisonGolem	SideOnly	handleStatusUpdate	(byte id)
+entity/tier5/EntitySnowballHarmful.java	39	EntitySnowballHarmful	SideOnly	handleStatusUpdate	(byte id)
+entity/tier5/EntityWither.java	161	EntityWither	SideOnly	getCreeperFlashIntensity	(float p_70831_1_)
+entity/tier5/EntityWither.java	1252	EntityWither	SideOnly	getBrightnessForRender	()
+entity/tier5/EntityWither.java	1283	EntityWither	SideOnly	getHeadYRotation	(int p_82207_1_)
+entity/tier5/EntityWither.java	1289	EntityWither	SideOnly	getHeadXRotation	(int p_82210_1_)
+entity/tier5/EntityWither.java	1525	EntityWither	SideOnly	isMusicDead	()
+entity/tier5/EntityWither.java	1532	EntityWither	SideOnly	getMusicPriority	()
+entity/tier5/EntityWither.java	1539	EntityWither	SideOnly	getMusic	()
+entity/tier5/EntityWitherSkullOther.java	37	EntityWitherSkullOther	SideOnly	EntityWitherSkullOther	(World worldIn, double p_i1795_2_, double p_i1795_4_, double p_i1795_6_, double p_i1795_8_, double p_i1795_10_, double p_i1795_12_)
+entity/tier5/dragonphases/EntityDragonFireballOther.java	30	EntityDragonFireballOther	SideOnly	EntityDragonFireballOther	(World worldIn, double x, double y, double z, double accelX, double accelY, double accelZ)
+entity/tier6/EntityCommandBlockWither.java	754	EntityCommandBlockWither	SideOnly	getBrightnessForRender	()
+entity/tier6/EntityCommandBlockWither.java	788	EntityCommandBlockWither	SideOnly	func_82207_a	(int p_82207_1_)
+entity/tier6/EntityCommandBlockWither.java	793	EntityCommandBlockWither	SideOnly	func_82210_r	(int p_82210_1_)
+entity/tier6/EntityCommandBlockWither.java	840	EntityCommandBlockWither	SideOnly	isMusicDead	()
+entity/tier6/EntityCommandBlockWither.java	846	EntityCommandBlockWither	SideOnly	getMusicPriority	()
+entity/tier6/EntityCommandBlockWither.java	852	EntityCommandBlockWither	SideOnly	getMusic	()
+entity/tier6/EntityWitherStorm.java	1159	EntityWitherStorm	SideOnly	getBrightnessForRender	()
+entity/tier6/EntityWitherStorm.java	1198	EntityWitherStorm	SideOnly	func_82207_a	(int p_82207_1_)
+entity/tier6/EntityWitherStorm.java	1203	EntityWitherStorm	SideOnly	func_82210_r	(int p_82210_1_)
+entity/tier6/EntityWitherStorm.java	1630	EntityWitherStorm	SideOnly	isMusicDead	()
+entity/tier6/EntityWitherStorm.java	1637	EntityWitherStorm	SideOnly	getMusicPriority	()
+entity/tier6/EntityWitherStorm.java	1644	EntityWitherStorm	SideOnly	getMusic	()
+entity/tier6/EntityWitherStormHead.java	287	EntityWitherStormHead	SideOnly	getBrightnessForRender	()
+entity/tier6/EntityWitherStormSkull.java	54	EntityWitherStormSkull	SideOnly	EntityWitherStormSkull	(World worldIn, double x, double y, double z, double accelX, double accelY, double accelZ)
+entity/tier6/EntityWitherStormTentacle.java	291	EntityWitherStormTentacle	SideOnly	getBrightnessForRender	()
+entity/tier6/EntityWitherStormTentacleDevourer.java	292	EntityWitherStormTentacleDevourer	SideOnly	getBrightnessForRender	()
+events/EngenderEventHandler.java	117	EngenderEventHandler	SubscribeEvent	registerIcons	(TextureStitchEvent.Pre event)
+events/EngenderEventHandler.java	118	EngenderEventHandler	SideOnly	registerIcons	(TextureStitchEvent.Pre event)
+events/EngenderEventHandler.java	124	EngenderEventHandler	SubscribeEvent	onClientTick	(ClientTickEvent event)
+events/EngenderEventHandler.java	125	EngenderEventHandler	SideOnly	onClientTick	(ClientTickEvent event)
+events/EngenderEventHandler.java	132	EngenderEventHandler	SubscribeEvent	onServerTick	(ServerTickEvent event)
+events/EngenderEventHandler.java	139	EngenderEventHandler	SubscribeEvent	onPlayerLogin	(PlayerLoggedInEvent event)
+events/EngenderEventHandler.java	146	EngenderEventHandler	SubscribeEvent	onWorldSave	(Save event)
+events/EngenderEventHandler.java	153	EngenderEventHandler	SubscribeEvent	lootLoad	(LootTableLoadEvent event)
+events/EngenderEventHandler.java	204	EngenderEventHandler	SubscribeEvent	onPotionAdded	(PotionAddedEvent event)
+events/EngenderEventHandler.java	216	EngenderEventHandler	SubscribeEvent	onLivingEvent	(LivingUpdateEvent event)
+events/EngenderEventHandler.java	279	EngenderEventHandler	SubscribeEvent	onMobHitEvent	(LivingHurtEvent event)
+events/EngenderEventHandler.java	339	EngenderEventHandler	SubscribeEvent	onMobDeathEvent	(LivingDeathEvent event)
+events/EngenderEventHandler.java	445	EngenderEventHandler	SubscribeEvent	onMobSpawnEvent	(EntityJoinWorldEvent event)
+gui/GuiEngenderFusionCrafter.java	14	GuiEngenderFusionCrafter	SideOnly	GuiEngenderFusionCrafter	—
+gui/GuiEngenderMobInventory.java	37	GuiEngenderMobInventory	SideOnly	GuiEngenderMobInventory	—
+items/ItemCarrier.java	45	ItemCarrier	SideOnly	apply	(ItemStack stack, @Nullable World worldIn, @Nullable EntityLivingBase entityIn)
+items/ItemCommandingStaff.java	78	ItemCommandingStaff	SideOnly	hasEffect	(ItemStack stack)
+items/ItemConvertingStaff.java	73	ItemConvertingStaff	SideOnly	hasEffect	(ItemStack stack)
+items/ItemManaCollector.java	29	ItemManaCollector	Interface	ItemManaCollector	—
+items/ItemManaCollector.java	46	ItemManaCollector	SideOnly	apply	(ItemStack stack, @Nullable World worldIn, @Nullable EntityLivingBase entityIn)
+items/ItemPortalStaff.java	71	ItemPortalStaff	SideOnly	hasEffect	(ItemStack stack)
+items/ItemSquidItem.java	33	ItemSquidItem	SideOnly	initModel	()
+items/ItemSummoningStaff.java	77	ItemSummoningStaff	SideOnly	hasEffect	(ItemStack stack)
+models/ModelBat.java	10	ModelBat	SideOnly	ModelBat	—
+models/ModelBlaze.java	10	ModelBlaze	SideOnly	ModelBlaze	—
+models/ModelCreeper.java	10	ModelCreeper	SideOnly	ModelCreeper	—
+models/ModelDarkness.java	10	ModelDarkness	SideOnly	ModelDarkness	—
+models/ModelEnderDragon.java	11	ModelEnderDragon	SideOnly	ModelEnderDragon	—
+models/ModelEnderman.java	11	ModelEnderman	SideOnly	ModelEnderman	—
+models/ModelEndermite.java	11	ModelEndermite	SideOnly	ModelEndermite	—
+models/ModelGhast.java	14	ModelGhast	SideOnly	ModelGhast	—
+models/ModelGiant.java	10	ModelGiant	SideOnly	ModelGiant	—
+models/ModelGuardian.java	11	ModelGuardian	SideOnly	ModelGuardian	—
+models/ModelIceGolem.java	11	ModelIceGolem	SideOnly	ModelIceGolem	—
+models/ModelIcyEnderCreeper.java	10	ModelIcyEnderCreeper	SideOnly	ModelIcyEnderCreeper	—
+models/ModelIllager.java	13	ModelIllager	SideOnly	ModelIllager	—
+models/ModelIronGolem.java	12	ModelIronGolem	SideOnly	ModelIronGolem	—
+models/ModelLlama.java	10	ModelLlama	SideOnly	ModelLlama	—
+models/ModelMagmaCube.java	9	ModelMagmaCube	SideOnly	ModelMagmaCube	—
+models/ModelOcelot.java	11	ModelOcelot	SideOnly	ModelOcelot	—
+models/ModelParrot.java	12	ModelParrot	SideOnly	ModelParrot	—
+models/ModelParrot.java	209	ModelParrot.State	SideOnly	State	—
+models/ModelPolarBear.java	12	ModelPolarBear	SideOnly	ModelPolarBear	—
+models/ModelPrisonSpider.java	9	ModelPrisonSpider	SideOnly	ModelPrisonSpider	—
+models/ModelRabbit.java	11	ModelRabbit	SideOnly	ModelRabbit	—
+models/ModelSheep1.java	9	ModelSheep1	SideOnly	ModelSheep1	—
+models/ModelSheep2.java	9	ModelSheep2	SideOnly	ModelSheep2	—
+models/ModelShulker.java	11	ModelShulker	SideOnly	ModelShulker	—
+models/ModelSilverfish.java	11	ModelSilverfish	SideOnly	ModelSilverfish	—
+models/ModelSkeleton.java	16	ModelSkeleton	SideOnly	ModelSkeleton	—
+models/ModelSlime.java	9	ModelSlime	SideOnly	ModelSlime	—
+models/ModelSnowMan.java	11	ModelSnowMan	SideOnly	ModelSnowMan	—
+models/ModelSpider.java	9	ModelSpider	SideOnly	ModelSpider	—
+models/ModelVex.java	14	ModelVex	SideOnly	ModelVex	—
+models/ModelVindicator.java	14	ModelVindicator	SideOnly	ModelVindicator	—
+models/ModelWitch.java	12	ModelWitch	SideOnly	ModelWitch	—
+models/ModelWither.java	11	ModelWither	SideOnly	ModelWither	—
+models/ModelWolf.java	11	ModelWolf	SideOnly	ModelWolf	—
+models/ModelZombie.java	11	ModelZombie	SideOnly	ModelZombie	—
+models/ModelZombieVillager.java	11	ModelZombieVillager	SideOnly	ModelZombieVillager	—
+particles/ParticleMobAppearanceEngender.java	17	ParticleMobAppearanceEngender	SideOnly	ParticleMobAppearanceEngender	—
+particles/ParticleMobAppearanceEngender.java	99	ParticleMobAppearanceEngender.Factory	SideOnly	Factory	—
+registry/EBlock.java	40	EBlock	SideOnly	registerRenders	()
+registry/EBlock.java	47	EBlock	SideOnly	registerRender	(Block block)
+registry/EParticle.java	14	EParticle	SubscribeEvent	registerParticles	(TextureStitchEvent.Pre event)
+renders/LayerArrowCustomSized.java	15	LayerArrowCustomSized	SideOnly	LayerArrowCustomSized	—
+renders/LayerCreederCharge.java	10	LayerCreederCharge	SideOnly	LayerCreederCharge	—
+renders/LayerCreederEyes.java	9	LayerCreederEyes	SideOnly	LayerCreederEyes	—
+renders/LayerCreeperCharge.java	10	LayerCreeperCharge	SideOnly	LayerCreeperCharge	—
+renders/LayerCreeperGlow.java	6	LayerCreeperGlow	SideOnly	LayerCreeperGlow	—
+renders/LayerCustomArmor.java	10	LayerCustomArmor	SideOnly	LayerCustomArmor	—
+renders/LayerCustomElytra.java	18	LayerCustomElytra	SideOnly	LayerCustomElytra	—
+renders/LayerCustomHeadEngender.java	48	LayerCustomHeadEngender	SideOnly	LayerCustomHeadEngender	—
+renders/LayerDarknessEyes.java	8	LayerDarknessEyes	SideOnly	LayerDarknessEyes	—
+renders/LayerEnderDragonDeath.java	15	LayerEnderDragonDeath	SideOnly	LayerEnderDragonDeath	—
+renders/LayerEnderDragonEyes.java	8	LayerEnderDragonEyes	SideOnly	LayerEnderDragonEyes	—
+renders/LayerEndermanEyes.java	10	LayerEndermanEyes	SideOnly	LayerEndermanEyes	—
+renders/LayerEversource.java	12	LayerEversource	SideOnly	LayerEversource	—
+renders/LayerGhastEyes.java	6	LayerGhastEyes	SideOnly	LayerGhastEyes	—
+renders/LayerHeldBlock.java	13	LayerHeldBlock	SideOnly	LayerHeldBlock	—
+renders/LayerHeldItemWitch.java	17	LayerHeldItemWitch	SideOnly	LayerHeldItemWitch	—
+renders/LayerIceSpiderEyes.java	8	LayerIceSpiderEyes	SideOnly	LayerIceSpiderEyes	—
+renders/LayerIronGolemFlower.java	12	LayerIronGolemFlower	SideOnly	LayerIronGolemFlower	—
+renders/LayerLearningBook.java	48	LayerLearningBook	SideOnly	LayerLearningBook	—
+renders/LayerMobCape.java	19	LayerMobCape	SideOnly	LayerMobCape	—
+renders/LayerMooshroomMushroom.java	11	LayerMooshroomMushroom	SideOnly	LayerMooshroomMushroom	—
+renders/LayerPortalGlow.java	9	LayerPortalGlow	SideOnly	LayerPortalGlow	—
+renders/LayerPortalOverlay.java	11	LayerPortalOverlay	SideOnly	LayerPortalOverlay	—
+renders/LayerSaddle.java	9	LayerSaddle	SideOnly	LayerSaddle	—
+renders/LayerSheepWool.java	10	LayerSheepWool	SideOnly	LayerSheepWool	—
+renders/LayerSkeletonType.java	12	LayerSkeletonType	SideOnly	LayerSkeletonType	—
+renders/LayerSlimeGel.java	12	LayerSlimeGel	SideOnly	LayerSlimeGel	—
+renders/LayerSnowmanHead.java	12	LayerSnowmanHead	SideOnly	LayerSnowmanHead	—
+renders/LayerSpiderEyes.java	9	LayerSpiderEyes	SideOnly	LayerSpiderEyes	—
+renders/LayerVillagerArmor.java	7	LayerVillagerArmor	SideOnly	LayerVillagerArmor	—
+renders/LayerWitherAura.java	11	LayerWitherAura	SideOnly	LayerWitherAura	—
+renders/LayerWitherBody.java	12	LayerWitherBody	SideOnly	LayerWitherBody	—
+renders/LayerWitherStormBody.java	12	LayerWitherStormBody	SideOnly	LayerWitherStormBody	—
+renders/LayerWitherStormEyes.java	10	LayerWitherStormEyes	SideOnly	LayerWitherStormEyes	—
+renders/LayerWitherStormTDOverlay.java	8	LayerWitherStormTDOverlay	SideOnly	LayerWitherStormTDOverlay	—
+renders/LayerWitherStormTractorBeam.java	11	LayerWitherStormTractorBeam	SideOnly	LayerWitherStormTractorBeam	—
+renders/LayerWitherTractorBeam.java	12	LayerWitherTractorBeam	SideOnly	LayerWitherTractorBeam	—
+renders/RenderAbomniableSnowman.java	19	RenderAbomniableSnowman	SideOnly	RenderAbomniableSnowman	—
+renders/RenderAbomniableSnowman.java	97	RenderAbomniableSnowman.LayerSnowmanHead	SideOnly	LayerSnowmanHead	—
+renders/RenderBat.java	13	RenderBat	SideOnly	RenderBat	—
+renders/RenderBlaze.java	43	RenderBlaze	SideOnly	RenderBlaze	—
+renders/RenderBlaze.java	158	RenderBlaze.LayerHead	SideOnly	LayerHead	—
+renders/RenderCaveSpider.java	9	RenderCaveSpider	SideOnly	RenderCaveSpider	—
+renders/RenderChicken.java	13	RenderChicken	SideOnly	RenderChicken	—
+renders/RenderCommandBlockWither.java	23	RenderCommandBlockWither	SideOnly	RenderCommandBlockWither	—
+renders/RenderCommandBlockWither.java	100	RenderCommandBlockWither.LayerCommandBlock	SideOnly	LayerCommandBlock	—
+renders/RenderCow.java	13	RenderCow	SideOnly	RenderCow	—
+renders/RenderCreeder.java	14	RenderCreeder	SideOnly	RenderCreeder	—
+renders/RenderCreeper.java	15	RenderCreeper	SideOnly	RenderCreeper	—
+renders/RenderDarkness.java	20	RenderDarkness	SideOnly	RenderDarkness	—
+renders/RenderEnderDragon.java	20	RenderEnderDragon	SideOnly	RenderEnderDragon	—
+renders/RenderEnderman.java	16	RenderEnderman	SideOnly	RenderEnderman	—
+renders/RenderEndermite.java	14	RenderEndermite	SideOnly	RenderEndermite	—
+renders/RenderEversource.java	13	RenderEversource	SideOnly	RenderEversource	—
+renders/RenderEvoker.java	15	RenderEvoker	SideOnly	RenderEvoker	—
+renders/RenderGhast.java	14	RenderGhast	SideOnly	RenderGhast	—
+renders/RenderGhasther.java	11	RenderGhasther	SideOnly	RenderGhasther	—
+renders/RenderGiant.java	15	RenderGiant	SideOnly	RenderGiant	—
+renders/RenderGuardian.java	20	RenderGuardian	SideOnly	RenderGuardian	—
+renders/RenderIceGolem.java	20	RenderIceGolem	SideOnly	RenderIceGolem	—
+renders/RenderIceGolem.java	130	RenderIceGolem.LayerSnowmanHead	SideOnly	LayerSnowmanHead	—
+renders/RenderIceSpider.java	8	RenderIceSpider	SideOnly	RenderIceSpider	—
+renders/RenderIcyEnderCreeper.java	15	RenderIcyEnderCreeper	SideOnly	RenderIcyEnderCreeper	—
+renders/RenderIllusioner.java	17	RenderIllusioner	SideOnly	RenderIllusioner	—
+renders/RenderIronGolem.java	14	RenderIronGolem	SideOnly	RenderIronGolem	—
+renders/RenderLlama.java	14	RenderLlama	SideOnly	RenderLlama	—
+renders/RenderMagicMissile.java	16	RenderMagicMissile	SideOnly	RenderMagicMissile	—
+renders/RenderMagmaCube.java	13	RenderMagmaCube	SideOnly	RenderMagmaCube	—
+renders/RenderMagmaGolem.java	14	RenderMagmaGolem	SideOnly	RenderMagmaGolem	—
+renders/RenderManaOrb.java	17	RenderManaOrb	SideOnly	RenderManaOrb	—
+renders/RenderMooshroom.java	12	RenderMooshroom	SideOnly	RenderMooshroom	—
+renders/RenderNullEntity.java	12	RenderNullEntity	SideOnly	RenderNullEntity	—
+renders/RenderOcelot.java	12	RenderOcelot	SideOnly	RenderOcelot	—
+renders/RenderParrot.java	14	RenderParrot	SideOnly	RenderParrot	—
+renders/RenderPig.java	12	RenderPig	SideOnly	RenderPig	—
+renders/RenderPigZombie.java	16	RenderPigZombie	SideOnly	RenderPigZombie	—
+renders/RenderPolarBear.java	14	RenderPolarBear	SideOnly	RenderPolarBear	—
+renders/RenderPortal.java	14	RenderPortal	SideOnly	RenderPortal	—
+renders/RenderPrisonGolem.java	14	RenderPrisonGolem	SideOnly	RenderPrisonGolem	—
+renders/RenderPrisonSlime.java	15	RenderPrisonSlime	SideOnly	RenderPrisonSlime	—
+renders/RenderPrisonSlime.java	123	RenderPrisonSlime.LayerSlimeGel	SideOnly	LayerSlimeGel	—
+renders/RenderPrisonSpider.java	10	RenderPrisonSpider	SideOnly	RenderPrisonSpider	—
+renders/RenderRabbit.java	13	RenderRabbit	SideOnly	RenderRabbit	—
+renders/RenderSheep.java	12	RenderSheep	SideOnly	RenderSheep	—
+renders/RenderShulker.java	19	RenderShulker	SideOnly	RenderShulker	—
+renders/RenderShulker.java	142	RenderShulker.HeadLayer	SideOnly	HeadLayer	—
+renders/RenderSilverfish.java	14	RenderSilverfish	SideOnly	RenderSilverfish	—
+renders/RenderSkeleton.java	16	RenderSkeleton	SideOnly	RenderSkeleton	—
+renders/RenderSlime.java	12	RenderSlime	SideOnly	RenderSlime	—
+renders/RenderSnowMan.java	13	RenderSnowMan	SideOnly	RenderSnowMan	—
+renders/RenderSpider.java	13	RenderSpider	SideOnly	RenderSpider	—
+renders/RenderSquid.java	13	RenderSquid	SideOnly	RenderSquid	—
+renders/RenderStormSkull.java	14	RenderStormSkull	SideOnly	RenderStormSkull	—
+renders/RenderVex.java	14	RenderVex	SideOnly	RenderVex	—
+renders/RenderVillager.java	13	RenderVillager	SideOnly	RenderVillager	—
+renders/RenderVindicator.java	18	RenderVindicator	SideOnly	RenderVindicator	—
+renders/RenderWitch.java	13	RenderWitch	SideOnly	RenderWitch	—
+renders/RenderWither.java	11	RenderWither	SideOnly	RenderWither	—
+renders/RenderWitherStorm.java	10	RenderWitherStorm	SideOnly	RenderWitherStorm	—
+renders/RenderWitherStormHead.java	11	RenderWitherStormHead	SideOnly	RenderWitherStormHead	—
+renders/RenderWitherStormTentacle.java	11	RenderWitherStormTentacle	SideOnly	RenderWitherStormTentacle	—
+renders/RenderWitherStormTentacleDevourer.java	11	RenderWitherStormTentacleDevourer	SideOnly	RenderWitherStormTentacleDevourer	—
+renders/RenderWolf.java	12	RenderWolf	SideOnly	RenderWolf	—
+renders/RenderZombie.java	16	RenderZombie	SideOnly	RenderZombie	—
+util/RegistryHelper.java	147	RegistryHelper	SideOnly	render	(Block block)
+util/RegistryHelper.java	153	RegistryHelper	SideOnly	render	(Block block, int meta)
+util/RegistryHelper.java	160	RegistryHelper	SideOnly	render	(Block[] blocks)
+util/RegistryHelper.java	171	RegistryHelper	SideOnly	render	(Block block, int[] metas)
+util/RegistryHelper.java	182	RegistryHelper	SideOnly	render	(Item item)
+util/RegistryHelper.java	188	RegistryHelper	SideOnly	render	(Item item, int meta)
+util/RegistryHelper.java	194	RegistryHelper	SideOnly	render	(Item[] items)
+util/RegistryHelper.java	205	RegistryHelper	SideOnly	render	(Item item, int[] metas)

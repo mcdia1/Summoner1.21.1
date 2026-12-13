@@ -1,0 +1,529 @@
+source	line	type	kind	extends	implements	fileLines	clientEvidence	reflectionLines	references	cycle
+ClientProxy.java	29	ClientProxy	class	CommonProxy	—	127	client API,client role	—	135	—
+CommonProxy.java	33	CommonProxy	class	—	IGuiHandler	94	—	—	17	SCC1(222)
+EngenderCompat.java	5	EngenderCompat	class	—	—	22	—	—	0	—
+EngenderConfig.java	6	EngenderConfig	class	—	—	89	—	—	0	—
+EngenderConfig.java	25	EngenderConfig.General	class	—	—	89	—	—	0	—
+EngenderConfig.java	53	EngenderConfig.Mobs	class	—	—	89	—	—	0	—
+EngenderMod.java	40	EngenderMod	class	—	—	199	—	—	14	SCC1(222)
+api/nexudium/INexusEntity.java	3	INexusEntity	interface	—	—	7	—	—	0	—
+api/nexudium/INexusPerk.java	3	INexusPerk	interface	—	—	9	—	—	0	—
+blocks/BlockBeaconSPC.java	28	BlockBeaconSPC	class	BlockContainer	—	171	SideOnly	—	2	SCC1(222)
+blocks/BlockGuardBlock.java	30	BlockGuardBlock	class	Block	—	92	client API,SideOnly	—	2	SCC1(222)
+blocks/BlockMonsterSpawnerSPC.java	32	BlockMonsterSpawnerSPC	class	BlockContainer	—	135	client API,SideOnly	—	5	SCC1(222)
+blocks/BlockSSensor.java	19	BlockSSensor	class	Block	—	89	—	—	1	—
+blocks/ContainerMobSpawner.java	19	ContainerMobSpawner	class	Container	—	285	SideOnly	—	3	SCC1(222)
+blocks/ContainerMobSpawner.java	188	ContainerMobSpawner.Fuel	class	Slot	—	285	SideOnly	—	3	SCC1(222)
+blocks/ContainerMobSpawner.java	217	ContainerMobSpawner.Ingredient	class	Slot	—	285	SideOnly	—	3	SCC1(222)
+blocks/ContainerMobSpawner.java	246	ContainerMobSpawner.Result	class	Slot	—	285	SideOnly	—	3	SCC1(222)
+blocks/MobSpawnerRecipes.java	12	MobSpawnerRecipes	class	—	—	145	—	—	1	SCC1(222)
+blocks/TileEntityBeaconSPC.java	36	TileEntityBeaconSPC	class	TileEntityLockable	ITickable, ISidedInventory	560	SideOnly	—	0	—
+blocks/TileEntityBeaconSPC.java	529	TileEntityBeaconSPC.BeamSegment	class	—	—	560	SideOnly	—	0	—
+blocks/TileEntityMonsterSpawnerSPC.java	28	TileEntityMonsterSpawnerSPC	class	TileEntity	ITickable, IInventory	505	SideOnly	—	5	SCC1(222)
+blocks/TileEntityRenderBeaconSPC.java	14	TileEntityRenderBeaconSPC	class	TileEntitySpecialRenderer<TileEntityBeaconSPC>	—	143	client API,SideOnly,client role	—	1	—
+commands/CommandKillEngenderMobs.java	18	CommandKillEngenderMobs	class	CommandBase	—	124	—	—	1	SCC1(222)
+effects/EngenderExplosion.java	39	EngenderExplosion	class	Explosion	—	303	SideOnly	—	1	SCC1(222)
+effects/PotionBleeding.java	17	PotionBleeding	class	PotionEngender	—	63	—	—	3	SCC1(222)
+effects/PotionEngender.java	9	PotionEngender	class	Potion	—	38	client API	—	1	SCC1(222)
+enchantments/EnchantmentConviction.java	11	EnchantmentConviction	class	EnchantmentDamage	—	59	—	—	0	—
+enchantments/EnchantmentCrusher.java	12	EnchantmentCrusher	class	EnchantmentDamage	—	60	—	—	1	SCC1(222)
+enchantments/EnchantmentDisintigration.java	16	EnchantmentDisintigration	class	Enchantment	—	105	—	—	0	—
+enchantments/EnchantmentDisruption.java	12	EnchantmentDisruption	class	EnchantmentDamage	—	60	—	—	1	SCC1(222)
+enchantments/EnchantmentNeglection.java	14	EnchantmentNeglection	class	Enchantment	—	80	—	—	0	—
+enchantments/EnchantmentObliteration.java	14	EnchantmentObliteration	class	Enchantment	—	85	—	—	0	—
+enchantments/EnchantmentWitherStormKiller.java	10	EnchantmentWitherStormKiller	class	Enchantment	—	56	—	—	1	SCC1(222)
+entity/Animal.java	6	Animal	interface	—	—	9	—	—	0	—
+entity/Armored.java	6	Armored	interface	—	—	9	—	—	0	—
+entity/Elemental.java	6	Elemental	interface	—	—	9	—	—	0	—
+entity/Ender.java	6	Ender	interface	—	—	9	—	—	0	—
+entity/EntityAbstractIllagers.java	11	EntityAbstractIllagers	class	EntityFriendlyCreature	—	73	SideOnly	—	1	SCC1(222)
+entity/EntityAbstractIllagers.java	65	EntityAbstractIllagers.IllagerArmPose	enum	—	—	73	SideOnly	—	1	SCC1(222)
+entity/EntityBodyHelperDragon.java	9	EntityBodyHelperDragon	class	EntityBodyHelper	—	83	—	—	0	—
+entity/EntityFriendlyCreature.java	156	EntityFriendlyCreature	class	EntityCreature	IEntityOwnable, ITeamedMobs	4825	SideOnly	3049,3404,3563,3626	53	SCC1(222)
+entity/EntityFriendlyCreature.java	1486	EntityFriendlyCreature.EnumStudy	enum	—	—	4825	SideOnly	3049,3404,3563,3626	53	SCC1(222)
+entity/EntityFriendlyCreature.java	4636	EntityFriendlyCreature.PathNavigateFlying	class	PathNavigateGround	—	4825	SideOnly	3049,3404,3563,3626	53	SCC1(222)
+entity/EntityItemCarrier.java	15	EntityItemCarrier	class	EntityItem	—	61	—	—	4	SCC1(222)
+entity/EntityManaOrb.java	23	EntityManaOrb	class	Entity	—	520	SideOnly	—	1	SCC1(222)
+entity/EntityPortal.java	76	EntityPortal	class	EntityFriendlyCreature	IEntityMultiPart, Massive, Armored, Structure	1128	—	—	48	SCC1(222)
+entity/EntityPortalLightning.java	23	EntityPortalLightning	class	EntityFireball	—	183	—	—	3	SCC1(222)
+entity/EntitySpellcasterIllager.java	19	EntitySpellcasterIllager	class	EntityAbstractIllagers	Light	348	SideOnly	—	3	SCC1(222)
+entity/EntitySpellcasterIllager.java	158	EntitySpellcasterIllager.AICastingSpell	class	EntityAIBase	—	348	SideOnly	—	3	SCC1(222)
+entity/EntitySpellcasterIllager.java	212	EntitySpellcasterIllager.AIUseSpell	class	EntityAIBase	—	348	SideOnly	—	3	SCC1(222)
+entity/EntitySpellcasterIllager.java	301	EntitySpellcasterIllager.SpellType	enum	—	—	348	SideOnly	—	3	SCC1(222)
+entity/EnumSoundType.java	3	EnumSoundType	enum	—	—	6	—	—	0	—
+entity/EnumTier.java	3	EnumTier	enum	—	—	8	—	—	0	—
+entity/ExtendMultiPartEntityPart.java	11	ExtendMultiPartEntityPart	class	MultiPartEntityPart	—	29	—	—	0	—
+entity/Flying.java	6	Flying	interface	—	—	9	—	—	0	—
+entity/ITeamedMobs.java	8	ITeamedMobs	interface	—	—	16	—	—	1	—
+entity/Light.java	6	Light	interface	—	—	9	—	—	0	—
+entity/Massive.java	6	Massive	interface	—	—	9	—	—	0	—
+entity/Structure.java	6	Structure	interface	—	—	9	—	—	0	—
+entity/Tiny.java	6	Tiny	interface	—	—	9	—	—	0	—
+entity/Undead.java	6	Undead	interface	—	—	9	—	—	0	—
+entity/ai/EntityAIAttackRangedAlly.java	10	EntityAIAttackRangedAlly	class	EntityAIBase	—	137	—	—	1	SCC1(222)
+entity/ai/EntityAIAttackRangedBowAlly.java	11	EntityAIAttackRangedBowAlly	class	EntityAIBase	—	148	—	—	3	SCC1(222)
+entity/ai/EntityAIAvoidEntitySPC.java	20	EntityAIAvoidEntitySPC	class	EntityAIBase	—	139	—	—	0	—
+entity/ai/EntityAICreeperSwell.java	7	EntityAICreeperSwell	class	EntityAIBase	—	49	—	—	2	SCC1(222)
+entity/ai/EntityAICustomLeapAttack.java	8	EntityAICustomLeapAttack	class	EntityAIBase	—	70	—	—	0	—
+entity/ai/EntityAIFindNearestUnalliedTarget.java	21	EntityAIFindNearestUnalliedTarget	class	EntityAIBase	—	167	—	—	2	SCC1(222)
+entity/ai/EntityAIFindNearestUnalliedTarget.java	143	EntityAIFindNearestUnalliedTarget.Sorter	class	—	Comparator<Entity>	167	—	—	2	SCC1(222)
+entity/ai/EntityAIFollowLeader.java	23	EntityAIFollowLeader	class	EntityAIBase	—	237	—	—	8	SCC1(222)
+entity/ai/EntityAIFollowWildAdult.java	9	EntityAIFollowWildAdult	class	EntityAIBase	—	131	—	—	1	SCC1(222)
+entity/ai/EntityAIFriendlyAttackMelee.java	12	EntityAIFriendlyAttackMelee	class	EntityAIBase	—	175	—	—	2	SCC1(222)
+entity/ai/EntityAIFriendlyHurtByTarget.java	11	EntityAIFriendlyHurtByTarget	class	EntityAITarget	—	48	—	—	1	SCC1(222)
+entity/ai/EntityAIHarvestFarmland.java	15	EntityAIHarvestFarmland	class	EntityAIMoveToBlock	—	131	—	—	1	SCC1(222)
+entity/ai/EntityAILandOnOwnerPlayersShoulder.java	9	EntityAILandOnOwnerPlayersShoulder	class	EntityAIBase	—	61	—	—	1	—
+entity/ai/EntityAILeaderHurtByTarget.java	10	EntityAILeaderHurtByTarget	class	EntityAITarget	—	56	—	—	5	SCC1(222)
+entity/ai/EntityAILeaderHurtTarget.java	7	EntityAILeaderHurtTarget	class	EntityAITarget	—	52	—	—	2	SCC1(222)
+entity/ai/EntityAINearestAttackableTargetBox.java	18	EntityAINearestAttackableTargetBox	class	EntityAITarget	—	144	—	—	0	—
+entity/ai/EntityAINearestAttackableTargetBox.java	120	EntityAINearestAttackableTargetBox.Sorter	class	—	Comparator<Entity>	144	—	—	0	—
+entity/ai/EntityAITradePlayer.java	7	EntityAITradePlayer	class	EntityAIBase	—	46	—	—	1	SCC1(222)
+entity/ai/EntityAIVindicatorBreakDoor.java	11	EntityAIVindicatorBreakDoor	class	EntityAIDoorInteract	—	112	—	—	1	SCC1(222)
+entity/cameos/Darkness/EntityDarkProjectile.java	27	EntityDarkProjectile	class	Entity	—	298	SideOnly	218	3	SCC1(222)
+entity/cameos/Darkness/EntityDarkness.java	66	EntityDarkness	class	EntityFriendlyCreature	IEntityMultiPart, IBeamHitboxHandler, IMusicInteractable	1583	SideOnly	684	10	SCC1(222)
+entity/cameos/EntityAlduin.java	4	EntityAlduin	class	—	—	7	—	—	0	—
+entity/cameos/EntityGasterBlaster.java	4	EntityGasterBlaster	class	—	—	7	—	—	0	—
+entity/cameos/EntityPapyrus.java	4	EntityPapyrus	class	—	—	7	—	—	0	—
+entity/cameos/EntityPlayerRouteTracker.java	4	EntityPlayerRouteTracker	class	—	—	7	—	—	0	—
+entity/cameos/EntitySans.java	23	EntitySans	class	EntityFriendlyCreature	IRangedAttackMob	209	—	—	2	—
+entity/cameos/EntitySephirothBase.java	4	EntitySephirothBase	class	—	—	7	—	—	0	—
+entity/cameos/EntitySephirothSafer.java	4	EntitySephirothSafer	class	—	—	7	—	—	0	—
+entity/cameos/EntityShoutShockwave.java	4	EntityShoutShockwave	class	—	—	7	—	—	0	—
+entity/cameos/EntityTwinsConnector.java	4	EntityTwinsConnector	class	—	—	7	—	—	0	—
+entity/other/AttributeModifierEX.java	8	AttributeModifierEX	class	—	—	98	—	—	0	—
+entity/other/BeamHitbox.java	11	BeamHitbox	class	—	—	152	—	—	1	—
+entity/other/IBeamHitboxHandler.java	6	IBeamHitboxHandler	interface	—	—	10	—	—	0	—
+entity/sources/EngenderDamageSources.java	5	EngenderDamageSources	class	—	—	9	—	—	0	—
+entity/tier1/EntityBat.java	37	EntityBat	class	EntityFriendlyCreature	EntityFlying, Light, Flying, Tiny, Animal	399	—	—	9	SCC1(222)
+entity/tier1/EntityChicken.java	42	EntityChicken	class	EntityFriendlyCreature	IJumpingMount, Light, Tiny, Animal	384	—	—	8	SCC1(222)
+entity/tier1/EntityCow.java	34	EntityCow	class	EntityFriendlyCreature	IJumpingMount, Light, Animal	379	—	—	7	SCC1(222)
+entity/tier1/EntityMooshroom.java	24	EntityMooshroom	class	EntityCow	net.minecraftforge.common.IShearable	112	—	—	4	SCC1(222)
+entity/tier1/EntityOcelot.java	33	EntityOcelot	class	EntityFriendlyCreature	Light, Animal	185	—	—	8	SCC1(222)
+entity/tier1/EntityParrot.java	77	EntityParrot	class	EntityFriendlyCreature	EntityFlying, Light, Animal, Flying	411	—	—	7	SCC1(222)
+entity/tier1/EntityPig.java	47	EntityPig	class	EntityFriendlyCreature	IJumpingMount, Light, Animal	359	—	—	9	SCC1(222)
+entity/tier1/EntityRabbit.java	49	EntityRabbit	class	EntityFriendlyCreature	Light, Tiny, Animal	596	SideOnly	—	10	SCC1(222)
+entity/tier1/EntityRabbit.java	418	EntityRabbit.AIEvilAttack	class	EntityAIFriendlyAttackMelee	—	596	SideOnly	—	10	SCC1(222)
+entity/tier1/EntityRabbit.java	425	EntityRabbit.AIPanic	class	EntityAIPanic	—	596	SideOnly	—	10	SCC1(222)
+entity/tier1/EntityRabbit.java	439	EntityRabbit.AIRaidFarm	class	EntityAIMoveToBlock	—	596	SideOnly	—	10	SCC1(222)
+entity/tier1/EntityRabbit.java	522	EntityRabbit.RabbitJumpHelper	class	EntityJumpHelper	—	596	SideOnly	—	10	SCC1(222)
+entity/tier1/EntityRabbit.java	552	EntityRabbit.RabbitMoveHelper	class	EntityMoveHelper	—	596	SideOnly	—	10	SCC1(222)
+entity/tier1/EntityRabbit.java	586	EntityRabbit.RabbitTypeData	class	—	IEntityLivingData	596	SideOnly	—	10	SCC1(222)
+entity/tier1/EntitySheep.java	56	EntitySheep	class	EntityFriendlyCreature	Light, Animal, IShearable, IJumpingMount	508	SideOnly	—	7	SCC1(222)
+entity/tier2/EntityEndermite.java	28	EntityEndermite	class	EntityFriendlyCreature	Light, Tiny, Ender	174	—	—	9	SCC1(222)
+entity/tier2/EntityLlama.java	43	EntityLlama	class	EntityFriendlyCreature	IRangedAttackMob, Light, Animal	382	SideOnly	—	8	SCC1(222)
+entity/tier2/EntityLlama.java	364	EntityLlama.GroupData	class	—	IEntityLivingData	382	SideOnly	—	8	SCC1(222)
+entity/tier2/EntityLlamaSpitOther.java	24	EntityLlamaSpitOther	class	EntityLlamaSpit	—	118	SideOnly	—	2	SCC1(222)
+entity/tier2/EntitySilverfish.java	37	EntitySilverfish	class	EntityFriendlyCreature	Light, Tiny	279	—	—	8	SCC1(222)
+entity/tier2/EntitySilverfish.java	221	EntitySilverfish.AISummonSilverfish	class	EntityAIBase	—	279	—	—	8	SCC1(222)
+entity/tier2/EntitySnowman.java	46	EntitySnowman	class	EntityFriendlyCreature	IRangedAttackMob, Light, Elemental	290	—	—	13	SCC1(222)
+entity/tier2/EntitySquid.java	31	EntitySquid	class	EntityFriendlyCreature	Light, Animal	437	SideOnly	—	6	SCC1(222)
+entity/tier2/EntitySquid.java	366	EntitySquid.AIMoveRandom	class	EntityAIBase	—	437	SideOnly	—	6	SCC1(222)
+entity/tier2/EntityVillager.java	77	EntityVillager	class	EntityFriendlyCreature	IMerchant, INpc, Light	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	828	EntityVillager.EmeraldForItems	class	—	EntityVillager.ITradeList	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	848	EntityVillager.EmeraldsForItem	class	—	EntityVillager.ITradeList	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	868	EntityVillager.ITradeList	interface	—	—	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	872	EntityVillager.ItemAndEmeraldToItem	class	—	EntityVillager.ITradeList	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	901	EntityVillager.ListEnchantedBookForEmeralds	class	—	EntityVillager.ITradeList	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	917	EntityVillager.ListEnchantedItemForEmeralds	class	—	EntityVillager.ITradeList	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	939	EntityVillager.ListItemForEmeralds	class	—	EntityVillager.ITradeList	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	975	EntityVillager.TreasureMapForEmeralds	class	—	EntityVillager.ITradeList	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityVillager.java	1005	EntityVillager.PriceInfo	class	Tuple	—	1029	SideOnly	—	9	SCC1(222)
+entity/tier2/EntityWolf.java	40	EntityWolf	class	EntityFriendlyCreature	IJumpingMount, Light, Animal	417	SideOnly	—	8	SCC1(222)
+entity/tier3/EntityCreeper.java	52	EntityCreeper	class	EntityFriendlyCreature	Light	441	SideOnly	—	10	SCC1(222)
+entity/tier3/EntityMagmaCube.java	18	EntityMagmaCube	class	EntitySlime	—	149	SideOnly	—	2	SCC1(222)
+entity/tier3/EntityPolarBear.java	46	EntityPolarBear	class	EntityFriendlyCreature	Light, Animal	418	SideOnly	—	7	SCC1(222)
+entity/tier3/EntityPolarBear.java	295	EntityPolarBear.AIHurtByTarget	class	EntityAIHurtByTarget	—	418	SideOnly	—	7	SCC1(222)
+entity/tier3/EntityPolarBear.java	325	EntityPolarBear.AIMeleeAttack	class	EntityAIFriendlyAttackMelee	—	418	SideOnly	—	7	SCC1(222)
+entity/tier3/EntityPolarBear.java	388	EntityPolarBear.AIPanic	class	EntityAIPanic	—	418	SideOnly	—	7	SCC1(222)
+entity/tier3/EntityPolarBear.java	404	EntityPolarBear.GroupData	class	—	IEntityLivingData	418	SideOnly	—	7	SCC1(222)
+entity/tier3/EntityPrisonSlime.java	17	EntityPrisonSlime	class	EntitySlime	—	78	SideOnly	—	2	SCC1(222)
+entity/tier3/EntitySkeleton.java	72	EntitySkeleton	class	EntityFriendlyCreature	IRangedAttackMob, Undead	925	—	—	10	SCC1(222)
+entity/tier3/EntitySlime.java	45	EntitySlime	class	EntityFriendlyCreature	IJumpingMount	792	—	—	6	SCC1(222)
+entity/tier3/EntitySlime.java	571	EntitySlime.AISlimeAttack	class	EntityAIBase	—	792	—	—	6	SCC1(222)
+entity/tier3/EntitySlime.java	621	EntitySlime.AISlimeFaceRandom	class	EntityAIBase	—	792	—	—	6	SCC1(222)
+entity/tier3/EntitySlime.java	655	EntitySlime.AISlimeFloat	class	EntityAIBase	—	792	—	—	6	SCC1(222)
+entity/tier3/EntitySlime.java	688	EntitySlime.AISlimeHop	class	EntityAIBase	—	792	—	—	6	SCC1(222)
+entity/tier3/EntitySlime.java	715	EntitySlime.SlimeMoveHelper	class	EntityMoveHelper	—	792	—	—	6	SCC1(222)
+entity/tier3/EntitySpider.java	58	EntitySpider	class	EntityFriendlyCreature	IJumpingMount, Light	532	SideOnly	—	10	SCC1(222)
+entity/tier3/EntitySpider.java	505	EntitySpider.GroupData	class	—	IEntityLivingData	532	SideOnly	—	10	SCC1(222)
+entity/tier3/EntityTippedArrowOther.java	27	EntityTippedArrowOther	class	EntityTippedArrow	—	116	—	—	3	SCC1(222)
+entity/tier3/EntityVex.java	48	EntityVex	class	EntityFriendlyCreature	Light, Flying, Elemental	500	SideOnly	—	10	SCC1(222)
+entity/tier3/EntityVex.java	318	EntityVex.AIChargeAttack	class	EntityAIBase	—	500	SideOnly	—	10	SCC1(222)
+entity/tier3/EntityVex.java	390	EntityVex.AIMoveControl	class	EntityMoveHelper	—	500	SideOnly	—	10	SCC1(222)
+entity/tier3/EntityVex.java	438	EntityVex.AIMoveRandom	class	EntityAIBase	—	500	SideOnly	—	10	SCC1(222)
+entity/tier3/EntityZombie.java	71	EntityZombie	class	EntityFriendlyCreature	Undead	1084	SideOnly	—	11	SCC1(222)
+entity/tier3/EntityZombie.java	1072	EntityZombie.GroupData	class	—	IEntityLivingData	1084	SideOnly	—	11	SCC1(222)
+entity/tier4/EntityBlaze.java	61	EntityBlaze	class	EntityFriendlyCreature	IJumpingMount, Light, Flying, Elemental	662	SideOnly	—	9	SCC1(222)
+entity/tier4/EntityBlaze.java	553	EntityBlaze.AIFireballAttack	class	EntityAIBase	—	662	SideOnly	—	9	SCC1(222)
+entity/tier4/EntityCaveSpider.java	24	EntityCaveSpider	class	EntitySpider	—	153	—	—	4	SCC1(222)
+entity/tier4/EntityCreeder.java	48	EntityCreeder	class	EntitySpider	Light	504	SideOnly	—	9	SCC1(222)
+entity/tier4/EntityCreeder.java	461	EntityCreeder.EntityAICreeperSwell	class	EntityAIBase	—	504	SideOnly	—	9	SCC1(222)
+entity/tier4/EntityEnderman.java	72	EntityEnderman	class	EntityFriendlyCreature	IJumpingMount, Armored, Ender	932	—	—	11	SCC1(222)
+entity/tier4/EntityEnderman.java	859	EntityEnderman.AIPlaceBlock	class	EntityAIBase	—	932	—	—	11	SCC1(222)
+entity/tier4/EntityEnderman.java	893	EntityEnderman.AITakeBlock	class	EntityAIBase	—	932	—	—	11	SCC1(222)
+entity/tier4/EntityGhast.java	53	EntityGhast	class	EntityFriendlyCreature	Massive, Flying, Light	721	SideOnly	—	12	SCC1(222)
+entity/tier4/EntityGhast.java	445	EntityGhast.AIFireballAttack	class	EntityAIBase	—	721	SideOnly	—	12	SCC1(222)
+entity/tier4/EntityGhast.java	529	EntityGhast.AILookAround	class	EntityAIBase	—	721	SideOnly	—	12	SCC1(222)
+entity/tier4/EntityGhast.java	561	EntityGhast.AIRandomFly	class	EntityAIBase	—	721	SideOnly	—	12	SCC1(222)
+entity/tier4/EntityGhast.java	625	EntityGhast.GhastMoveHelper	class	EntityMoveHelper	—	721	SideOnly	—	12	SCC1(222)
+entity/tier4/EntityGuardian.java	48	EntityGuardian	class	EntityFriendlyCreature	Armored	771	client API,SideOnly	—	6	SCC1(222)
+entity/tier4/EntityGuardian.java	619	EntityGuardian.AIGuardianAttack	class	EntityAIBase	—	771	client API,SideOnly	—	6	SCC1(222)
+entity/tier4/EntityGuardian.java	709	EntityGuardian.GuardianMoveHelper	class	EntityMoveHelper	—	771	client API,SideOnly	—	6	SCC1(222)
+entity/tier4/EntityIceSpider.java	20	EntityIceSpider	class	EntitySpider	—	97	—	—	4	SCC1(222)
+entity/tier4/EntityIcyEnderCreeper.java	59	EntityIcyEnderCreeper	class	EntityFriendlyCreature	IJumpingMount, Armored, Ender	599	—	—	9	SCC1(222)
+entity/tier4/EntityLargeFireballOther.java	20	EntityLargeFireballOther	class	EntityLargeFireball	—	91	SideOnly	—	2	SCC1(222)
+entity/tier4/EntityPigZombie.java	39	EntityPigZombie	class	EntityZombie	IJumpingMount	387	—	—	4	SCC1(222)
+entity/tier4/EntityPotionOther.java	27	EntityPotionOther	class	EntityPotion	—	235	—	—	4	SCC1(222)
+entity/tier4/EntityPrisonSpider.java	17	EntityPrisonSpider	class	EntitySpider	—	68	—	—	4	SCC1(222)
+entity/tier4/EntityShulker.java	63	EntityShulker	class	EntityFriendlyCreature	Armored, Structure, Ender	1079	SideOnly	—	9	SCC1(222)
+entity/tier4/EntityShulker.java	969	EntityShulker.AIAttack	class	EntityAIBase	—	1079	SideOnly	—	9	SCC1(222)
+entity/tier4/EntityShulker.java	1033	EntityShulker.AIPeek	class	EntityAIBase	—	1079	SideOnly	—	9	SCC1(222)
+entity/tier4/EntityShulker.java	1068	EntityShulker.BodyHelper	class	EntityBodyHelper	—	1079	SideOnly	—	9	SCC1(222)
+entity/tier4/EntityShulkerBulletFriendly.java	28	EntityShulkerBulletFriendly	class	EntityShulkerBullet	—	126	SideOnly	—	2	SCC1(222)
+entity/tier4/EntitySmallFireballOther.java	20	EntitySmallFireballOther	class	EntitySmallFireball	—	119	—	—	1	SCC1(222)
+entity/tier4/EntityVindicator.java	43	EntityVindicator	class	EntityAbstractIllagers	—	312	SideOnly	—	8	SCC1(222)
+entity/tier4/EntityWitch.java	56	EntityWitch	class	EntityFriendlyCreature	IRangedAttackMob, Light	381	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityAbomniableSnowman.java	59	EntityAbomniableSnowman	class	EntityFriendlyCreature	IRangedAttackMob, Armored, Massive, Elemental	624	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityAbomniableSnowman.java	486	EntityAbomniableSnowman.AISpecialRangedAttack	class	EntityAIBase	—	624	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityDisintigrationRay.java	16	EntityDisintigrationRay	class	EntityFireball	—	163	—	—	1	SCC1(222)
+entity/tier5/EntityElderGuardian.java	29	EntityElderGuardian	class	EntityGuardian	Massive	189	—	—	5	SCC1(222)
+entity/tier5/EntityEnderDragon.java	79	EntityEnderDragon	class	EntityFriendlyCreature	IEntityMultiPart, Massive, Flying, Armored, Ender	1952	SideOnly	—	21	SCC1(222)
+entity/tier5/EntityEversource.java	35	EntityEversource	class	EntityFriendlyCreature	IJumpingMount, Light	409	—	—	8	SCC1(222)
+entity/tier5/EntityEvoker.java	65	EntityEvoker	class	EntitySpellcasterIllager	IRangedAttackMob	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	404	EntityEvoker.AIAttackSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	529	EntityEvoker.AIFireballSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	586	EntityEvoker.AISmallFireballSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	643	EntityEvoker.AIPoisonSpraySpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	700	EntityEvoker.AIMagicMissileSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	769	EntityEvoker.AIDisintigrationRaySpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	840	EntityEvoker.AIFrostRaySpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	911	EntityEvoker.AILightningBoltSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	986	EntityEvoker.AISummonSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	1211	EntityEvoker.AISummonMeteorStormSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	1290	EntityEvoker.AIWololoSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	1398	EntityEvoker.AIConvertingSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	1512	EntityEvoker.AIReinforcingSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvoker.java	1669	EntityEvoker.AIPolymorphSpell	class	EntitySpellcasterIllager.AIUseSpell	—	1799	—	271,814,885,956	31	SCC1(222)
+entity/tier5/EntityEvokerFangOther.java	21	EntityEvokerFangOther	class	EntityEvokerFangs	—	200	SideOnly	—	1	SCC1(222)
+entity/tier5/EntityFrostRay.java	15	EntityFrostRay	class	EntityFireball	—	152	—	—	1	SCC1(222)
+entity/tier5/EntityGhasther.java	60	EntityGhasther	class	EntityFriendlyCreature	Massive, Flying, Armored, IMusicInteractable	1004	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityGhasther.java	550	EntityGhasther.AIFireballAttack	class	EntityAIBase	—	1004	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityGhasther.java	818	EntityGhasther.AILookAround	class	EntityAIBase	—	1004	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityGhasther.java	850	EntityGhasther.AIRandomFly	class	EntityAIBase	—	1004	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityGhasther.java	915	EntityGhasther.GhastMoveHelper	class	EntityMoveHelper	—	1004	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityGhasther.java	971	EntityGhasther.EnumBehaviour	enum	—	—	1004	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityGiant.java	47	EntityGiant	class	EntityFriendlyCreature	Massive, Armored	402	—	—	9	SCC1(222)
+entity/tier5/EntityIceGolem.java	57	EntityIceGolem	class	EntityFriendlyCreature	IRangedAttackMob, Armored, Elemental	423	SideOnly	—	12	SCC1(222)
+entity/tier5/EntityIllusioner.java	61	EntityIllusioner	class	EntitySpellcasterIllager	IRangedAttackMob	911	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityIllusioner.java	320	EntityIllusioner.EntityAIPanicFear	class	EntityAIBase	—	911	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityIllusioner.java	394	EntityIllusioner.AIFearSpell	class	EntitySpellcasterIllager.AIUseSpell	—	911	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityIllusioner.java	467	EntityIllusioner.AIBlindnessSpell	class	EntitySpellcasterIllager.AIUseSpell	—	911	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityIllusioner.java	538	EntityIllusioner.AIMirriorSpell	class	EntitySpellcasterIllager.AIUseSpell	—	911	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityIllusioner.java	588	EntityIllusioner.AIDisguiseSpell	class	EntitySpellcasterIllager.AIUseSpell	—	911	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityIllusioner.java	670	EntityIllusioner.AIReinforcingSpell	class	EntitySpellcasterIllager.AIUseSpell	—	911	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityIllusioner.java	777	EntityIllusioner.AIIllusionFormSpell	class	EntitySpellcasterIllager.AIUseSpell	—	911	SideOnly	—	9	SCC1(222)
+entity/tier5/EntityInvisibleFangsProjectile.java	20	EntityInvisibleFangsProjectile	class	EntitySmallFireball	—	158	—	—	2	SCC1(222)
+entity/tier5/EntityIronGolem.java	63	EntityIronGolem	class	EntityFriendlyCreature	Armored	515	SideOnly	—	11	SCC1(222)
+entity/tier5/EntityMagicMissile.java	23	EntityMagicMissile	class	EntityFireball	—	175	—	—	2	SCC1(222)
+entity/tier5/EntityMagmaGolem.java	53	EntityMagmaGolem	class	EntityFriendlyCreature	Armored, Elemental	430	SideOnly	—	10	SCC1(222)
+entity/tier5/EntityPoisonSpray.java	20	EntityPoisonSpray	class	EntitySnowball	—	95	—	—	2	SCC1(222)
+entity/tier5/EntityPrisonGolem.java	60	EntityPrisonGolem	class	EntityFriendlyCreature	Armored	429	SideOnly	—	9	SCC1(222)
+entity/tier5/EntitySnowballHarmful.java	21	EntitySnowballHarmful	class	EntitySnowball	—	85	SideOnly	—	1	SCC1(222)
+entity/tier5/EntityWither.java	74	EntityWither	class	EntityFriendlyCreature	IEntityMultiPart, IRangedAttackMob, IJumpingMount, Flying, Armored, Undead, IMusicInteractable	1544	SideOnly	—	16	SCC1(222)
+entity/tier5/EntityWither.java	1509	EntityWither.AIDoNothing	class	EntityAIBase	—	1544	SideOnly	—	16	SCC1(222)
+entity/tier5/EntityWitherSkullOther.java	23	EntityWitherSkullOther	class	EntityWitherSkull	—	106	SideOnly	—	2	SCC1(222)
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	43	EntityAreaEffectCloudOther	class	Entity	—	626	—	—	1	SCC1(222)
+entity/tier5/dragonphases/EntityDragonFireballOther.java	23	EntityDragonFireballOther	class	EntityDragonFireball	—	138	SideOnly	—	2	SCC1(222)
+entity/tier5/dragonphases/IPhase.java	10	IPhase	interface	—	—	25	—	—	1	SCC1(222)
+entity/tier5/dragonphases/PhaseApproachOwner.java	9	PhaseApproachOwner	class	PhaseBaseFriendly	—	92	—	—	3	SCC1(222)
+entity/tier5/dragonphases/PhaseBaseFriendly.java	11	PhaseBaseFriendly	class	—	IPhase	47	—	—	2	SCC1(222)
+entity/tier5/dragonphases/PhaseBreathing.java	8	PhaseBreathing	class	PhaseBaseFriendly	—	116	—	—	4	SCC1(222)
+entity/tier5/dragonphases/PhaseCircle.java	8	PhaseCircle	class	PhaseBaseFriendly	—	131	—	—	5	SCC1(222)
+entity/tier5/dragonphases/PhaseDeath.java	6	PhaseDeath	class	PhaseBaseFriendly	—	65	—	—	3	SCC1(222)
+entity/tier5/dragonphases/PhaseFaceNearestEnemy.java	8	PhaseFaceNearestEnemy	class	PhaseBaseFriendly	—	70	—	—	4	SCC1(222)
+entity/tier5/dragonphases/PhaseFireballAndStrafe.java	11	PhaseFireballAndStrafe	class	PhaseBaseFriendly	—	172	—	—	4	SCC1(222)
+entity/tier5/dragonphases/PhaseHoveringOverOwner.java	8	PhaseHoveringOverOwner	class	PhaseBaseFriendly	—	89	—	—	4	SCC1(222)
+entity/tier5/dragonphases/PhaseIdleHover.java	5	PhaseIdleHover	class	PhaseBaseFriendly	—	44	—	—	3	SCC1(222)
+entity/tier5/dragonphases/PhaseList.java	7	PhaseList	class	—	—	71	—	—	13	SCC1(222)
+entity/tier5/dragonphases/PhaseManager.java	4	PhaseManager	class	—	—	45	—	—	3	SCC1(222)
+entity/tier5/dragonphases/PhasePreBreathing.java	5	PhasePreBreathing	class	PhaseBaseFriendly	—	49	—	—	3	SCC1(222)
+entity/tier5/dragonphases/PhaseRamAttack.java	5	PhaseRamAttack	class	PhaseBaseFriendly	—	59	—	—	3	SCC1(222)
+entity/tier5/dragonphases/PhaseTakeoff.java	10	PhaseTakeoff	class	PhaseBaseFriendly	—	67	—	—	3	SCC1(222)
+entity/tier6/EntityCommandBlockWither.java	64	EntityCommandBlockWither	class	EntityFriendlyCreature	IRangedAttackMob, Massive, Armored, Flying, Undead, IMusicInteractable	857	SideOnly	—	21	SCC1(222)
+entity/tier6/EntityCommandBlockWither.java	826	EntityCommandBlockWither.AIDoNothing	class	EntityAIBase	—	857	SideOnly	—	21	SCC1(222)
+entity/tier6/EntityWitherStorm.java	63	EntityWitherStorm	class	EntityFriendlyCreature	Massive, Armored, Flying, Undead, IMusicInteractable	1650	SideOnly	—	17	SCC1(222)
+entity/tier6/EntityWitherStorm.java	1475	EntityWitherStorm.AILookAround	class	EntityAIBase	—	1650	SideOnly	—	17	SCC1(222)
+entity/tier6/EntityWitherStorm.java	1503	EntityWitherStorm.AIRandomFly	class	EntityAIBase	—	1650	SideOnly	—	17	SCC1(222)
+entity/tier6/EntityWitherStorm.java	1580	EntityWitherStorm.WitherStormMoveHelper	class	EntityMoveHelper	—	1650	SideOnly	—	17	SCC1(222)
+entity/tier6/EntityWitherStormHead.java	64	EntityWitherStormHead	class	EntityFriendlyCreature	IRangedAttackMob, Massive, Armored, Flying, Undead, IBeamHitboxHandler	725	SideOnly	—	23	SCC1(222)
+entity/tier6/EntityWitherStormSkull.java	31	EntityWitherStormSkull	class	EntityFireball	—	231	SideOnly	—	3	SCC1(222)
+entity/tier6/EntityWitherStormTentacle.java	44	EntityWitherStormTentacle	class	EntityFriendlyCreature	Massive, Armored, Flying, Undead	481	SideOnly	—	12	SCC1(222)
+entity/tier6/EntityWitherStormTentacleDevourer.java	44	EntityWitherStormTentacleDevourer	class	EntityFriendlyCreature	Massive, Armored, Flying, Undead	465	SideOnly	—	12	SCC1(222)
+entity/tier6/EnumWitherStormPhase.java	3	EnumWitherStormPhase	enum	—	—	9	—	—	0	—
+events/EngenderEventHandler.java	113	EngenderEventHandler	class	—	—	1131	client API,SideOnly	234,322	50	SCC1(222)
+events/MobChunkLoader.java	18	MobChunkLoader	class	—	LoadingCallback	80	—	—	1	SCC1(222)
+gui/GuiEngenderFusionCrafter.java	14	GuiEngenderFusionCrafter	class	GuiContainer	—	83	client API,SideOnly,client role	—	2	SCC1(222)
+gui/GuiEngenderMobInventory.java	37	GuiEngenderMobInventory	class	GuiContainer	—	495	client API,SideOnly,client role	—	12	SCC1(222)
+items/ItemAbomniableSnowmanItem.java	24	ItemAbomniableSnowmanItem	class	ItemTierItem	—	97	client API	—	4	SCC1(222)
+items/ItemBatItem.java	14	ItemBatItem	class	ItemTierItem	—	70	—	—	3	SCC1(222)
+items/ItemBlazeItem.java	15	ItemBlazeItem	class	ItemTierItem	—	75	—	—	3	SCC1(222)
+items/ItemCarrier.java	36	ItemCarrier	class	Item	—	249	client API,SideOnly	—	7	SCC1(222)
+items/ItemCaveSpiderItem.java	15	ItemCaveSpiderItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemChickenItem.java	14	ItemChickenItem	class	ItemTierItem	—	72	—	—	3	SCC1(222)
+items/ItemChickenJockeyItem.java	16	ItemChickenJockeyItem	class	ItemTierItem	—	89	—	—	4	SCC1(222)
+items/ItemCleaver.java	38	ItemCleaver	class	ItemSword	—	180	client API	—	2	SCC1(222)
+items/ItemCommandingStaff.java	40	ItemCommandingStaff	class	Item	—	163	client API,SideOnly	—	5	SCC1(222)
+items/ItemConvertingStaff.java	35	ItemConvertingStaff	class	Item	—	147	client API,SideOnly	—	4	SCC1(222)
+items/ItemCowItem.java	14	ItemCowItem	class	ItemTierItem	—	72	—	—	3	SCC1(222)
+items/ItemCreederItem.java	21	ItemCreederItem	class	ItemTierItem	—	89	client API	—	3	SCC1(222)
+items/ItemCreeperItem.java	15	ItemCreeperItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemDragonsHorn.java	35	ItemDragonsHorn	class	Item	—	146	client API	—	5	SCC1(222)
+items/ItemElderGuardianItem.java	16	ItemElderGuardianItem	class	ItemTierItem	—	82	—	—	4	SCC1(222)
+items/ItemEnderDragonItem.java	17	ItemEnderDragonItem	class	ItemTierItem	—	86	—	—	5	SCC1(222)
+items/ItemEndermanItem.java	15	ItemEndermanItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemEndermiteItem.java	16	ItemEndermiteItem	class	ItemTierItem	—	80	—	—	3	SCC1(222)
+items/ItemEngenderStatChecker.java	20	ItemEngenderStatChecker	class	Item	—	69	client API	—	3	SCC1(222)
+items/ItemEversourceItem.java	22	ItemEversourceItem	class	ItemTierItem	—	94	client API	—	4	SCC1(222)
+items/ItemEvokerItem.java	16	ItemEvokerItem	class	ItemTierItem	—	81	—	—	4	SCC1(222)
+items/ItemFusion.java	15	ItemFusion	class	Item	—	54	client API	—	2	SCC1(222)
+items/ItemFusionMCSM.java	13	ItemFusionMCSM	class	ItemFusion	—	25	client API	—	2	SCC1(222)
+items/ItemGhastItem.java	15	ItemGhastItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemGhastherItem.java	22	ItemGhastherItem	class	ItemTierItem	—	94	client API	—	4	SCC1(222)
+items/ItemGiantItem.java	16	ItemGiantItem	class	ItemTierItem	—	82	—	—	4	SCC1(222)
+items/ItemGuardianItem.java	15	ItemGuardianItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemHeroMaker.java	22	ItemHeroMaker	class	Item	—	72	client API	—	3	SCC1(222)
+items/ItemHuskItem.java	15	ItemHuskItem	class	ItemTierItem	—	78	—	—	3	SCC1(222)
+items/ItemIceGolemItem.java	22	ItemIceGolemItem	class	ItemTierItem	—	94	client API	—	4	SCC1(222)
+items/ItemIceSpiderItem.java	21	ItemIceSpiderItem	class	ItemTierItem	—	89	client API	—	3	SCC1(222)
+items/ItemIcyEnderCreeperItem.java	21	ItemIcyEnderCreeperItem	class	ItemTierItem	—	89	client API	—	3	SCC1(222)
+items/ItemIllusionerItem.java	16	ItemIllusionerItem	class	ItemTierItem	—	81	—	—	4	SCC1(222)
+items/ItemIronGolemItem.java	16	ItemIronGolemItem	class	ItemTierItem	—	82	—	—	4	SCC1(222)
+items/ItemKillerBunnyItem.java	15	ItemKillerBunnyItem	class	ItemTierItem	—	78	—	—	3	SCC1(222)
+items/ItemLastChance.java	20	ItemLastChance	class	ItemSimpleFoiled	—	67	client API	—	3	SCC1(222)
+items/ItemLearningBook.java	19	ItemLearningBook	class	ItemSimpleFoiled	—	238	client API	—	3	SCC1(222)
+items/ItemLlamaItem.java	15	ItemLlamaItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemMagmaCubeItem.java	15	ItemMagmaCubeItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemMagmaGolemItem.java	22	ItemMagmaGolemItem	class	ItemTierItem	—	93	client API	—	4	SCC1(222)
+items/ItemManaCollector.java	29	ItemManaCollector	class	ItemSimpleFoiled	baubles.api.IBauble	340	client API,SideOnly	—	3	SCC1(222)
+items/ItemMooshroomItem.java	14	ItemMooshroomItem	class	ItemTierItem	—	71	—	—	3	SCC1(222)
+items/ItemMoralHorn.java	31	ItemMoralHorn	class	Item	—	112	client API	—	3	SCC1(222)
+items/ItemOcelotItem.java	14	ItemOcelotItem	class	ItemTierItem	—	71	—	—	3	SCC1(222)
+items/ItemParrotItem.java	14	ItemParrotItem	class	ItemTierItem	—	71	—	—	3	SCC1(222)
+items/ItemPigItem.java	14	ItemPigItem	class	ItemTierItem	—	71	—	—	3	SCC1(222)
+items/ItemPigZombieItem.java	15	ItemPigZombieItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemPolarBearItem.java	15	ItemPolarBearItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemPortalStaff.java	33	ItemPortalStaff	class	Item	—	138	client API,SideOnly	—	4	SCC1(222)
+items/ItemPrisonGolemItem.java	22	ItemPrisonGolemItem	class	ItemTierItem	—	93	client API	—	4	SCC1(222)
+items/ItemPrisonSlimeItem.java	21	ItemPrisonSlimeItem	class	ItemTierItem	—	88	client API	—	3	SCC1(222)
+items/ItemPrisonSpiderItem.java	21	ItemPrisonSpiderItem	class	ItemTierItem	—	88	client API	—	3	SCC1(222)
+items/ItemPrisonZombieItem.java	21	ItemPrisonZombieItem	class	ItemTierItem	—	89	client API	—	3	SCC1(222)
+items/ItemRabbitItem.java	14	ItemRabbitItem	class	ItemTierItem	—	71	—	—	3	SCC1(222)
+items/ItemSheepItem.java	14	ItemSheepItem	class	ItemTierItem	—	71	—	—	3	SCC1(222)
+items/ItemShulkerItem.java	16	ItemShulkerItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemSilverfishItem.java	16	ItemSilverfishItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemSkeletonItem.java	17	ItemSkeletonItem	class	ItemTierItem	—	80	—	—	3	SCC1(222)
+items/ItemSkeletonTrapItem.java	25	ItemSkeletonTrapItem	class	ItemTierItem	—	119	—	—	4	SCC1(222)
+items/ItemSlimeItem.java	15	ItemSlimeItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemSnowmanItem.java	15	ItemSnowmanItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemSpiderItem.java	15	ItemSpiderItem	class	ItemTierItem	—	77	—	—	3	SCC1(222)
+items/ItemSpiderJockeyItem.java	16	ItemSpiderJockeyItem	class	ItemTierItem	—	86	—	—	4	SCC1(222)
+items/ItemSquidItem.java	19	ItemSquidItem	class	ItemTierItem	—	84	client API,SideOnly	—	3	SCC1(222)
+items/ItemStrayItem.java	17	ItemStrayItem	class	ItemTierItem	—	80	—	—	3	SCC1(222)
+items/ItemSummoningStaff.java	39	ItemSummoningStaff	class	Item	—	179	client API,SideOnly	—	4	SCC1(222)
+items/ItemTierItem.java	12	ItemTierItem	class	Item	—	44	—	—	1	SCC1(222)
+items/ItemTrainingStick.java	21	ItemTrainingStick	class	Item	—	85	client API	—	2	SCC1(222)
+items/ItemVexItem.java	15	ItemVexItem	class	ItemTierItem	—	78	—	—	3	SCC1(222)
+items/ItemVillagerItem.java	15	ItemVillagerItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemVindicatorItem.java	15	ItemVindicatorItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemWitchItem.java	15	ItemWitchItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemWitherItem.java	17	ItemWitherItem	class	ItemTierItem	—	85	—	—	4	SCC1(222)
+items/ItemWitherSkeletonItem.java	17	ItemWitherSkeletonItem	class	ItemTierItem	—	84	—	—	3	SCC1(222)
+items/ItemWitherStormItem.java	21	ItemWitherStormItem	class	ItemTierItem	—	95	client API	—	4	SCC1(222)
+items/ItemWolfItem.java	15	ItemWolfItem	class	ItemTierItem	—	76	—	—	3	SCC1(222)
+items/ItemZombieItem.java	15	ItemZombieItem	class	ItemTierItem	—	78	—	—	3	SCC1(222)
+models/ICappedModel.java	3	ICappedModel	interface	—	—	5	client role	—	0	—
+models/ModelBat.java	10	ModelBat	class	ModelBase	—	104	client API,SideOnly,client role	—	2	—
+models/ModelBlaze.java	10	ModelBlaze	class	ModelBase	ICappedModel	166	client API,SideOnly,client role	—	2	—
+models/ModelCommandBlockWither.java	9	ModelCommandBlockWither	class	ModelBase	—	167	client API,client role	—	1	—
+models/ModelCommandBlockWitherBody.java	9	ModelCommandBlockWitherBody	class	ModelBase	—	80	client API,client role	—	0	—
+models/ModelCreeder.java	11	ModelCreeder	class	ModelBase	ICappedModel	210	client API,client role	—	2	—
+models/ModelCreeper.java	10	ModelCreeper	class	ModelBase	ICappedModel	157	client API,SideOnly,client role	—	2	—
+models/ModelDarkness.java	10	ModelDarkness	class	ModelBase	—	231	client API,SideOnly,client role	—	1	—
+models/ModelEnderDragon.java	11	ModelEnderDragon	class	ModelBase	—	239	client API,SideOnly,client role	—	1	—
+models/ModelEnderman.java	11	ModelEnderman	class	ModelBiped	ICappedModel	276	client API,SideOnly,client role	—	3	—
+models/ModelEndermite.java	11	ModelEndermite	class	ModelBase	—	65	client API,SideOnly,client role	—	1	—
+models/ModelGhast.java	14	ModelGhast	class	ModelBase	—	90	client API,SideOnly,client role	—	1	—
+models/ModelGhasther.java	17	ModelGhasther	class	ModelBase	—	110	client API,client role	—	1	—
+models/ModelGiant.java	10	ModelGiant	class	ModelBiped	ICappedModel	122	client API,SideOnly,client role	—	2	—
+models/ModelGiantMagmaGolem.java	13	ModelGiantMagmaGolem	class	ModelBase	—	204	client API,client role	—	0	—
+models/ModelGuardian.java	11	ModelGuardian	class	ModelBase	—	131	client API,SideOnly,client role	—	1	—
+models/ModelIceGolem.java	11	ModelIceGolem	class	ModelBase	ICappedModel	153	client API,SideOnly,client role	—	2	—
+models/ModelIcyEnderCreeper.java	10	ModelIcyEnderCreeper	class	ModelBiped	—	249	client API,SideOnly,client role	—	1	—
+models/ModelIllager.java	13	ModelIllager	class	ModelBase	—	178	client API,SideOnly,client role	—	2	—
+models/ModelIronGolem.java	12	ModelIronGolem	class	ModelBase	ICappedModel	173	client API,SideOnly,client role	—	2	—
+models/ModelLlama.java	10	ModelLlama	class	ModelQuadruped	—	92	client API,SideOnly,client role	—	0	—
+models/ModelMagmaCube.java	9	ModelMagmaCube	class	ModelBase	—	61	client API,SideOnly,client role	—	1	—
+models/ModelOcelot.java	11	ModelOcelot	class	ModelBase	—	169	client API,SideOnly,client role	—	1	—
+models/ModelParrot.java	12	ModelParrot	class	ModelBase	—	217	client API,SideOnly,client role	—	1	—
+models/ModelParrot.java	209	ModelParrot.State	enum	—	—	217	client API,SideOnly,client role	—	1	—
+models/ModelPolarBear.java	12	ModelPolarBear	class	ModelQuadruped	—	120	client API,SideOnly,client role	—	1	—
+models/ModelPortal.java	7	ModelPortal	class	net.minecraft.client.model.ModelBase	—	122	client API,client role	—	1	—
+models/ModelPrisonSpider.java	9	ModelPrisonSpider	class	ModelBase	—	166	client API,SideOnly,client role	—	1	—
+models/ModelRabbit.java	11	ModelRabbit	class	ModelBase	—	169	client API,SideOnly,client role	—	1	—
+models/ModelSans.java	12	ModelSans	class	ModelBase	—	161	client API,client role	—	0	—
+models/ModelSheep1.java	9	ModelSheep1	class	ModelQuadruped	—	50	client API,SideOnly,client role	—	1	—
+models/ModelSheep2.java	9	ModelSheep2	class	ModelQuadruped	—	37	client API,SideOnly,client role	—	1	—
+models/ModelShulker.java	11	ModelShulker	class	ModelBase	—	83	client API,SideOnly,client role	—	1	—
+models/ModelSilverfish.java	11	ModelSilverfish	class	ModelBase	—	101	client API,SideOnly,client role	—	1	—
+models/ModelSkeleton.java	16	ModelSkeleton	class	ModelBiped	ICappedModel	222	client API,SideOnly,client role	—	2	—
+models/ModelSlime.java	9	ModelSlime	class	ModelBase	—	54	client API,SideOnly,client role	—	0	—
+models/ModelSnowMan.java	11	ModelSnowMan	class	ModelBase	ICappedModel	94	client API,SideOnly,client role	—	1	—
+models/ModelSpider.java	9	ModelSpider	class	ModelBase	—	163	client API,SideOnly,client role	—	1	—
+models/ModelStormSkull.java	6	ModelStormSkull	class	net.minecraft.client.model.ModelBase	—	39	client API,client role	—	0	—
+models/ModelTractorBeam.java	5	ModelTractorBeam	class	net.minecraft.client.model.ModelBase	—	28	client API,client role	—	0	—
+models/ModelVex.java	14	ModelVex	class	ModelBiped	—	132	client API,SideOnly,client role	—	2	—
+models/ModelVindicator.java	14	ModelVindicator	class	ModelIllager	ICappedModel	128	client API,SideOnly,client role	—	2	—
+models/ModelWitch.java	12	ModelWitch	class	ModelVillager	ICappedModel	93	client API,SideOnly,client role	—	2	—
+models/ModelWither.java	11	ModelWither	class	ModelBase	ICappedModel	151	client API,SideOnly,client role	—	2	—
+models/ModelWitherStorm.java	5	ModelWitherStorm	class	net.minecraft.client.model.ModelBase	—	268	client API,client role	—	0	—
+models/ModelWitherStormBody.java	8	ModelWitherStormBody	class	ModelBase	—	123	client API,client role	—	0	—
+models/ModelWitherStormHead.java	9	ModelWitherStormHead	class	ModelBase	—	230	client API,client role	—	1	—
+models/ModelWitherStormTentecle.java	8	ModelWitherStormTentecle	class	ModelBase	—	123	client API,client role	—	1	—
+models/ModelWitherStormTentecleDevourer.java	8	ModelWitherStormTentecleDevourer	class	ModelBase	—	123	client API,client role	—	1	—
+models/ModelWolf.java	11	ModelWolf	class	ModelBase	—	136	client API,SideOnly,client role	—	1	—
+models/ModelZombie.java	11	ModelZombie	class	ModelBiped	ICappedModel	189	client API,client role	—	3	—
+models/ModelZombieVillager.java	11	ModelZombieVillager	class	ModelBiped	ICappedModel	180	client API,SideOnly,client role	—	3	—
+network/NetworkReciever.java	8	NetworkReciever	class	—	INetworkReciever	39	—	—	2	SCC1(222)
+nexudium/EngenderTeam.java	15	EngenderTeam	class	—	—	87	—	—	0	—
+nexudium/Nexudium.java	14	Nexudium	class	—	—	109	—	—	2	SCC1(222)
+nexudium/NexudiumClient.java	7	NexudiumClient	class	Nexudium	—	47	client API,client role	—	1	SCC1(222)
+nexudium/NexudiumServer.java	11	NexudiumServer	class	Nexudium	—	54	—	—	2	SCC1(222)
+particles/ParticleCustom.java	7	ParticleCustom	class	Particle	—	21	client API,client role	—	0	—
+particles/ParticleMobAppearanceEngender.java	17	ParticleMobAppearanceEngender	class	Particle	—	107	client API,SideOnly,client role	—	1	—
+particles/ParticleMobAppearanceEngender.java	99	ParticleMobAppearanceEngender.Factory	class	—	IParticleFactory	107	client API,SideOnly,client role	—	1	—
+registry/EBlock.java	14	EBlock	class	—	—	55	client API,SideOnly	—	3	SCC1(222)
+registry/EEffect.java	16	EEffect	class	—	—	36	—	—	2	SCC1(222)
+registry/EEnchant.java	15	EEnchant	class	—	—	35	—	—	7	SCC1(222)
+registry/EEntity.java	24	EEntity	class	—	—	118	—	—	70	SCC1(222)
+registry/EItem.java	22	EItem	class	—	—	1018	client API	—	78	SCC1(222)
+registry/ELoot.java	8	ELoot	class	LootTableList	—	203	—	—	1	SCC1(222)
+registry/EParticle.java	10	EParticle	class	—	—	20	client API,client role	—	1	—
+registry/ESetup.java	11	ESetup	class	—	—	21	—	—	2	SCC1(222)
+registry/ESound.java	7	ESound	class	—	—	179	—	—	1	SCC1(222)
+registry/ESpawner.java	6	ESpawner	class	—	—	25	—	—	0	—
+registry/ETab.java	7	ETab	class	—	—	22	—	—	2	SCC1(222)
+registry/ETextures.java	12	ETextures	class	—	—	48	client API,client role	—	1	SCC1(222)
+renders/LayerArrowCustomSized.java	15	LayerArrowCustomSized	class	—	net.minecraft.client.renderer.entity.layers.LayerRenderer<EntityLivingBase>	72	client API,SideOnly,client role	—	0	—
+renders/LayerCreederCharge.java	10	LayerCreederCharge	class	—	LayerRenderer<EntityCreeder>	59	client API,SideOnly,client role	—	3	SCC2(3)
+renders/LayerCreederEyes.java	9	LayerCreederEyes	class	—	LayerRenderer<EntityLivingBase>	58	client API,client role	—	2	SCC2(3)
+renders/LayerCreeperCharge.java	10	LayerCreeperCharge	class	—	LayerRenderer<EntityCreeper>	63	client API,SideOnly,client role	—	3	SCC3(3)
+renders/LayerCreeperGlow.java	6	LayerCreeperGlow	class	—	LayerRenderer<EntityCreeper>	19	client API,SideOnly,client role	—	2	SCC3(3)
+renders/LayerCustomArmor.java	10	LayerCustomArmor	class	LayerArmorBase<ModelBiped>	—	61	client API,SideOnly,client role	—	0	—
+renders/LayerCustomElytra.java	18	LayerCustomElytra	class	—	LayerRenderer<EntityFriendlyCreature>	83	client API,SideOnly,client role	—	1	—
+renders/LayerCustomHeadEngender.java	48	LayerCustomHeadEngender	class	—	LayerRenderer<EntityLivingBase>	167	client API,SideOnly,client role	—	20	—
+renders/LayerDarknessEyes.java	8	LayerDarknessEyes	class	—	LayerRenderer<EntityDarkness>	48	client API,client role	—	2	SCC4(2)
+renders/LayerEnderDragonDeath.java	15	LayerEnderDragonDeath	class	—	LayerRenderer<EntityEnderDragon>	134	client API,SideOnly,client role	—	1	—
+renders/LayerEnderDragonEyes.java	8	LayerEnderDragonEyes	class	—	LayerRenderer<EntityEnderDragon>	48	client API,client role	—	2	SCC5(2)
+renders/LayerEndermanEyes.java	10	LayerEndermanEyes	class	—	net.minecraft.client.renderer.entity.layers.LayerRenderer<EntityLivingBase>	77	client API,SideOnly,client role	—	2	SCC6(3)
+renders/LayerEversource.java	12	LayerEversource	class	—	LayerRenderer<EntityEversource>	41	client API,SideOnly,client role	—	1	—
+renders/LayerGhastEyes.java	6	LayerGhastEyes	class	—	LayerRenderer<EntityGhast>	23	client API,SideOnly,client role	—	2	SCC7(2)
+renders/LayerHeldBlock.java	13	LayerHeldBlock	class	—	LayerRenderer<EntityLivingBase>	65	client API,SideOnly,client role	—	2	SCC6(3)
+renders/LayerHeldItemWitch.java	16	LayerHeldItemWitch	class	—	net.minecraft.client.renderer.entity.layers.LayerRenderer<EntityLivingBase>	94	client API,SideOnly,client role	—	3	SCC8(2)
+renders/LayerIceSpiderEyes.java	8	LayerIceSpiderEyes	class	—	LayerRenderer<EntityIceSpider>	56	client API,client role	—	2	—
+renders/LayerIronGolemFlower.java	12	LayerIronGolemFlower	class	—	net.minecraft.client.renderer.entity.layers.LayerRenderer<EntityLivingBase>	56	client API,SideOnly,client role	—	3	SCC9(2)
+renders/LayerLearningBook.java	48	LayerLearningBook	class	—	LayerRenderer<EntityFriendlyCreature>	214	client API,SideOnly,client role	—	36	—
+renders/LayerMobCape.java	19	LayerMobCape	class	—	LayerRenderer<EntityFriendlyCreature>	93	client API,SideOnly,client role	—	2	—
+renders/LayerMooshroomMushroom.java	11	LayerMooshroomMushroom	class	—	net.minecraft.client.renderer.entity.layers.LayerRenderer<EntityLivingBase>	63	client API,SideOnly,client role	—	2	SCC10(2)
+renders/LayerPortalGlow.java	9	LayerPortalGlow	class	—	LayerRenderer	66	client API,client role	—	2	SCC11(3)
+renders/LayerPortalOverlay.java	11	LayerPortalOverlay	class	—	LayerRenderer	131	client API,client role	—	3	SCC11(3)
+renders/LayerSaddle.java	9	LayerSaddle	class	—	LayerRenderer<EntityLivingBase>	39	client API,SideOnly,client role	—	2	SCC12(2)
+renders/LayerSheepWool.java	10	LayerSheepWool	class	—	LayerRenderer<EntitySheep>	55	client API,SideOnly,client role	—	3	SCC13(2)
+renders/LayerSkeletonType.java	12	LayerSkeletonType	class	—	LayerRenderer<EntitySkeleton>	43	client API,SideOnly,client role	—	2	—
+renders/LayerSlimeGel.java	12	LayerSlimeGel	class	—	LayerRenderer<EntityLivingBase>	50	client API,SideOnly,client role	—	3	SCC14(2)
+renders/LayerSnowmanHead.java	12	LayerSnowmanHead	class	—	LayerRenderer<EntitySnowman>	39	client API,SideOnly,client role	—	1	—
+renders/LayerSpiderEyes.java	9	LayerSpiderEyes	class	—	LayerRenderer<EntityLivingBase>	61	client API,client role	—	2	SCC15(3)
+renders/LayerVillagerArmor.java	7	LayerVillagerArmor	class	LayerBipedArmor	—	22	client API,SideOnly,client role	—	1	—
+renders/LayerWitherAura.java	11	LayerWitherAura	class	—	LayerRenderer<EntityLivingBase>	60	client API,SideOnly,client role	—	3	SCC16(2)
+renders/LayerWitherBody.java	12	LayerWitherBody	class	—	LayerRenderer<EntityLivingBase>	86	client API,SideOnly,client role	—	4	SCC17(3)
+renders/LayerWitherStormBody.java	12	LayerWitherStormBody	class	—	LayerRenderer<EntityWitherStorm>	63	client API,SideOnly,client role	—	4	SCC18(2)
+renders/LayerWitherStormEyes.java	10	LayerWitherStormEyes	class	—	LayerRenderer	56	client API,SideOnly,client role	—	2	—
+renders/LayerWitherStormTDOverlay.java	8	LayerWitherStormTDOverlay	class	—	LayerRenderer	33	client API,SideOnly,client role	—	2	—
+renders/LayerWitherStormTractorBeam.java	11	LayerWitherStormTractorBeam	class	—	LayerRenderer<EntityWitherStormHead>	65	client API,SideOnly,client role	—	4	SCC19(2)
+renders/LayerWitherTractorBeam.java	12	LayerWitherTractorBeam	class	—	LayerRenderer<EntityLivingBase>	63	client API,SideOnly,client role	—	4	SCC17(3)
+renders/RenderAbomniableSnowman.java	19	RenderAbomniableSnowman	class	RenderLiving<EntityAbomniableSnowman>	—	128	client API,SideOnly,client role	—	6	—
+renders/RenderAbomniableSnowman.java	97	RenderAbomniableSnowman.LayerSnowmanHead	class	—	LayerRenderer<EntityAbomniableSnowman>	128	client API,SideOnly,client role	—	6	—
+renders/RenderBat.java	13	RenderBat	class	RenderLiving<EntityBat>	—	98	client API,SideOnly,client role	—	5	—
+renders/RenderBlaze.java	43	RenderBlaze	class	RenderLiving<EntityBlaze>	—	247	client API,SideOnly,client role	—	13	—
+renders/RenderBlaze.java	158	RenderBlaze.LayerHead	class	—	LayerRenderer<EntityLivingBase>	247	client API,SideOnly,client role	—	13	—
+renders/RenderCaveSpider.java	9	RenderCaveSpider	class	RenderSpider<EntityCaveSpider>	—	44	client API,SideOnly,client role	—	2	SCC15(3)
+renders/RenderChicken.java	13	RenderChicken	class	RenderLiving<EntityChicken>	—	87	client API,SideOnly,client role	—	5	—
+renders/RenderCommandBlockWither.java	23	RenderCommandBlockWither	class	RenderLiving<EntityCommandBlockWither>	—	149	client API,SideOnly,client role	—	6	SCC17(3)
+renders/RenderCommandBlockWither.java	100	RenderCommandBlockWither.LayerCommandBlock	class	—	LayerRenderer<EntityCommandBlockWither>	149	client API,SideOnly,client role	—	6	SCC17(3)
+renders/RenderCow.java	13	RenderCow	class	RenderLiving<EntityCow>	—	81	client API,SideOnly,client role	—	5	—
+renders/RenderCreeder.java	14	RenderCreeder	class	RenderLiving<EntityCreeder>	—	106	client API,SideOnly,client role	—	8	SCC2(3)
+renders/RenderCreeper.java	15	RenderCreeper	class	RenderLiving<EntityCreeper>	—	147	client API,SideOnly,client role	—	9	SCC3(3)
+renders/RenderDarkProjectile.java	15	RenderDarkProjectile	class	Render<EntityDarkProjectile>	—	71	client API,client role	—	2	—
+renders/RenderDarkness.java	20	RenderDarkness	class	RenderLiving<EntityDarkness>	—	235	client API,SideOnly,client role	—	4	SCC4(2)
+renders/RenderEnderDragon.java	20	RenderEnderDragon	class	RenderLiving<EntityEnderDragon>	—	226	client API,SideOnly,client role	—	6	SCC5(2)
+renders/RenderEnderman.java	16	RenderEnderman	class	RenderLiving<EntityEnderman>	—	141	client API,SideOnly,client role	—	8	SCC6(3)
+renders/RenderEndermite.java	14	RenderEndermite	class	RenderLiving<EntityEndermite>	—	114	client API,SideOnly,client role	—	6	—
+renders/RenderEversource.java	13	RenderEversource	class	RenderLiving<EntityEversource>	—	87	client API,SideOnly,client role	—	6	—
+renders/RenderEvoker.java	15	RenderEvoker	class	RenderLiving<EntityEvoker>	—	124	client API,SideOnly,client role	—	5	—
+renders/RenderGhast.java	14	RenderGhast	class	RenderLiving<EntityGhast>	—	138	client API,SideOnly,client role	—	7	SCC7(2)
+renders/RenderGhasther.java	11	RenderGhasther	class	RenderLiving<EntityGhasther>	—	61	client API,SideOnly,client role	—	6	—
+renders/RenderGiant.java	15	RenderGiant	class	RenderLiving<EntityGiant>	—	152	client API,SideOnly,client role	—	6	—
+renders/RenderGuardian.java	20	RenderGuardian	class	RenderLiving<EntityGuardian>	—	264	client API,SideOnly,client role	—	6	—
+renders/RenderIceGolem.java	20	RenderIceGolem	class	RenderLiving<EntityIceGolem>	—	161	client API,SideOnly,client role	—	6	—
+renders/RenderIceGolem.java	130	RenderIceGolem.LayerSnowmanHead	class	—	LayerRenderer<EntityIceGolem>	161	client API,SideOnly,client role	—	6	—
+renders/RenderIceSpider.java	8	RenderIceSpider	class	RenderSpider<EntityIceSpider>	—	23	client API,SideOnly,client role	—	2	—
+renders/RenderIcyEnderCreeper.java	15	RenderIcyEnderCreeper	class	RenderLiving<EntityIcyEnderCreeper>	—	135	client API,SideOnly,client role	—	5	—
+renders/RenderIllusioner.java	17	RenderIllusioner	class	RenderLiving<EntityIllusioner>	—	125	client API,SideOnly,client role	—	2	—
+renders/RenderIronGolem.java	14	RenderIronGolem	class	RenderLiving<EntityIronGolem>	—	133	client API,SideOnly,client role	—	7	SCC9(2)
+renders/RenderLlama.java	14	RenderLlama	class	RenderLiving<EntityLlama>	—	84	client API,SideOnly,client role	—	5	—
+renders/RenderMagicMissile.java	16	RenderMagicMissile	class	Render<T>	—	69	client API,SideOnly,client role	—	0	—
+renders/RenderMagmaCube.java	13	RenderMagmaCube	class	RenderLiving<EntityMagmaCube>	—	125	client API,SideOnly,client role	—	4	—
+renders/RenderMagmaGolem.java	14	RenderMagmaGolem	class	RenderLiving<EntityMagmaGolem>	—	117	client API,SideOnly,client role	—	6	—
+renders/RenderManaOrb.java	17	RenderManaOrb	class	Render<EntityManaOrb>	—	90	client API,SideOnly,client role	—	1	—
+renders/RenderMooshroom.java	12	RenderMooshroom	class	RenderLiving<EntityMooshroom>	—	80	client API,SideOnly,client role	—	5	SCC10(2)
+renders/RenderNullEntity.java	12	RenderNullEntity	class	Render<Entity>	—	29	client API,SideOnly,client role	—	0	—
+renders/RenderOcelot.java	12	RenderOcelot	class	RenderLiving<EntityOcelot>	—	78	client API,SideOnly,client role	—	4	—
+renders/RenderParrot.java	14	RenderParrot	class	RenderLiving<EntityParrot>	—	58	client API,SideOnly,client role	—	3	—
+renders/RenderPig.java	12	RenderPig	class	RenderLiving<EntityPig>	—	80	client API,SideOnly,client role	—	5	SCC12(2)
+renders/RenderPigZombie.java	16	RenderPigZombie	class	RenderLiving<EntityPigZombie>	—	157	client API,SideOnly,client role	—	6	—
+renders/RenderPolarBear.java	14	RenderPolarBear	class	RenderLiving<EntityPolarBear>	—	89	client API,SideOnly,client role	—	5	—
+renders/RenderPortal.java	14	RenderPortal	class	RenderLiving<EntityPortal>	—	77	client API,SideOnly,client role	—	4	SCC11(3)
+renders/RenderPrisonGolem.java	14	RenderPrisonGolem	class	RenderLiving<EntityPrisonGolem>	—	123	client API,SideOnly,client role	—	6	—
+renders/RenderPrisonSlime.java	15	RenderPrisonSlime	class	RenderLiving<EntityPrisonSlime>	—	158	client API,SideOnly,client role	—	5	—
+renders/RenderPrisonSlime.java	123	RenderPrisonSlime.LayerSlimeGel	class	—	LayerRenderer<EntityPrisonSlime>	158	client API,SideOnly,client role	—	5	—
+renders/RenderPrisonSpider.java	10	RenderPrisonSpider	class	RenderSpider<EntityPrisonSpider>	—	23	client API,SideOnly,client role	—	3	—
+renders/RenderRabbit.java	13	RenderRabbit	class	RenderLiving<EntityRabbit>	—	112	client API,SideOnly,client role	—	4	—
+renders/RenderSheep.java	12	RenderSheep	class	RenderLiving<EntitySheep>	—	82	client API,SideOnly,client role	—	6	SCC13(2)
+renders/RenderShulker.java	19	RenderShulker	class	RenderLiving<EntityShulker>	—	250	client API,SideOnly,client role	—	5	—
+renders/RenderShulker.java	142	RenderShulker.HeadLayer	class	—	LayerRenderer<EntityShulker>	250	client API,SideOnly,client role	—	5	—
+renders/RenderSilverfish.java	14	RenderSilverfish	class	RenderLiving<EntitySilverfish>	—	126	client API,SideOnly,client role	—	6	—
+renders/RenderSkeleton.java	16	RenderSkeleton	class	RenderLiving<EntitySkeleton>	—	209	client API,SideOnly,client role	—	9	—
+renders/RenderSlime.java	12	RenderSlime	class	RenderLiving<EntitySlime>	—	101	client API,SideOnly,client role	—	5	SCC14(2)
+renders/RenderSnowMan.java	13	RenderSnowMan	class	RenderLiving<EntitySnowman>	—	104	client API,SideOnly,client role	—	6	—
+renders/RenderSpider.java	13	RenderSpider	class	RenderLiving<T>	—	136	client API,SideOnly,client role	—	8	SCC15(3)
+renders/RenderSquid.java	13	RenderSquid	class	RenderLiving<EntitySquid>	—	124	client API,SideOnly,client role	—	3	—
+renders/RenderStormSkull.java	14	RenderStormSkull	class	Render<EntityWitherStormSkull>	—	65	client API,SideOnly,client role	—	2	—
+renders/RenderVex.java	14	RenderVex	class	RenderBiped<EntityVex>	—	88	client API,SideOnly,client role	—	5	—
+renders/RenderVillager.java	13	RenderVillager	class	RenderLiving<EntityVillager>	—	139	client API,SideOnly,client role	—	5	—
+renders/RenderVindicator.java	18	RenderVindicator	class	RenderLiving<EntityVindicator>	—	145	client API,SideOnly,client role	—	5	—
+renders/RenderWitch.java	13	RenderWitch	class	RenderLiving<EntityWitch>	—	134	client API,SideOnly,client role	—	7	SCC8(2)
+renders/RenderWither.java	11	RenderWither	class	RenderLiving<EntityWither>	—	89	client API,SideOnly,client role	—	7	SCC16(2)
+renders/RenderWitherStorm.java	10	RenderWitherStorm	class	RenderLiving<EntityWitherStorm>	—	35	client API,SideOnly,client role	—	3	SCC18(2)
+renders/RenderWitherStormHead.java	11	RenderWitherStormHead	class	RenderLiving<EntityWitherStormHead>	—	42	client API,SideOnly,client role	—	3	SCC19(2)
+renders/RenderWitherStormTentacle.java	11	RenderWitherStormTentacle	class	RenderLiving<EntityWitherStormTentacle>	—	41	client API,SideOnly,client role	—	2	—
+renders/RenderWitherStormTentacleDevourer.java	11	RenderWitherStormTentacleDevourer	class	RenderLiving<EntityWitherStormTentacleDevourer>	—	41	client API,SideOnly,client role	—	2	—
+renders/RenderWolf.java	12	RenderWolf	class	RenderLiving<EntityWolf>	—	96	client API,SideOnly,client role	—	5	—
+renders/RenderZombie.java	16	RenderZombie	class	RenderLiving<EntityZombie>	—	227	client API,SideOnly,client role	—	8	—
+triggers/ConvertMobTrigger.java	21	ConvertMobTrigger	class	—	ICriterionTrigger<ConvertMobTrigger.Instance>	150	—	—	1	SCC1(222)
+triggers/ConvertMobTrigger.java	83	ConvertMobTrigger.Instance	class	AbstractCriterionInstance	—	150	—	—	1	SCC1(222)
+triggers/ConvertMobTrigger.java	99	ConvertMobTrigger.Listeners	class	—	—	150	—	—	1	SCC1(222)
+triggers/SpawnMobTrigger.java	21	SpawnMobTrigger	class	—	ICriterionTrigger<SpawnMobTrigger.Instance>	150	—	—	1	SCC1(222)
+triggers/SpawnMobTrigger.java	83	SpawnMobTrigger.Instance	class	AbstractCriterionInstance	—	150	—	—	1	SCC1(222)
+triggers/SpawnMobTrigger.java	99	SpawnMobTrigger.Listeners	class	—	—	150	—	—	1	SCC1(222)
+util/DialogColors.java	3	DialogColors	class	—	—	11	—	—	0	—
+util/Maths.java	5	Maths	class	—	—	47	—	—	0	—
+util/RegistryHelper.java	17	RegistryHelper	class	—	—	215	client API,SideOnly	—	2	—

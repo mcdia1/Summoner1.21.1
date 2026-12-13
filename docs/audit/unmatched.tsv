@@ -1,0 +1,48 @@
+candidate	references
+assets/ageofminecraft/sounds/chaosguardiantheme.ogg	sounds.json#chaosguardiantheme, sounds.json#darkness, sounds.json#darkness_max
+assets/ageofminecraft/textures/entities/anti/blaze.png	renders/RenderBlaze.java:48
+assets/ageofminecraft/textures/entities/anti/cave_spider.png	renders/RenderCaveSpider.java:15
+assets/ageofminecraft/textures/entities/anti/chicken.png	renders/RenderChicken.java:19
+assets/ageofminecraft/textures/entities/anti/cow.png	renders/RenderCow.java:19
+assets/ageofminecraft/textures/entities/anti/creeper.png	renders/RenderCreeper.java:21
+assets/ageofminecraft/textures/entities/anti/creeper_armor.png	renders/LayerCreederCharge.java:15, renders/LayerCreeperCharge.java:15
+assets/ageofminecraft/textures/entities/anti/enderman_eyes.png	renders/LayerEndermanEyes.java:15
+assets/ageofminecraft/textures/entities/anti/endermite.png	renders/RenderEndermite.java:19
+assets/ageofminecraft/textures/entities/anti/evoker.png	renders/RenderEvoker.java:20
+assets/ageofminecraft/textures/entities/anti/ghast.png	renders/RenderGhast.java:21
+assets/ageofminecraft/textures/entities/anti/ghast_shooting.png	renders/RenderGhast.java:22
+assets/ageofminecraft/textures/entities/anti/guardian.png	renders/RenderGuardian.java:27
+assets/ageofminecraft/textures/entities/anti/guardian_elder.png	renders/RenderGuardian.java:28
+assets/ageofminecraft/textures/entities/anti/husk.png	renders/RenderZombie.java:30
+assets/ageofminecraft/textures/entities/anti/icy_ender_creeper.png	renders/RenderIcyEnderCreeper.java:21
+assets/ageofminecraft/textures/entities/anti/iron_golem.png	renders/RenderIronGolem.java:20
+assets/ageofminecraft/textures/entities/anti/magmacube.png	renders/RenderMagmaCube.java:18
+assets/ageofminecraft/textures/entities/anti/mooshroom.png	renders/RenderMooshroom.java:18
+assets/ageofminecraft/textures/entities/anti/ocelot.png	renders/RenderOcelot.java:18
+assets/ageofminecraft/textures/entities/anti/pig.png	renders/RenderPig.java:18
+assets/ageofminecraft/textures/entities/anti/polarbear.png	renders/RenderPolarBear.java:19
+assets/ageofminecraft/textures/entities/anti/prisonzombie.png	renders/RenderZombie.java:31
+assets/ageofminecraft/textures/entities/anti/sheep.png	renders/RenderSheep.java:18
+assets/ageofminecraft/textures/entities/anti/sheep_fur.png	renders/LayerSheepWool.java:16
+assets/ageofminecraft/textures/entities/anti/shulker_purple.png	renders/RenderShulker.java:24
+assets/ageofminecraft/textures/entities/anti/silverfish.png	renders/RenderSilverfish.java:20
+assets/ageofminecraft/textures/entities/anti/skeleton.png	renders/RenderSkeleton.java:23
+assets/ageofminecraft/textures/entities/anti/slime.png	renders/LayerSlimeGel.java:17, renders/RenderSlime.java:18
+assets/ageofminecraft/textures/entities/anti/snowman.png	renders/RenderSnowMan.java:19
+assets/ageofminecraft/textures/entities/anti/spider.png	renders/RenderSpider.java:20
+assets/ageofminecraft/textures/entities/anti/spider_eyes.png	renders/LayerSpiderEyes.java:14
+assets/ageofminecraft/textures/entities/anti/stray.png	renders/RenderSkeleton.java:25
+assets/ageofminecraft/textures/entities/anti/stray_overlay.png	renders/LayerSkeletonType.java:17
+assets/ageofminecraft/textures/entities/anti/vex.png	renders/RenderVex.java:20
+assets/ageofminecraft/textures/entities/anti/vex_charging.png	renders/RenderVex.java:21
+assets/ageofminecraft/textures/entities/anti/villager.png	renders/RenderVillager.java:25
+assets/ageofminecraft/textures/entities/anti/vindicator.png	renders/RenderVindicator.java:23
+assets/ageofminecraft/textures/entities/anti/witch.png	renders/RenderWitch.java:19
+assets/ageofminecraft/textures/entities/anti/wither_skeleton.png	renders/RenderSkeleton.java:24
+assets/ageofminecraft/textures/entities/anti/wolf.png	renders/RenderWolf.java:19
+assets/ageofminecraft/textures/entities/anti/wolf_angry.png	renders/RenderWolf.java:20
+assets/ageofminecraft/textures/entities/anti/zombie.png	renders/RenderGiant.java:21, renders/RenderZombie.java:29
+assets/ageofminecraft/textures/entities/anti/zombie_pigman.png	renders/RenderPigZombie.java:21
+assets/ageofminecraft/textures/entities/yarrscmm/anti/vill1.png	renders/RenderVillager.java:24
+assets/ageofminecraft/textures/items/abyssalcraft/gskeleton.png	assets/ageofminecraft/models/item/gskeleton.json
+assets/ageofminecraft/textures/items/draconicevolution/chaosguardian.png	assets/ageofminecraft/models/item/chaosguardian.json

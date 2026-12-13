@@ -1,0 +1,269 @@
+source	line	type	originalOrPattern	evidence
+CommonProxy.java	78	ResourceLocation	ageofminecraft:mob_spawner_spc	verify ID
+blocks/TileEntityRenderBeaconSPC.java	18	ResourceLocation	minecraft:textures/entity/beacon_beam.png	verify vanilla
+effects/PotionEngender.java	18	ResourceLocation	ageofminecraft:{name}	dynamic
+effects/PotionEngender.java	35	ResourceLocation	ageofminecraft:textures/effects.png	in tree
+gui/GuiEngenderFusionCrafter.java	18	ResourceLocation	ageofminecraft:textures/fusion_crafter.png	in tree
+gui/GuiEngenderMobInventory.java	41	ResourceLocation	ageofminecraft:textures/engender_inventory_new.png	in tree
+items/ItemCarrier.java	43	ResourceLocation	minecraft:carrying	verify ID
+items/ItemManaCollector.java	44	ResourceLocation	minecraft:percent	verify ID
+items/ItemSquidItem.java	36	ModelResourceLocation	{getRegistryName}	dynamic
+registry/EBlock.java	51	ModelResourceLocation	ageofminecraft:{item.getUnlocalizedName}	dynamic
+registry/EEnchant.java	27	ResourceLocation	ageofminecraft:crusher	verify ID
+registry/EEnchant.java	28	ResourceLocation	ageofminecraft:disruption	verify ID
+registry/EEnchant.java	29	ResourceLocation	ageofminecraft:conviction	verify ID
+registry/EEnchant.java	30	ResourceLocation	ageofminecraft:disintigration	verify ID
+registry/EEnchant.java	31	ResourceLocation	ageofminecraft:obliteration	verify ID
+registry/EEnchant.java	32	ResourceLocation	ageofminecraft:neglection	verify ID
+registry/EEnchant.java	33	ResourceLocation	ageofminecraft:superweapon	verify ID
+registry/EEntity.java	111	ResourceLocation	ageofminecraft:{entityName}	dynamic
+registry/EEntity.java	116	ResourceLocation	ageofminecraft:{entityName}	dynamic
+registry/EItem.java	1016	ModelResourceLocation	ageofminecraft:{item.getUnlocalizedName}	dynamic
+registry/ELoot.java	105	ResourceLocation	ageofminecraft:{id}	dynamic
+registry/EParticle.java	18	ResourceLocation	ageofminecraft:particles/powerup_darkness	in tree
+registry/ESound.java	172	ResourceLocation	ageofminecraft:{soundName}	dynamic
+registry/ESpawner.java	10	ResourceLocation	minecraft:creeper	verify ID
+registry/ESpawner.java	11	ResourceLocation	minecraft:cave_spider	verify ID
+registry/ESpawner.java	12	ResourceLocation	minecraft:silverfish	verify ID
+registry/ESpawner.java	13	ResourceLocation	minecraft:enderman	verify ID
+registry/ESpawner.java	14	ResourceLocation	minecraft:wither_skeleton	verify ID
+registry/ESpawner.java	15	ResourceLocation	minecraft:endermite	verify ID
+registry/ESpawner.java	16	ResourceLocation	minecraft:blaze	verify ID
+registry/ESpawner.java	17	ResourceLocation	ageofminecraft:zombiehelpful	verify ID
+registry/ESpawner.java	18	ResourceLocation	ageofminecraft:skeletonhelpful	verify ID
+registry/ESpawner.java	19	ResourceLocation	ageofminecraft:spiderhelpful	verify ID
+registry/ESpawner.java	20	ResourceLocation	ageofminecraft:creeperhelpful	verify ID
+registry/ESpawner.java	21	ResourceLocation	ageofminecraft:silverfishhelpful	verify ID
+registry/ESpawner.java	22	ResourceLocation	ageofminecraft:endermanhelpful	verify ID
+registry/ESpawner.java	23	ResourceLocation	ageofminecraft:blazehelpful	verify ID
+registry/ETextures.java	38	ResourceLocation	{modid}:textures/{location}.png	dynamic
+registry/ETextures.java	41	ResourceLocation	{modid}:{location}	dynamic
+renders/LayerCreederCharge.java	14	ResourceLocation	minecraft:textures/entity/creeper/creeper_armor.png	verify vanilla
+renders/LayerCreederCharge.java	15	ResourceLocation	ageofminecraft:textures/entities/anti/creeper_armor.png	missing
+renders/LayerCreederEyes.java	13	ResourceLocation	ageofminecraft:textures/entities/creeder_eyes.png	in tree
+renders/LayerCreeperCharge.java	14	ResourceLocation	minecraft:textures/entity/creeper/creeper_armor.png	verify vanilla
+renders/LayerCreeperCharge.java	15	ResourceLocation	ageofminecraft:textures/entities/anti/creeper_armor.png	missing
+renders/LayerCustomElytra.java	23	ResourceLocation	minecraft:textures/entity/elytra.png	verify vanilla
+renders/LayerDarknessEyes.java	12	ResourceLocation	minecraft:textures/entity/enderdragon/dragon_eyes.png	verify vanilla
+renders/LayerEnderDragonEyes.java	12	ResourceLocation	minecraft:textures/entity/enderdragon/dragon_eyes.png	verify vanilla
+renders/LayerEndermanEyes.java	14	ResourceLocation	minecraft:textures/entity/enderman/enderman_eyes.png	verify vanilla
+renders/LayerEndermanEyes.java	15	ResourceLocation	ageofminecraft:textures/entities/anti/enderman_eyes.png	missing
+renders/LayerEndermanEyes.java	25	ResourceLocation	minecraft:textures/entity/wither/wither_invulnerable.png	verify vanilla
+renders/LayerEversource.java	16	ResourceLocation	ageofminecraft:textures/entities/eversource_overlay.png	in tree
+renders/LayerIceSpiderEyes.java	12	ResourceLocation	ageofminecraft:textures/entities/ice_spider_eyes.png	in tree
+renders/LayerLearningBook.java	53	ResourceLocation	minecraft:textures/entity/enchanting_table_book.png	verify vanilla
+renders/LayerMobCape.java	24	ResourceLocation	ageofminecraft:textures/test_cape.png	in tree
+renders/LayerMobCape.java	25	ResourceLocation	ageofminecraft:textures/cape_sh.png	in tree
+renders/LayerMobCape.java	26	ResourceLocation	ageofminecraft:textures/cape_jd.png	in tree
+renders/LayerMobCape.java	27	ResourceLocation	ageofminecraft:textures/cape_bt.png	in tree
+renders/LayerMobCape.java	28	ResourceLocation	ageofminecraft:textures/cape_bbj.png	in tree
+renders/LayerMobCape.java	29	ResourceLocation	ageofminecraft:textures/cape_ug.png	in tree
+renders/LayerMobCape.java	30	ResourceLocation	ageofminecraft:textures/cape_en.png	in tree
+renders/LayerMobCape.java	31	ResourceLocation	ageofminecraft:textures/cape_m.png	in tree
+renders/LayerMobCape.java	32	ResourceLocation	ageofminecraft:textures/cape_4c.png	in tree
+renders/LayerMobCape.java	33	ResourceLocation	ageofminecraft:textures/cape_mc.png	in tree
+renders/LayerPortalGlow.java	13	ResourceLocation	ageofminecraft:textures/entities/portals/portal_glow.png	in tree
+renders/LayerPortalGlow.java	14	ResourceLocation	ageofminecraft:textures/entities/portals/portal_glow2.png	in tree
+renders/LayerPortalGlow.java	15	ResourceLocation	ageofminecraft:textures/entities/portals/portal_glow3.png	in tree
+renders/LayerPortalGlow.java	16	ResourceLocation	ageofminecraft:textures/entities/portals/portal_glow4.png	in tree
+renders/LayerPortalGlow.java	17	ResourceLocation	ageofminecraft:textures/entities/portals/portal_glow5.png	in tree
+renders/LayerPortalOverlay.java	15	ResourceLocation	ageofminecraft:textures/entities/portals/portal_portal.png	in tree
+renders/LayerPortalOverlay.java	33	ResourceLocation	minecraft:textures/entity/end_portal.png	verify vanilla
+renders/LayerPortalOverlay.java	103	ResourceLocation	minecraft:textures/entity/end_portal.png	verify vanilla
+renders/LayerSaddle.java	13	ResourceLocation	minecraft:textures/entity/pig/pig_saddle.png	verify vanilla
+renders/LayerSheepWool.java	15	ResourceLocation	minecraft:textures/entity/sheep/sheep_fur.png	verify vanilla
+renders/LayerSheepWool.java	16	ResourceLocation	ageofminecraft:textures/entities/anti/sheep_fur.png	missing
+renders/LayerSkeletonType.java	16	ResourceLocation	minecraft:textures/entity/skeleton/stray_overlay.png	verify vanilla
+renders/LayerSkeletonType.java	17	ResourceLocation	ageofminecraft:textures/entities/anti/stray_overlay.png	missing
+renders/LayerSlimeGel.java	16	ResourceLocation	minecraft:textures/entity/slime/slime.png	verify vanilla
+renders/LayerSlimeGel.java	17	ResourceLocation	ageofminecraft:textures/entities/anti/slime.png	missing
+renders/LayerSpiderEyes.java	13	ResourceLocation	minecraft:textures/entity/spider_eyes.png	verify vanilla
+renders/LayerSpiderEyes.java	14	ResourceLocation	ageofminecraft:textures/entities/anti/spider_eyes.png	missing
+renders/LayerWitherAura.java	15	ResourceLocation	minecraft:textures/entity/wither/wither_armor.png	verify vanilla
+renders/LayerWitherBody.java	17	ResourceLocation	ageofminecraft:textures/entities/wither_storm_hue_small.png	in tree
+renders/LayerWitherBody.java	50	ResourceLocation	ageofminecraft:textures/entities/wither_storm_hue.png	in tree
+renders/LayerWitherStormBody.java	17	ResourceLocation	ageofminecraft:textures/entities/wither_storm_hue_small.png	in tree
+renders/LayerWitherStormBody.java	18	ResourceLocation	ageofminecraft:textures/entities/wither_storm_hue.png	in tree
+renders/LayerWitherStormEyes.java	14	ResourceLocation	ageofminecraft:textures/entities/wither_storm_head.png	in tree
+renders/LayerWitherStormTDOverlay.java	13	ResourceLocation	ageofminecraft:textures/entities/wither_storm_hue.png	in tree
+renders/LayerWitherStormTractorBeam.java	16	ResourceLocation	ageofminecraft:textures/entities/tractor_beam.png	in tree
+renders/LayerWitherTractorBeam.java	16	ResourceLocation	ageofminecraft:textures/entities/tractor_beam.png	in tree
+renders/RenderAbomniableSnowman.java	23	ResourceLocation	ageofminecraft:textures/entities/abominable_snowman.png	in tree
+renders/RenderBat.java	18	ResourceLocation	minecraft:textures/entity/bat.png	verify vanilla
+renders/RenderBat.java	30	ResourceLocation	minecraft:textures/entity/blaze.png	verify vanilla
+renders/RenderBlaze.java	47	ResourceLocation	minecraft:textures/entity/blaze.png	verify vanilla
+renders/RenderBlaze.java	48	ResourceLocation	ageofminecraft:textures/entities/anti/blaze.png	missing
+renders/RenderBlaze.java	122	ResourceLocation	minecraft:textures/entity/illager/vex.png	verify vanilla
+renders/RenderCaveSpider.java	14	ResourceLocation	minecraft:textures/entity/spider/cave_spider.png	verify vanilla
+renders/RenderCaveSpider.java	15	ResourceLocation	ageofminecraft:textures/entities/anti/cave_spider.png	missing
+renders/RenderChicken.java	18	ResourceLocation	minecraft:textures/entity/chicken.png	verify vanilla
+renders/RenderChicken.java	19	ResourceLocation	ageofminecraft:textures/entities/anti/chicken.png	missing
+renders/RenderCommandBlockWither.java	28	ResourceLocation	minecraft:textures/entity/endercrystal/endercrystal_beam.png	verify vanilla
+renders/RenderCommandBlockWither.java	29	ResourceLocation	ageofminecraft:textures/entities/command_block_wither.png	in tree
+renders/RenderCommandBlockWither.java	30	ResourceLocation	ageofminecraft:textures/entities/command_block_wither_cycloptic.png	in tree
+renders/RenderCow.java	18	ResourceLocation	minecraft:textures/entity/cow/cow.png	verify vanilla
+renders/RenderCow.java	19	ResourceLocation	ageofminecraft:textures/entities/anti/cow.png	missing
+renders/RenderCreeder.java	18	ResourceLocation	ageofminecraft:textures/entities/creeder.png	in tree
+renders/RenderCreeper.java	20	ResourceLocation	minecraft:textures/entity/creeper/creeper.png	verify vanilla
+renders/RenderCreeper.java	21	ResourceLocation	ageofminecraft:textures/entities/anti/creeper.png	missing
+renders/RenderCreeper.java	117	ResourceLocation	minecraft:textures/entity/pig/pig.png	verify vanilla
+renders/RenderDarkness.java	24	ResourceLocation	minecraft:textures/entity/endercrystal/endercrystal_beam.png	verify vanilla
+renders/RenderDarkness.java	25	ResourceLocation	minecraft:textures/entity/enderdragon/dragon_exploding.png	verify vanilla
+renders/RenderDarkness.java	26	ResourceLocation	minecraft:textures/entity/enderdragon/dragon.png	verify vanilla
+renders/RenderEnderDragon.java	24	ResourceLocation	minecraft:textures/entity/endercrystal/endercrystal.png	verify vanilla
+renders/RenderEnderDragon.java	25	ResourceLocation	minecraft:textures/entity/endercrystal/endercrystal_beam.png	verify vanilla
+renders/RenderEnderDragon.java	26	ResourceLocation	minecraft:textures/entity/enderdragon/dragon_exploding.png	verify vanilla
+renders/RenderEnderDragon.java	27	ResourceLocation	minecraft:textures/entity/enderdragon/dragon.png	verify vanilla
+renders/RenderEnderman.java	21	ResourceLocation	minecraft:textures/entity/enderman/enderman.png	verify vanilla
+renders/RenderEnderman.java	22	ResourceLocation	ageofminecraft:textures/entities/bart.png	in tree
+renders/RenderEndermite.java	19	ResourceLocation	ageofminecraft:textures/entities/anti/endermite.png	missing
+renders/RenderEndermite.java	20	ResourceLocation	minecraft:textures/entity/endermite.png	verify vanilla
+renders/RenderEversource.java	18	ResourceLocation	minecraft:textures/entity/chicken.png	verify vanilla
+renders/RenderEvoker.java	19	ResourceLocation	minecraft:textures/entity/illager/evoker.png	verify vanilla
+renders/RenderEvoker.java	20	ResourceLocation	ageofminecraft:textures/entities/anti/evoker.png	missing
+renders/RenderGhast.java	19	ResourceLocation	minecraft:textures/entity/ghast/ghast.png	verify vanilla
+renders/RenderGhast.java	20	ResourceLocation	minecraft:textures/entity/ghast/ghast_shooting.png	verify vanilla
+renders/RenderGhast.java	21	ResourceLocation	ageofminecraft:textures/entities/anti/ghast.png	missing
+renders/RenderGhast.java	22	ResourceLocation	ageofminecraft:textures/entities/anti/ghast_shooting.png	missing
+renders/RenderGhasther.java	16	ResourceLocation	ageofminecraft:textures/entities/giant_ghast.png	in tree
+renders/RenderGhasther.java	17	ResourceLocation	ageofminecraft:textures/entities/giant_ghast_shooting.png	in tree
+renders/RenderGiant.java	20	ResourceLocation	minecraft:textures/entity/zombie/zombie.png	verify vanilla
+renders/RenderGiant.java	21	ResourceLocation	ageofminecraft:textures/entities/anti/zombie.png	missing
+renders/RenderGuardian.java	25	ResourceLocation	minecraft:textures/entity/guardian.png	verify vanilla
+renders/RenderGuardian.java	26	ResourceLocation	minecraft:textures/entity/guardian_elder.png	verify vanilla
+renders/RenderGuardian.java	27	ResourceLocation	ageofminecraft:textures/entities/anti/guardian.png	missing
+renders/RenderGuardian.java	28	ResourceLocation	ageofminecraft:textures/entities/anti/guardian_elder.png	missing
+renders/RenderGuardian.java	29	ResourceLocation	minecraft:textures/entity/guardian_beam.png	verify vanilla
+renders/RenderIceGolem.java	24	ResourceLocation	ageofminecraft:textures/entities/ice_golem.png	in tree
+renders/RenderIceSpider.java	13	ResourceLocation	ageofminecraft:textures/entities/ice_spider.png	in tree
+renders/RenderIcyEnderCreeper.java	20	ResourceLocation	ageofminecraft:textures/entities/icy_ender_creeper.png	in tree
+renders/RenderIcyEnderCreeper.java	21	ResourceLocation	ageofminecraft:textures/entities/anti/icy_ender_creeper.png	missing
+renders/RenderIllusioner.java	21	ResourceLocation	minecraft:textures/entity/illager/illusionist.png	verify vanilla
+renders/RenderIllusioner.java	22	ResourceLocation	minecraft:textures/entity/villager/farmer.png	verify vanilla
+renders/RenderIllusioner.java	23	ResourceLocation	minecraft:textures/entity/illager/vindicator.png	verify vanilla
+renders/RenderIllusioner.java	24	ResourceLocation	minecraft:textures/entity/illager/evoker.png	verify vanilla
+renders/RenderIronGolem.java	19	ResourceLocation	minecraft:textures/entity/iron_golem.png	verify vanilla
+renders/RenderIronGolem.java	20	ResourceLocation	ageofminecraft:textures/entities/anti/iron_golem.png	missing
+renders/RenderIronGolem.java	36	ResourceLocation	minecraft:textures/entity/villager/butcher.png	verify vanilla
+renders/RenderLlama.java	18	ResourceLocation	minecraft:textures/entity/llama/llama_brown.png	verify vanilla
+renders/RenderLlama.java	18	ResourceLocation	minecraft:textures/entity/llama/llama_creamy.png	verify vanilla
+renders/RenderLlama.java	18	ResourceLocation	minecraft:textures/entity/llama/llama_gray.png	verify vanilla
+renders/RenderLlama.java	18	ResourceLocation	minecraft:textures/entity/llama/llama_white.png	verify vanilla
+renders/RenderMagmaCube.java	17	ResourceLocation	minecraft:textures/entity/slime/magmacube.png	verify vanilla
+renders/RenderMagmaCube.java	18	ResourceLocation	ageofminecraft:textures/entities/anti/magmacube.png	missing
+renders/RenderMagmaGolem.java	18	ResourceLocation	ageofminecraft:textures/entities/magma_golem.png	in tree
+renders/RenderManaOrb.java	21	ResourceLocation	ageofminecraft:textures/entities/essence_orb.png	in tree
+renders/RenderMooshroom.java	17	ResourceLocation	minecraft:textures/entity/cow/mooshroom.png	verify vanilla
+renders/RenderMooshroom.java	18	ResourceLocation	ageofminecraft:textures/entities/anti/mooshroom.png	missing
+renders/RenderOcelot.java	17	ResourceLocation	minecraft:textures/entity/cat/ocelot.png	verify vanilla
+renders/RenderOcelot.java	18	ResourceLocation	ageofminecraft:textures/entities/anti/ocelot.png	missing
+renders/RenderParrot.java	18	ResourceLocation	minecraft:textures/entity/parrot/parrot_blue.png	verify vanilla
+renders/RenderParrot.java	18	ResourceLocation	minecraft:textures/entity/parrot/parrot_green.png	verify vanilla
+renders/RenderParrot.java	18	ResourceLocation	minecraft:textures/entity/parrot/parrot_grey.png	verify vanilla
+renders/RenderParrot.java	18	ResourceLocation	minecraft:textures/entity/parrot/parrot_red_blue.png	verify vanilla
+renders/RenderParrot.java	18	ResourceLocation	minecraft:textures/entity/parrot/parrot_yellow_blue.png	verify vanilla
+renders/RenderPig.java	17	ResourceLocation	minecraft:textures/entity/pig/pig.png	verify vanilla
+renders/RenderPig.java	18	ResourceLocation	ageofminecraft:textures/entities/anti/pig.png	missing
+renders/RenderPigZombie.java	20	ResourceLocation	minecraft:textures/entity/zombie_pigman.png	verify vanilla
+renders/RenderPigZombie.java	21	ResourceLocation	ageofminecraft:textures/entities/anti/zombie_pigman.png	missing
+renders/RenderPolarBear.java	18	ResourceLocation	minecraft:textures/entity/bear/polarbear.png	verify vanilla
+renders/RenderPolarBear.java	19	ResourceLocation	ageofminecraft:textures/entities/anti/polarbear.png	missing
+renders/RenderPortal.java	19	ResourceLocation	ageofminecraft:textures/entities/portals/portal.png	in tree
+renders/RenderPrisonGolem.java	18	ResourceLocation	ageofminecraft:textures/entities/prisongolem1.png	in tree
+renders/RenderPrisonGolem.java	19	ResourceLocation	ageofminecraft:textures/entities/prisongolem2.png	in tree
+renders/RenderPrisonSlime.java	20	ResourceLocation	ageofminecraft:textures/entities/prison_slime.png	in tree
+renders/RenderPrisonSlime.java	127	ResourceLocation	ageofminecraft:textures/entities/prison_slime.png	in tree
+renders/RenderPrisonSpider.java	14	ResourceLocation	ageofminecraft:textures/entities/prison_spider.png	in tree
+renders/RenderRabbit.java	18	ResourceLocation	minecraft:textures/entity/rabbit/brown.png	verify vanilla
+renders/RenderRabbit.java	19	ResourceLocation	minecraft:textures/entity/rabbit/white.png	verify vanilla
+renders/RenderRabbit.java	20	ResourceLocation	minecraft:textures/entity/rabbit/black.png	verify vanilla
+renders/RenderRabbit.java	21	ResourceLocation	minecraft:textures/entity/rabbit/gold.png	verify vanilla
+renders/RenderRabbit.java	22	ResourceLocation	minecraft:textures/entity/rabbit/salt.png	verify vanilla
+renders/RenderRabbit.java	23	ResourceLocation	minecraft:textures/entity/rabbit/white_splotched.png	verify vanilla
+renders/RenderRabbit.java	24	ResourceLocation	minecraft:textures/entity/rabbit/toast.png	verify vanilla
+renders/RenderRabbit.java	25	ResourceLocation	minecraft:textures/entity/rabbit/caerbannog.png	verify vanilla
+renders/RenderSheep.java	17	ResourceLocation	minecraft:textures/entity/sheep/sheep.png	verify vanilla
+renders/RenderSheep.java	18	ResourceLocation	ageofminecraft:textures/entities/anti/sheep.png	missing
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_black.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_blue.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_brown.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_cyan.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_gray.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_green.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_light_blue.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_lime.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_magenta.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_orange.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_pink.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_purple.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_red.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_silver.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_white.png	verify vanilla
+renders/RenderShulker.java	23	ResourceLocation	minecraft:textures/entity/shulker/shulker_yellow.png	verify vanilla
+renders/RenderShulker.java	24	ResourceLocation	ageofminecraft:textures/entities/anti/shulker_purple.png	missing
+renders/RenderSilverfish.java	19	ResourceLocation	minecraft:textures/entity/silverfish.png	verify vanilla
+renders/RenderSilverfish.java	20	ResourceLocation	ageofminecraft:textures/entities/anti/silverfish.png	missing
+renders/RenderSkeleton.java	20	ResourceLocation	minecraft:textures/entity/skeleton/skeleton.png	verify vanilla
+renders/RenderSkeleton.java	21	ResourceLocation	minecraft:textures/entity/skeleton/wither_skeleton.png	verify vanilla
+renders/RenderSkeleton.java	22	ResourceLocation	minecraft:textures/entity/skeleton/stray.png	verify vanilla
+renders/RenderSkeleton.java	23	ResourceLocation	ageofminecraft:textures/entities/anti/skeleton.png	missing
+renders/RenderSkeleton.java	24	ResourceLocation	ageofminecraft:textures/entities/anti/wither_skeleton.png	missing
+renders/RenderSkeleton.java	25	ResourceLocation	ageofminecraft:textures/entities/anti/stray.png	missing
+renders/RenderSlime.java	17	ResourceLocation	minecraft:textures/entity/slime/slime.png	verify vanilla
+renders/RenderSlime.java	18	ResourceLocation	ageofminecraft:textures/entities/anti/slime.png	missing
+renders/RenderSnowMan.java	18	ResourceLocation	minecraft:textures/entity/snowman.png	verify vanilla
+renders/RenderSnowMan.java	19	ResourceLocation	ageofminecraft:textures/entities/anti/snowman.png	missing
+renders/RenderSpider.java	18	ResourceLocation	minecraft:textures/entity/spider/spider.png	verify vanilla
+renders/RenderSpider.java	19	ResourceLocation	ageofminecraft:textures/entities/survival_test_spider.png	in tree
+renders/RenderSpider.java	20	ResourceLocation	ageofminecraft:textures/entities/anti/spider.png	missing
+renders/RenderSquid.java	18	ResourceLocation	minecraft:textures/entity/squid.png	verify vanilla
+renders/RenderSquid.java	19	ResourceLocation	minecraft:textures/entity/squid.png	verify vanilla
+renders/RenderStormSkull.java	18	ResourceLocation	ageofminecraft:textures/entities/wither_storm_skull.png	in tree
+renders/RenderVex.java	18	ResourceLocation	minecraft:textures/entity/illager/vex.png	verify vanilla
+renders/RenderVex.java	19	ResourceLocation	minecraft:textures/entity/illager/vex_charging.png	verify vanilla
+renders/RenderVex.java	20	ResourceLocation	ageofminecraft:textures/entities/anti/vex.png	missing
+renders/RenderVex.java	21	ResourceLocation	ageofminecraft:textures/entities/anti/vex_charging.png	missing
+renders/RenderVillager.java	18	ResourceLocation	minecraft:textures/entity/villager/villager.png	verify vanilla
+renders/RenderVillager.java	19	ResourceLocation	minecraft:textures/entity/villager/farmer.png	verify vanilla
+renders/RenderVillager.java	20	ResourceLocation	minecraft:textures/entity/villager/librarian.png	verify vanilla
+renders/RenderVillager.java	21	ResourceLocation	minecraft:textures/entity/villager/priest.png	verify vanilla
+renders/RenderVillager.java	22	ResourceLocation	minecraft:textures/entity/villager/smith.png	verify vanilla
+renders/RenderVillager.java	23	ResourceLocation	minecraft:textures/entity/villager/butcher.png	verify vanilla
+renders/RenderVillager.java	24	ResourceLocation	ageofminecraft:textures/entities/yarrscmm/anti/vill1.png	missing
+renders/RenderVillager.java	25	ResourceLocation	ageofminecraft:textures/entities/anti/villager.png	missing
+renders/RenderVindicator.java	22	ResourceLocation	minecraft:textures/entity/illager/vindicator.png	verify vanilla
+renders/RenderVindicator.java	23	ResourceLocation	ageofminecraft:textures/entities/anti/vindicator.png	missing
+renders/RenderWitch.java	18	ResourceLocation	minecraft:textures/entity/witch.png	verify vanilla
+renders/RenderWitch.java	19	ResourceLocation	ageofminecraft:textures/entities/anti/witch.png	missing
+renders/RenderWither.java	16	ResourceLocation	minecraft:textures/entity/wither/wither_invulnerable.png	verify vanilla
+renders/RenderWither.java	17	ResourceLocation	minecraft:textures/entity/wither/wither.png	verify vanilla
+renders/RenderWitherStorm.java	15	ResourceLocation	ageofminecraft:textures/entities/wither_storm.png	in tree
+renders/RenderWitherStormHead.java	16	ResourceLocation	ageofminecraft:textures/entities/wither_storm_head.png	in tree
+renders/RenderWitherStormTentacle.java	16	ResourceLocation	ageofminecraft:textures/entities/wither_storm_hue.png	in tree
+renders/RenderWitherStormTentacleDevourer.java	16	ResourceLocation	ageofminecraft:textures/entities/wither_storm_hue.png	in tree
+renders/RenderWolf.java	17	ResourceLocation	minecraft:textures/entity/wolf/wolf.png	verify vanilla
+renders/RenderWolf.java	18	ResourceLocation	minecraft:textures/entity/wolf/wolf_angry.png	verify vanilla
+renders/RenderWolf.java	19	ResourceLocation	ageofminecraft:textures/entities/anti/wolf.png	missing
+renders/RenderWolf.java	20	ResourceLocation	ageofminecraft:textures/entities/anti/wolf_angry.png	missing
+renders/RenderZombie.java	20	ResourceLocation	minecraft:textures/entity/zombie_villager/zombie_villager.png	verify vanilla
+renders/RenderZombie.java	21	ResourceLocation	minecraft:textures/entity/zombie_villager/zombie_farmer.png	verify vanilla
+renders/RenderZombie.java	22	ResourceLocation	minecraft:textures/entity/zombie_villager/zombie_librarian.png	verify vanilla
+renders/RenderZombie.java	23	ResourceLocation	minecraft:textures/entity/zombie_villager/zombie_priest.png	verify vanilla
+renders/RenderZombie.java	24	ResourceLocation	minecraft:textures/entity/zombie_villager/zombie_smith.png	verify vanilla
+renders/RenderZombie.java	25	ResourceLocation	minecraft:textures/entity/zombie_villager/zombie_butcher.png	verify vanilla
+renders/RenderZombie.java	26	ResourceLocation	minecraft:textures/entity/zombie/zombie.png	verify vanilla
+renders/RenderZombie.java	27	ResourceLocation	minecraft:textures/entity/zombie/husk.png	verify vanilla
+renders/RenderZombie.java	28	ResourceLocation	ageofminecraft:textures/entities/prisonzombie.png	in tree
+renders/RenderZombie.java	29	ResourceLocation	ageofminecraft:textures/entities/anti/zombie.png	missing
+renders/RenderZombie.java	30	ResourceLocation	ageofminecraft:textures/entities/anti/husk.png	missing
+renders/RenderZombie.java	31	ResourceLocation	ageofminecraft:textures/entities/anti/prisonzombie.png	missing
+renders/RenderZombie.java	32	ResourceLocation	ageofminecraft:textures/entities/dave.png	in tree
+renders/RenderZombie.java	33	ResourceLocation	ageofminecraft:textures/entities/mark.png	in tree
+triggers/ConvertMobTrigger.java	23	ResourceLocation	minecraft:convert_mob	verify ID
+triggers/SpawnMobTrigger.java	23	ResourceLocation	minecraft:spawn_mob	verify ID
+util/RegistryHelper.java	157	ModelResourceLocation	ageofminecraft:{item.getUnlocalizedName}	dynamic
+util/RegistryHelper.java	167	ModelResourceLocation	ageofminecraft:{item.getUnlocalizedName}	dynamic
+util/RegistryHelper.java	178	ModelResourceLocation	ageofminecraft:{item.getUnlocalizedName}	dynamic
+util/RegistryHelper.java	191	ModelResourceLocation	ageofminecraft:{item.getUnlocalizedName}	dynamic
+util/RegistryHelper.java	201	ModelResourceLocation	ageofminecraft:{item.getUnlocalizedName}	dynamic
+util/RegistryHelper.java	212	ModelResourceLocation	ageofminecraft:{item.getUnlocalizedName}	dynamic
