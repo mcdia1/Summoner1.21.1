@@ -14,18 +14,20 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.LevelResource;
 
 /** All dimensions of one server share its overworld's team directory. */
 public final class Nexudium extends SavedData {
-    private static final String STORAGE_ID = "ageofminecraft_nexudium";
-    private static final Factory<Nexudium> FACTORY = new Factory<>(
-            Nexudium::new, (tag, registries) -> loadTeams(tag));
+    static final String STORAGE_ID = "ageofminecraft_nexudium";
 
     private final Map<UUID, EngenderTeam> teams = new LinkedHashMap<>();
     private final Map<UUID, UUID> byLeader = new HashMap<>();
 
     public static Nexudium get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, STORAGE_ID);
+        Factory<Nexudium> factory = new Factory<>(
+                () -> LegacyTeams.importIfPresent(server.getWorldPath(LevelResource.ROOT)),
+                (tag, registries) -> loadTeams(tag));
+        return server.overworld().getDataStorage().computeIfAbsent(factory, STORAGE_ID);
     }
 
     public static Nexudium loadTeams(CompoundTag root) {
