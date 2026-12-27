@@ -1,0 +1,191 @@
+package io.github.mcdia1.engender.block;
+
+import io.github.mcdia1.engender.entity.effect.ManaOrb;
+import io.github.mcdia1.engender.item.FusionItem;
+import io.github.mcdia1.engender.item.ManaCollector;
+import io.github.mcdia1.engender.registry.EngenderBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+public final class FusionBlockEntity extends BlockEntity implements Container, MenuProvider {
+    public static final int MAX_MANA = 2000000;
+    public static final int MAX_ENTROPY = 20000;
+    private final NonNullList<ItemStack> stacks = NonNullList.withSize(3, ItemStack.EMPTY);
+    private int mana, entropy, progress, duration;
+    private ResourceLocation activeInput;
+    private Component customName;
+    private boolean dropped;
+
+    public FusionBlockEntity(BlockPos pos, BlockState state) {
+        super(EngenderBlocks.MACHINE.get(), pos, state);
+    }
+
+    @Override public boolean stillValid(Player player) {
+        return !isRemoved() && !dropped && level == player.level() && level.getBlockEntity(worldPosition) == this
+                && player.distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 64;
+    }
+    @Override public int getContainerSize() { return stacks.size(); }
+    @Override public boolean isEmpty() { return stacks.stream().allMatch(ItemStack::isEmpty); }
+    @Override public ItemStack getItem(int slot) { return stacks.get(slot); }
+    @Override public void clearContent() { stacks.clear(); setChanged(); }
+    @Override public void setItem(int slot, ItemStack stack) {
+        stack.limitSize(getMaxStackSize(stack));
+        stacks.set(slot, stack);
+        setChanged();
+    }
+    @Override public ItemStack removeItem(int slot, int count) {
+        ItemStack removed = ContainerHelper.removeItem(stacks, slot, count);
+        if (!removed.isEmpty()) setChanged();
+        return removed;
+    }
+    @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(stacks, slot); }
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        return slot == 0 && stack.getItem() instanceof FusionItem || slot == 1 && stack.getItem() instanceof ManaCollector;
+    }
+
+    void dropInventory(Level level, BlockPos pos) {
+        if (dropped) return;
+        dropped = true;
+        if (level instanceof ServerLevel world) {
+            int storedMana = mana, storedEntropy = entropy;
+            mana = entropy = 0;
+            ManaOrb.spawn(world, Vec3.atCenterOf(pos), storedMana, false);
+            ManaOrb.spawn(world, Vec3.atCenterOf(pos), storedEntropy, true);
+        }
+        Containers.dropContents(level, pos, this);
+        stacks.clear();
+    }
+
+    @Override public FusionMenu createMenu(int id, Inventory inventory, Player player) {
+        if (!stillValid(player)) return null;
+        // Each observer has its own change tracker. Only the block entity owns the balances.
+        ContainerData data = new SimpleContainerData(5) {
+            @Override public int get(int field) {
+                return switch (field) {
+                    case 0 -> progress;
+                    case 1 -> duration;
+                    case 2 -> mana & 65535;
+                    case 3 -> mana >>> 16;
+                    case 4 -> entropy;
+                    default -> throw new IndexOutOfBoundsException(field);
+                };
+            }
+        };
+        return new FusionMenu(id, inventory, this, data);
+    }
+
+    @Override public Component getDisplayName() {
+        return customName == null ? Component.translatable("block.ageofminecraft.mob_spawner_spc") : customName;
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        super.saveAdditional(tag, lookup);
+        ContainerHelper.saveAllItems(tag, stacks, lookup);
+        tag.putInt("Mana", mana);
+        tag.putInt("Entropy", entropy);
+        if (activeInput != null) tag.putString("RecipeInput", activeInput.toString());
+        tag.putInt("CookTime", progress);
+        tag.putInt("CookTimeTotal", duration);
+        if (customName != null) tag.putString("CustomName", Component.Serializer.toJson(customName, lookup));
+    }
+
+    private void readBalances(CompoundTag tag) {
+        mana = Math.clamp(tag.getInt("Mana"), 0, MAX_MANA);
+        entropy = Math.clamp(tag.getInt("Entropy"), 0, MAX_ENTROPY);
+    }
+
+    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        super.loadAdditional(tag, lookup);
+        stacks.clear();
+        ContainerHelper.loadAllItems(tag, stacks, lookup);
+        readBalances(tag);
+        activeInput = tag.contains("RecipeInput") ? ResourceLocation.tryParse(tag.getString("RecipeInput"))
+                : stacks.get(0).isEmpty() ? null : BuiltInRegistries.ITEM.getKey(stacks.get(0).getItem());
+        duration = Math.clamp(tag.getInt("CookTimeTotal"), 0, 24000);
+        progress = Math.clamp(tag.getInt("CookTime"), 0, Math.max(0, duration - 1));
+        customName = tag.contains("CustomName") ? parseCustomNameSafe(tag.getString("CustomName"), lookup) : null;
+    }
+
+    @Override protected void collectImplicitComponents(DataComponentMap.Builder builder) {
+        super.collectImplicitComponents(builder);
+        if (customName != null) builder.set(DataComponents.CUSTOM_NAME, customName);
+    }
+
+    @Override protected void applyImplicitComponents(DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        customName = input.get(DataComponents.CUSTOM_NAME);
+        readBalances(input.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag());
+    }
+
+    void serverTick() {
+        if (dropped || isRemoved()) return;
+        ItemStack source = stacks.get(1);
+        if (source.getItem() instanceof ManaCollector collector) {
+            int m = collector.drain(source, false, Math.min(MAX_MANA - mana, collector.balance(source, false) > 201 ? 200 : 1));
+            int e = collector.drain(source, true, Math.min(MAX_ENTROPY - entropy, collector.balance(source, true) > 51 ? 50 : 1));
+            mana += m;
+            entropy += e;
+            if (m + e > 0) setChanged();
+        }
+        ItemStack input = stacks.get(0);
+        ItemStack output = stacks.get(2);
+        FusionRecipes.Match recipe = FusionRecipes.find(input);
+        if (recipe == null) {
+            decay();
+            return;
+        }
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(recipe.input());
+        if (!key.equals(activeInput) || recipe.duration() != duration) {
+            activeInput = key;
+            duration = recipe.duration();
+            progress = 0;
+            setChanged();
+        }
+        if (!recipe.fits(output, mana, entropy)) {
+            decay();
+            return;
+        }
+        // Server-only commit. No second affordability check after deducting the exact cost.
+        if (++progress >= duration) {
+            progress = 0;
+            input.shrink(1);
+            mana -= recipe.input().mana;
+            entropy -= recipe.input().entropy;
+            if (output.isEmpty()) stacks.set(2, new ItemStack(recipe.output()));
+            else output.grow(1);
+            level.playSound(null, worldPosition, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1, 2);
+        }
+        setChanged();
+    }
+
+    private void decay() {
+        if (progress > 0) {
+            progress--;
+            setChanged();
+        }
+    }
+}

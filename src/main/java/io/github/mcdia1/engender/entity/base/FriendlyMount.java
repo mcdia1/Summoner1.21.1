@@ -1,0 +1,208 @@
+package io.github.mcdia1.engender.entity.base;
+
+import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
+import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
+import io.github.mcdia1.engender.entity.tier5.EntityEvoker;
+import io.github.mcdia1.engender.registry.FriendlyEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PlayerRideableJumping;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
+
+public abstract class FriendlyMount extends FriendlySpecies implements PlayerRideableJumping {
+    private float jumpPower;
+    // Golem and multipart boss forms carry one evoker snapshot across saves.
+    private CompoundTag origin;
+    private int morphTime;
+
+    protected final boolean isPolymorphed() { return origin != null; }
+
+    public final void transformFrom(EntityEvoker caster) {
+        origin = caster.saveWithoutId(new CompoundTag());
+        morphTime = 2400;
+        copyFormTraits(caster);
+    }
+
+    private boolean restoreCaster(int cooldown) {
+        if (origin == null || !(level() instanceof ServerLevel world) || !isWild() && getOwnerUUID() == null) return false;
+        EntityEvoker caster = FriendlyEntities.EVOKER.get().create(world);
+        if (caster == null) return false;
+        caster.load(origin.copy());
+        caster.moveTo(position(), getYRot(), getXRot());
+        caster.copyFormTraits(this);
+        caster.setMorphDelay(cooldown);
+        if (!world.addFreshEntity(caster)) return false;
+        discard();
+        return true;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        if (!isRemoved() && !restoreCaster(2000)) super.die(source);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (origin != null) {
+            tag.put("PolymorpherData", origin.copy());
+            tag.putInt("MorphTime", morphTime);
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        origin = (this instanceof FriendlyGolem || this instanceof MultipartBoss)
+                && tag.contains("PolymorpherData", Tag.TAG_COMPOUND) ? tag.getCompound("PolymorpherData").copy() : null;
+        morphTime = tag.getInt("MorphTime");
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (level().isClientSide() || !isAlive()) return;
+        if (origin != null && --morphTime <= 0) {
+            if (restoreCaster(600)) return;
+            morphTime = 20;
+        }
+    }
+
+    protected FriendlyMount(EntityType<? extends FriendlyMount> type, Level level) {
+        super(type, level);
+    }
+
+    protected abstract double jumpStrength();
+
+    @Override
+    protected boolean shouldDropLoot() {
+        return !isBaby() && super.shouldDropLoot();
+    }
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return (!isVehicle() || getFakeHealth() > 0) && super.causeFallDamage(distance, multiplier, source);
+    }
+
+    protected void addHerdGoals(double speed, float start, double wander) {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new FollowLeaderGoal(this, speed, start, 4));
+        goalSelector.addGoal(2, new FriendlyMeleeGoal(this, speed));
+        goalSelector.addGoal(5, new RandomStrollGoal(this, wander, 80));
+    }
+
+    protected Block preferredGround() {
+        return Blocks.GRASS_BLOCK;
+    }
+
+    @Override
+    public float getWalkTargetValue(BlockPos pos, LevelReader level) {
+        return level.getBlockState(pos.below()).is(preferredGround()) ? 10 : level.getPathfindingCostFromLightLevels(pos);
+    }
+
+    protected boolean canRide(Player player) {
+        return !isBaby() && getOwnerUUID() != null && isAlliedTo(player);
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (player.getItemInHand(hand).isEmpty() && !isPassenger() && !isVehicle()
+                && !player.isCrouching() && canRide(player)) {
+            if (!level().isClientSide() && !player.startRiding(this)) return InteractionResult.PASS;
+            return InteractionResult.sidedSuccess(level().isClientSide());
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    @Override
+    @Nullable
+    public LivingEntity getControllingPassenger() {
+        return getFirstPassenger() instanceof LivingEntity living ? living : null;
+    }
+
+    @Override
+    public float maxUpStep() {
+        return isVehicle() ? 1 : super.maxUpStep();
+    }
+
+    @Override
+    public boolean canJump() {
+        return isAlive() && isVehicle();
+    }
+
+    @Override
+    public void onPlayerJump(int charge) {
+        if (canJump()) jumpPower = charge >= 90 ? 1 : 0.4F + 0.4F * Math.max(0, charge) / 90;
+    }
+
+    @Override
+    public void handleStartJump(int charge) {
+        if (canJump()) {
+            onPlayerJump(charge);
+            playAmbientSound();
+        }
+    }
+
+    @Override
+    public void handleStopJump() {
+        jumpPower = 0;
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        jumpPower = 0;
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player rider, Vec3 input) {
+        return new Vec3(rider.xxa, 0, rider.zza);
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player rider) {
+        return (float) getAttributeValue(Attributes.MOVEMENT_SPEED);
+    }
+
+    @Override
+    protected void tickRidden(Player rider, Vec3 input) {
+        super.tickRidden(rider, input);
+        if (!level().isClientSide() && !canRide(rider)) {
+            rider.stopRiding();
+            return;
+        }
+        setXRot(rider.getXRot());
+        setYHeadRot(rider.getYHeadRot());
+        if (rider.zza != 0) {
+            setYRot(rider.getYRot());
+            yBodyRot = getYRot();
+        }
+        if (jumpPower > 0 && onGround() && isControlledByLocalInstance()) {
+            double angle = Math.toRadians(getYRot());
+            double forward = rider.zza > 0 ? 0.4 * jumpPower : 0;
+            Vec3 movement = getDeltaMovement();
+            setDeltaMovement(movement.x - Math.sin(angle) * forward, jumpStrength() * jumpPower + getJumpBoostPower(),
+                    movement.z + Math.cos(angle) * forward);
+            hasImpulse = true;
+            jumpPower = 0;
+        }
+    }
+}

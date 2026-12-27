@@ -90,12 +90,29 @@ public final class BeamHitbox {
         return length == 0 ? Double.NaN : point.subtract(start).cross(direction).length() / length;
     }
 
+    /** Swept point-to-segment check for a moving projectile, including both end caps. */
+    public boolean intersectsSegment(Vec3 point) {
+        if (!hasPosition()) return false;
+        return closestPoint(point).distanceToSqr(point) <= size * size;
+    }
+
+    public Vec3 closestPoint(Vec3 point) {
+        if (!hasPosition()) throw new IllegalStateException("Missing beam endpoints");
+        double t = length == 0 ? 0 : Math.clamp(point.subtract(start).dot(direction) / (length * length), 0, 1);
+        return start.add(direction.scale(t));
+    }
+
+    public BlockHitResult firstBlock(Level level) {
+        if (!hasPosition() || length == 0) throw new IllegalStateException("Empty beam");
+        return level.clip(new ClipContext(start, end, ClipContext.Block.OUTLINE,
+                ClipContext.Fluid.NONE, CollisionContext.empty()));
+    }
+
     public void tick(Level level, Handler handler) {
         if (!(level instanceof ServerLevel server) || !hasPosition() || length == 0) {
             return;
         }
-        BlockHitResult hit = server.clip(new ClipContext(start, end, ClipContext.Block.OUTLINE,
-                ClipContext.Fluid.NONE, CollisionContext.empty()));
+        BlockHitResult hit = firstBlock(server);
         if (hit.getType() == HitResult.Type.BLOCK) {
             handler.onBlockCollision(hit.getBlockPos());
         }

@@ -52,6 +52,10 @@ public final class EngenderRegistries {
     private EngenderRegistries() {}
 
     public static void register(IEventBus modBus) {
+        FriendlyEntities.register(modBus);
+        EngenderProjectiles.register();
+        EngenderBlocks.register();
+        EngenderItems.register();
         EngenderAttributes.REGISTRY.register(modBus);
         EngenderSounds.REGISTRY.register(modBus);
         COMPONENTS.register(modBus);

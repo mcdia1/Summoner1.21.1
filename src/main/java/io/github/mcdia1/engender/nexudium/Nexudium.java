@@ -70,10 +70,17 @@ public final class Nexudium extends SavedData {
         return byLeader.containsKey(leader);
     }
 
+    /** Resolving a saved owner must not recreate a removed team or require a logged-in player. */
+    @Nullable
+    public EngenderTeam getTeamByLeader(UUID leader) {
+        UUID id = byLeader.get(leader);
+        return id == null ? null : teams.get(id);
+    }
+
     public EngenderTeam ensurePlayerTeam(UUID player) {
         Objects.requireNonNull(player, "Player UUID");
-        UUID existing = byLeader.get(player);
-        return existing == null ? createTeam(player) : teams.get(existing);
+        EngenderTeam existing = getTeamByLeader(player);
+        return existing == null ? createTeam(player) : existing;
     }
 
     public EngenderTeam createTeam(@Nullable UUID leader) {
