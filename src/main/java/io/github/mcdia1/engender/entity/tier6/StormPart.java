@@ -1,5 +1,7 @@
 package io.github.mcdia1.engender.entity.tier6;
 
+import io.github.mcdia1.engender.registry.EngenderSounds;
+import io.github.mcdia1.engender.registry.FriendlyEntities;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -45,6 +47,13 @@ public final class StormPart extends Mob {
         entityData.set(OPEN, true);
     }
 
+    @Override public void playAmbientSound() {
+        if (!level().isClientSide() && parent != null && getType() == FriendlyEntities.STORM_HEAD.get()) {
+            open(30);
+            playSound(EngenderSounds.WITHER_STORM_ROAR.value(), 4, 1);
+        }
+    }
+
     @Override public boolean isPushable() { return false; }
     @Override public boolean isAlliedTo(Entity e) { return parent != null && parent.isAlliedTo(e); }
     @Override public boolean fireImmune() { return true; }
@@ -73,7 +82,10 @@ public final class StormPart extends Mob {
     }
 
     @Override public void die(DamageSource source) {
-        if (parent != null && !isRemoved()) parent.breakPart(slot, source);
+        if (parent != null && !isRemoved()) {
+            playSound(EngenderSounds.WITHER_STORM_FALL.value(), 10, 1);
+            parent.breakPart(slot, source);
+        }
         discard();
     }
 

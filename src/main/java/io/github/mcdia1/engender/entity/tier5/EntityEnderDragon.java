@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier5;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.base.MultipartBoss;
 import io.github.mcdia1.engender.entity.effect.EffectRay;
 import io.github.mcdia1.engender.entity.effect.FriendlyCloud;
@@ -507,7 +508,7 @@ public final class EntityEnderDragon extends MultipartBoss {
         paidWave = legacyCorpse ? 200 : tag.getInt("PaidWave");
         roost = tag.contains("Roost") ? Vec3.atBottomCenterOf(BlockPos.of(tag.getLong("Roost"))) : null;
         perch = tag.contains("Perch") ? Vec3.atBottomCenterOf(BlockPos.of(tag.getLong("Perch"))) : null;
-        breathCloud = tag.hasUUID("BreathCloud") ? tag.getUUID("BreathCloud") : null;
-        resumeTarget = tag.hasUUID("FlightTarget") ? tag.getUUID("FlightTarget") : null;
+        breathCloud = LegacyUuid.read(tag, "BreathCloud");
+        resumeTarget = LegacyUuid.read(tag, "FlightTarget");
     }
 }

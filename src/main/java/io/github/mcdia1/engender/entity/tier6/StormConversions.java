@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier6;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -18,7 +19,7 @@ final class StormConversions extends SavedData {
         return world.getServer().overworld().getDataStorage().computeIfAbsent(factory, "ageofminecraft_storm_conversions");
     }
 
-    boolean contains(UUID parent) { return completed.hasUUID(parent.toString()); }
+    boolean contains(UUID parent) { return LegacyUuid.read(completed, parent.toString()) != null; }
 
     void record(UUID parent, UUID successor) {
         completed.putUUID(parent.toString(), successor);

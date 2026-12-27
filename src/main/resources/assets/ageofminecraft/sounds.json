@@ -1,4 +1,219 @@
 {
+  "amalgamate": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.enchantment_table.use"
+      }
+    ]
+  },
+  "battlecry": {
+    "sounds": [
+      "ageofminecraft:battlecry1",
+      "ageofminecraft:battlecry2",
+      "ageofminecraft:battlecry3",
+      "ageofminecraft:battlecry4"
+    ],
+    "subtitle": "subtitles.battlecry"
+  },
+  "blast": {
+    "sounds": [
+      "ageofminecraft:blast"
+    ],
+    "subtitle": "subtitles.blast"
+  },
+  "bossbirth": {
+    "sounds": [
+      "ageofminecraft:bosscreated"
+    ],
+    "subtitle": "subtitles.spawnbossmob"
+  },
+  "bugspecial": {
+    "sounds": [
+      "ageofminecraft:split"
+    ],
+    "subtitle": "subtitles.bugspecial"
+  },
+  "buildingdeath": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:buildingdeath",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.buildingdestroy"
+  },
+  "chaos": {
+    "sounds": [
+      "ageofminecraft:turncoat"
+    ],
+    "subtitle": "subtitles.turncoat"
+  },
+  "chaosguardiantheme": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:chaosguardiantheme",
+        "stream": true
+      }
+    ]
+  },
+  "commandblockwithergrow": {
+    "sounds": [
+      "ageofminecraft:witherstorm/stormgrow"
+    ],
+    "subtitle": "subtitles.growingstorm"
+  },
+  "commandblockwitherhum": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:witherstorm/commandblockhum",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.commandblockhum"
+  },
+  "commandblockwitheridle": {
+    "sounds": [
+      "ageofminecraft:witherstorm/commanblockwithertransitionidle1",
+      "ageofminecraft:witherstorm/commanblockwithertransitionidle2"
+    ],
+    "subtitle": "subtitles.commanblockwithertransitionidle"
+  },
+  "commandblockwitherspawn": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:witherstorm/commandblockwither",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.commandblockwitherspawn"
+  },
+  "converted": {
+    "sounds": [
+      "ageofminecraft:converted"
+    ],
+    "subtitle": "subtitles.converted"
+  },
+  "converting": {
+    "sounds": [
+      "ageofminecraft:converting"
+    ],
+    "subtitle": "subtitles.converting"
+  },
+  "crushflesh": {
+    "sounds": [
+      "ageofminecraft:hit/fleshcrush1",
+      "ageofminecraft:hit/fleshcrush2",
+      "ageofminecraft:hit/fleshcrush3"
+    ],
+    "subtitle": "subtitles.hit.crush.flesh"
+  },
+  "crushfleshheavy": {
+    "sounds": [
+      "ageofminecraft:hit/heavyhit1",
+      "ageofminecraft:hit/heavyhit2"
+    ],
+    "subtitle": "subtitles.hit.crush.flesh.heavy"
+  },
+  "crushmetal": {
+    "sounds": [
+      "ageofminecraft:hit/crushmetal1",
+      "ageofminecraft:hit/crushmetal2",
+      "ageofminecraft:hit/crushmetal3"
+    ],
+    "subtitle": "subtitles.hit.crush.metal"
+  },
+  "crushwood": {
+    "sounds": [
+      "ageofminecraft:hit/woodcrush1",
+      "ageofminecraft:hit/woodcrush2",
+      "ageofminecraft:hit/woodcrush3"
+    ],
+    "subtitle": "subtitles.hit.crush.wood"
+  },
+  "darkness": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:chaosguardiantheme",
+        "stream": true
+      }
+    ]
+  },
+  "darkness_max": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:chaosguardiantheme",
+        "stream": true
+      }
+    ]
+  },
+  "ghasthertheme": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:ghasthertheme",
+        "stream": true
+      }
+    ]
+  },
+  "golemsmash": {
+    "sounds": [
+      "ageofminecraft:smash"
+    ],
+    "subtitle": "subtitles.smash"
+  },
+  "golemspecial": {
+    "sounds": [
+      "ageofminecraft:golemspecial"
+    ],
+    "subtitle": "subtitles.golemspecial"
+  },
+  "heresjohnny": {
+    "sounds": [
+      "ageofminecraft:vindicatordoorbreak"
+    ],
+    "subtitle": "subtitles.heresjohnny"
+  },
+  "herobirth": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:heromob",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.herobirth"
+  },
+  "horndragon": {
+    "sounds": [
+      "ageofminecraft:enderdragonshorn"
+    ],
+    "subtitle": "subtitles.horndragon"
+  },
+  "hornmorallity": {
+    "sounds": [
+      "ageofminecraft:moralhorn"
+    ],
+    "subtitle": "subtitles.hornmorallity"
+  },
+  "jzaharshout": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.warden.roar"
+      }
+    ]
+  },
+  "lightningshot": {
+    "sounds": [
+      "ageofminecraft:lightningshot"
+    ],
+    "subtitle": "subtitles.portallightning"
+  },
+  "magicmissilefire": {
+    "sounds": [
+      "ageofminecraft:magicmissile"
+    ],
+    "subtitle": "subtitles.magicmissilefire"
+  },
   "pegunfire": {
     "sounds": [
       {
@@ -15,420 +230,260 @@
       }
     ]
   },
-  "slashflesh": {
+  "pierceflesh": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.player.attack.sweep"
-      }
-    ]
+      "ageofminecraft:hit/arrowonflesh1",
+      "ageofminecraft:hit/arrowonflesh2",
+      "ageofminecraft:hit/arrowonflesh3",
+      "ageofminecraft:hit/arrowonflesh4"
+    ],
+    "subtitle": "subtitles.hit.pierce.flesh"
   },
-  "spawnmob": {
+  "piercemetal": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.evoker.prepare_summon"
-      }
-    ]
+      "ageofminecraft:hit/piercemetal1",
+      "ageofminecraft:hit/piercemetal2",
+      "ageofminecraft:hit/piercemetal3"
+    ],
+    "subtitle": "subtitles.hit.pierce.metal"
   },
-  "bossbirth": {
+  "piercewood": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.wither.spawn"
-      }
-    ]
+      "ageofminecraft:hit/arrowonwood1",
+      "ageofminecraft:hit/arrowonwood2",
+      "ageofminecraft:hit/arrowonwood3"
+    ],
+    "subtitle": "subtitles.hit.pierce.wood"
   },
-  "battlecry": {
+  "pigmanspecial": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.ravager.roar"
-      }
-    ]
+      "ageofminecraft:pigmangore"
+    ],
+    "subtitle": "subtitles.pigmanspecial"
   },
-  "horndragon": {
+  "pigspecial": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.ender_dragon.growl"
-      }
-    ]
-  },
-  "hornmorallity": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:event.raid.horn"
-      }
-    ]
-  },
-  "converting": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.zombie_villager.cure"
-      }
-    ]
-  },
-  "converted": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.zombie_villager.converted"
-      }
-    ]
-  },
-  "herobirth": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:ui.toast.challenge_complete"
-      }
-    ]
-  },
-  "chaos": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.illusioner.cast_spell"
-      }
-    ]
-  },
-  "portalcreation": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.end_portal.spawn"
-      }
-    ]
-  },
-  "portalexist": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.portal.ambient"
-      }
-    ]
+      "ageofminecraft:pigspecial1",
+      "ageofminecraft:pigspecial2",
+      "ageofminecraft:pigspecial3",
+      "ageofminecraft:pigspecial4"
+    ],
+    "subtitle": "subtitles.pigspecial"
   },
   "portalambient": {
     "sounds": [
       {
-        "type": "event",
-        "name": "minecraft:block.portal.trigger"
+        "name": "ageofminecraft:portalotherside",
+        "stream": true
       }
-    ]
+    ],
+    "subtitle": "subtitles.portalotherside"
   },
-  "buildingdeath": {
+  "portalcreation": {
     "sounds": [
       {
-        "type": "event",
-        "name": "minecraft:entity.generic.explode"
+        "name": "ageofminecraft:portal_create",
+        "stream": true
       }
-    ]
+    ],
+    "subtitle": "subtitles.portal_create"
   },
-  "lightningshot": {
+  "portalexist": {
     "sounds": [
       {
-        "type": "event",
-        "name": "minecraft:entity.lightning_bolt.thunder"
+        "name": "ageofminecraft:portalwhoosh",
+        "stream": true
       }
-    ]
-  },
-  "heresjohnny": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.zombie.break_wooden_door"
-      }
-    ]
-  },
-  "magicmissilefire": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.shulker.shoot"
-      }
-    ]
-  },
-  "amalgamate": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.enchantment_table.use"
-      }
-    ]
-  },
-  "jzaharshout": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.warden.roar"
-      }
-    ]
-  },
-  "blast": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.generic.explode"
-      }
-    ]
-  },
-  "commandblockwitherspawn": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.wither.spawn"
-      }
-    ]
-  },
-  "commandblockwitheridle": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.wither.ambient"
-      }
-    ]
-  },
-  "commandblockwithergrow": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.sculk_catalyst.bloom"
-      }
-    ]
-  },
-  "commandblockwitherhum": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.beacon.ambient"
-      }
-    ]
-  },
-  "witherstormfirstroar": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.ender_dragon.growl"
-      }
-    ]
-  },
-  "witherstormfinish": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.wither.death"
-      }
-    ]
-  },
-  "witherstormambient": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.warden.ambient"
-      }
-    ]
-  },
-  "witherstormroar": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.warden.roar"
-      }
-    ]
-  },
-  "witherstormtentaclewhack": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.ravager.attack"
-      }
-    ]
-  },
-  "witherstormfall": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.generic.big_fall"
-      }
-    ]
-  },
-  "witherstormhurt": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.warden.hurt"
-      }
-    ]
-  },
-  "witherstormhurtcommandblock": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.wither.hurt"
-      }
-    ]
-  },
-  "witherstormdeath": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.ender_dragon.death"
-      }
-    ]
-  },
-  "sliceflesh": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.player.attack.sweep"
-      }
-    ]
-  },
-  "pierceflesh": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.arrow.hit_player"
-      }
-    ]
-  },
-  "crushflesh": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.player.attack.strong"
-      }
-    ]
-  },
-  "crushfleshheavy": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.iron_golem.attack"
-      }
-    ]
-  },
-  "slicewood": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.wood.hit"
-      }
-    ]
-  },
-  "piercewood": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.wood.place"
-      }
-    ]
-  },
-  "crushwood": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.wood.break"
-      }
-    ]
-  },
-  "slicemetal": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.metal.hit"
-      }
-    ]
-  },
-  "piercemetal": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.metal.place"
-      }
-    ]
-  },
-  "crushmetal": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.anvil.land"
-      }
-    ]
-  },
-  "zombiespecial": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.zombie.attack_wooden_door"
-      }
-    ]
-  },
-  "pigspecial": {
-    "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.pig.ambient"
-      }
-    ]
+    ],
+    "subtitle": "subtitles.portal_exist"
   },
   "skeletonspecial": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.skeleton.shoot"
-      }
-    ]
+      "ageofminecraft:rainofarrows"
+    ],
+    "subtitle": "subtitles.skeletonspecial"
   },
-  "golemspecial": {
+  "slashflesh": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.iron_golem.attack"
-      }
-    ]
+      "ageofminecraft:slashflesh"
+    ],
+    "subtitle": "subtitles.slashflesh"
   },
-  "golemsmash": {
+  "sliceflesh": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:block.anvil.land"
-      }
-    ]
+      "ageofminecraft:hit/swordonflesh1",
+      "ageofminecraft:hit/swordonflesh2",
+      "ageofminecraft:hit/swordonflesh3",
+      "ageofminecraft:hit/swordonflesh4"
+    ],
+    "subtitle": "subtitles.hit.regular.flesh"
   },
-  "bugspecial": {
+  "slicemetal": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.spider.ambient"
-      }
-    ]
+      "ageofminecraft:hit/swordonmetal1",
+      "ageofminecraft:hit/swordonmetal2",
+      "ageofminecraft:hit/swordonmetal3",
+      "ageofminecraft:hit/swordonmetal4",
+      "ageofminecraft:hit/swordonmetal5",
+      "ageofminecraft:hit/swordonmetal6"
+    ],
+    "subtitle": "subtitles.hit.regular.metal"
   },
-  "pigmanspecial": {
+  "slicewood": {
     "sounds": [
-      {
-        "type": "event",
-        "name": "minecraft:entity.zombified_piglin.angry"
-      }
-    ]
+      "ageofminecraft:hit/swordonwood1",
+      "ageofminecraft:hit/swordonwood2",
+      "ageofminecraft:hit/swordonwood3",
+      "ageofminecraft:hit/swordonwood4",
+      "ageofminecraft:hit/swordonwood5"
+    ],
+    "subtitle": "subtitles.hit.regular.wood"
+  },
+  "spawnmob": {
+    "sounds": [
+      "ageofminecraft:mythcreate"
+    ],
+    "subtitle": "subtitles.spawnmob"
   },
   "witchspecial": {
     "sounds": [
+      "ageofminecraft:witchpower"
+    ],
+    "subtitle": "subtitles.witchspecial"
+  },
+  "witherstormthemeinitial": {
+    "sounds": [
       {
-        "type": "event",
-        "name": "minecraft:entity.witch.throw"
+        "name": "ageofminecraft:witherstorm/witherstormbeginningtheme",
+        "stream": true
+      }
+    ]
+  },
+  "withertheme": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:withertheme",
+        "stream": true
       }
     ]
   },
   "witherspecial": {
     "sounds": [
+      "ageofminecraft:witherpower"
+    ],
+    "subtitle": "subtitles.witherspecial"
+  },
+  "witherstormambient": {
+    "sounds": [
+      "ageofminecraft:witherstorm/witherstormambient1",
+      "ageofminecraft:witherstorm/witherstormambient2",
+      "ageofminecraft:witherstorm/witherstormambient3",
+      "ageofminecraft:witherstorm/witherstormambient4",
+      "ageofminecraft:witherstorm/witherstormambient5",
+      "ageofminecraft:witherstorm/witherstormambient6",
+      "ageofminecraft:witherstorm/witherstormambient7",
+      "ageofminecraft:witherstorm/witherstormambient8",
+      "ageofminecraft:witherstorm/witherstormambient9",
+      "ageofminecraft:witherstorm/witherstormambient10",
+      "ageofminecraft:witherstorm/witherstormambient11",
+      "ageofminecraft:witherstorm/witherstormambient12",
+      "ageofminecraft:witherstorm/witherstormambient13",
+      "ageofminecraft:witherstorm/witherstormambient14",
+      "ageofminecraft:witherstorm/witherstormambient15",
+      "ageofminecraft:witherstorm/witherstormambient16"
+    ],
+    "subtitle": "subtitles.witherstorm.ambient"
+  },
+  "witherstormdeath": {
+    "sounds": [
       {
-        "type": "event",
-        "name": "minecraft:entity.wither.shoot"
+        "name": "ageofminecraft:witherstorm/witherstormdeath",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.witherstorm.death"
+  },
+  "witherstormfall": {
+    "sounds": [
+      "ageofminecraft:witherstorm/witherstormfall"
+    ],
+    "subtitle": "subtitles.witherstorm.fall"
+  },
+  "witherstormfinish": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:witherstorm/witherstormfinished",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.witherstorm.finished"
+  },
+  "witherstormfirstroar": {
+    "sounds": [
+      "ageofminecraft:witherstorm/witherstormfirstbellow"
+    ],
+    "subtitle": "subtitles.witherstorm.firstbellow"
+  },
+  "witherstormhurt": {
+    "sounds": [
+      "ageofminecraft:witherstorm/witherstormhurt1",
+      "ageofminecraft:witherstorm/witherstormhurt2",
+      "ageofminecraft:witherstorm/witherstormhurt3",
+      "ageofminecraft:witherstorm/witherstormhurt4"
+    ],
+    "subtitle": "subtitles.witherstorm.hurt"
+  },
+  "witherstormhurtcommandblock": {
+    "sounds": [
+      "ageofminecraft:witherstorm/witherstormhurtcommandblock1",
+      "ageofminecraft:witherstorm/witherstormhurtcommandblock2"
+    ],
+    "subtitle": "subtitles.witherstorm.hurtcommandblock"
+  },
+  "witherstormroar": {
+    "sounds": [
+      "ageofminecraft:witherstorm/witherstormroar1",
+      "ageofminecraft:witherstorm/witherstormroar2",
+      "ageofminecraft:witherstorm/witherstormroar3",
+      "ageofminecraft:witherstorm/witherstormroar4",
+      "ageofminecraft:witherstorm/witherstormroar5"
+    ],
+    "subtitle": "subtitles.witherstorm.roar"
+  },
+  "witherstormtentaclewhack": {
+    "sounds": [
+      "ageofminecraft:witherstorm/tenteclewhack"
+    ],
+    "subtitle": "subtitles.witherstorm.tentaclehit"
+  },
+  "witherstormtheme": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:witherstorm/witherstormtheme",
+        "stream": true
       }
     ]
+  },
+  "witherstormtheme2": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:witherstorm/witherstormthemedevourer",
+        "stream": true
+      }
+    ]
+  },
+  "witherstormtheme3": {
+    "sounds": [
+      {
+        "name": "ageofminecraft:witherstorm/witherstormthemethunderstorm",
+        "stream": true
+      }
+    ]
+  },
+  "zombiespecial": {
+    "sounds": [
+      "ageofminecraft:zombiespecial"
+    ],
+    "subtitle": "subtitles.zombiespecial"
   }
 }

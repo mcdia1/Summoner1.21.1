@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier6;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.music.BossTheme;
 import io.github.mcdia1.engender.registry.EngenderItems;
 import io.github.mcdia1.engender.registry.EngenderSounds;
@@ -190,7 +191,7 @@ public final class EntityWitherStorm extends StormBoss {
         super.readAdditionalSaveData(tag);
         intake.clear();
         parts.load(tag);
-        sourceStorm = tag.hasUUID("SourceStorm") ? tag.getUUID("SourceStorm") : null;
+        sourceStorm = LegacyUuid.read(tag, "SourceStorm");
         action(tag.getBoolean("NoCommandBlock") ? 1 : 0);
         if (!tag.contains("TotalEXP") && !tag.contains("Level")) startingLevel(300);
         setGrowth(tag.getInt("Growth"));

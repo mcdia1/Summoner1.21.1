@@ -71,6 +71,7 @@ public abstract class FriendlyGolem extends FriendlyMount {
                 && distanceToSqr(target) < (giant ? 128 : 64)) {
             setDeltaMovement(getDeltaMovement().multiply(1, 0, 1).add(0, jumpStrength(), 0));
             hasImpulse = true;
+            playSound(EngenderSounds.GOLEM_SPECIAL.value(), 10, giant ? .75F : 1F);
         }
     }
 

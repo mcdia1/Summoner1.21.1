@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.projectile;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.tier3.EntityCreeper;
 import io.github.mcdia1.engender.entity.tier3.EntitySkeleton;
@@ -100,7 +101,8 @@ public final class FriendlyArrow extends Arrow {
         ListTag hits = tag.getList("Struck", Tag.TAG_COMPOUND);
         for (int i = 0; i < hits.size(); i++) {
             CompoundTag entry = hits.getCompound(i);
-            if (entry.hasUUID("Target")) struck.add(entry.getUUID("Target"));
+            UUID target = LegacyUuid.read(entry, "Target");
+            if (target != null) struck.add(target);
         }
     }
 }

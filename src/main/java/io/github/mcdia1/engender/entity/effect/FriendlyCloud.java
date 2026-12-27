@@ -241,7 +241,8 @@ public final class FriendlyCloud extends Entity {
         for (int i = 0; i < cooldowns.size(); i++) {
             CompoundTag entry = cooldowns.getCompound(i);
             int until = entry.getInt("Until");
-            if (entry.hasUUID("Target") && until > age) nextApplication.put(entry.getUUID("Target"), until);
+            UUID target = LegacyUuid.read(entry, "Target");
+            if (target != null && until > age) nextApplication.put(target, until);
         }
         duration = tag.contains("Duration") ? Math.max(0, tag.getInt("Duration")) : 600;
         wait = Math.clamp(tag.getInt("WaitTime"), 0, 12000);

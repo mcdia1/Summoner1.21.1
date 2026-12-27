@@ -1,6 +1,8 @@
 # Checkpoint
 
-**当前停点为第 48 批，主源码编译和开发包打包通过。** [开发版 JAR](../dist/Engender_Mod-0.8.5-indev.jar) · [SHA-256](../dist/Engender_Mod-0.8.5-indev.jar.sha256) · [构建记录](BUILD_REPORT.md)。未启动 Minecraft，未运行测试。
+**第二次编译与打包已完成，当前版本 0.8.5-indev.2。** 见[交付说明](SECOND_BUILD.md)和[声音事件表](audit/sounds_49.tsv)。修正忽视附魔的双标签列表，适配上传音频，补充实体音效、模型及存档兼容处理。主源码编译与归档核对通过，游戏内验证由用户手动完成。以下为历史记录。
+
+**第 48 批历史记录，主源码编译和开发包打包通过。** [开发版 JAR](../dist/Engender_Mod-0.8.5-indev.jar) · [SHA-256](../dist/Engender_Mod-0.8.5-indev.jar.sha256) · [构建记录](BUILD_REPORT.md)。未启动 Minecraft，未运行测试。
 
 - 上游 The-Engender-Mod 的 main 固定为 5972042a900176ce118993269e047df818faf03a。参考的 MAC 2.5 快照为 cc6e470bac91a76fd1677b10a67526db1dc1cad4，未分发旧库。授权已由委托方确认，具体衍生实现许可条件待补。
 - 目标仓库 mcdia1/Summoner1.21.1，main。已验证源码提交 cd09543f92d6df158c42a94b8247cf70398af4c4。文档检查点可用 git log -1 -- docs/CHECKPOINT.md 定位。
@@ -122,7 +124,7 @@
 - 阻塞集中在 EntityLlamaSpitOther 和 EntityEvokerFangOther，需有顶层 id 和归属字段的旧区块实体记录或可靠注册证据。旧机器 Mana 的高位已经丢失。未解析的融合机物品列表尚不能保证拆机后保留。
 - [兼容性报告](COMPATIBILITY_REPORT.md)列出读写边界、同步时机与剩余风险。仅静态检查，未运行 Gradle、编译、测试、打包或游戏，未提交或推送。停在本批。
 
-### 当前停点 · 48
+### 历史停点 · 48
 
 - 已用 Temurin JDK 21 对 174 份主源码执行干净编译，更新三处客户端事件订阅。Gradle jar 成功，逐一核对 229 个编译类和 787 份资源。
 - 本次交付包含已有图片、数据和 54 个原版声音事件映射。工作区没有独立音频。第 46 批资源账尚未核销，[兼容性报告](COMPATIBILITY_REPORT.md)仍有 8 条旧投射物操作阻塞。未运行客户端、服务端或单元测试。

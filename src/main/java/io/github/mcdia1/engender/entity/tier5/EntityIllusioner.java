@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier5;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyBowGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
@@ -164,6 +165,6 @@ public final class EntityIllusioner extends FriendlySpellcaster {
         super.readAdditionalSaveData(tag);
         entityData.set(DISGUISE_TIME, Math.max(0, tag.getInt("DiguiseTime")));
         variant(disguiseTicks() == 0 ? 0 : Math.clamp(tag.getInt("DiguiseID"), 0, 3));
-        lastBlind = tag.hasUUID("LastBlind") ? tag.getUUID("LastBlind") : null;
+        lastBlind = LegacyUuid.read(tag, "LastBlind");
     }
 }

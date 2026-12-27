@@ -1,5 +1,7 @@
 # 构建与验证记录
 
+**第二次编译与打包已完成，当前版本 0.8.5-indev.2。** 见[交付说明](SECOND_BUILD.md)和[声音事件表](audit/sounds_49.tsv)。修正忽视附魔的双标签列表，适配上传音频，补充实体音效、模型及存档兼容处理。主源码编译与归档核对通过，游戏内验证由用户手动完成。以下为历史记录。
+
 ## 第 48 批 · 首次全量主源码编译与打包
 
 **COMPILE_PASS / JAR_PASS**　[开发版 JAR](../dist/Engender_Mod-0.8.5-indev.jar) · [SHA-256](../dist/Engender_Mod-0.8.5-indev.jar.sha256)

@@ -174,6 +174,7 @@ final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends Enti
     private void headItem(PoseStack pose, MultiBufferSource buffers, int light, T mob, ModelPart root, ItemStack item) {
         pose.pushPose();
         try {
+            if (root != null && layer == ModelLayers.VEX) root.translateAndRotate(pose);
             if (root != null && root.hasChild("head")) anchor(pose, root, "head");
             else pose.translate(0, 1.5 - mob.getBbHeight(), 0);
             pose.translate(0, -.25, 0);
@@ -188,10 +189,20 @@ final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends Enti
         if (stack.isEmpty()) return;
         String hand = left ? "left_arm" : "right_arm";
         boolean witch = mob instanceof EntityWitch;
-        if (!witch && (!root.hasChild(hand) || !root.getChild(hand).visible)) return;
+        boolean vex = layer == ModelLayers.VEX;
+        ModelPart parent = vex ? root.getChild("body") : root;
+        if (!witch && (!parent.hasChild(hand) || !parent.getChild(hand).visible)) return;
         pose.pushPose();
         try {
-            anchor(pose, root, witch ? "head" : hand);
+            if (vex) {
+                root.translateAndRotate(pose);
+                parent.translateAndRotate(pose);
+            }
+            anchor(pose, parent, witch ? "head" : hand);
+            if (vex) {
+                pose.scale(.55F, .55F, .55F);
+                pose.translate(left ? -.046875 : .046875, -.15625, .078125);
+            }
             if (witch) pose.translate(0, .25, -.45);
             else pose.translate(left ? .0625 : -.0625, .625, -.125);
             pose.mulPose(Axis.XP.rotationDegrees(-90));

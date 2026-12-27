@@ -5,6 +5,7 @@ import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
 import io.github.mcdia1.engender.entity.tier5.EntityEvoker;
+import io.github.mcdia1.engender.registry.EngenderSounds;
 import io.github.mcdia1.engender.registry.FriendlyEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -66,6 +67,8 @@ public abstract class FriendlyMount extends FriendlySpecies implements PlayerRid
         caster.copyFormTraits(this);
         caster.setMorphDelay(cooldown);
         if (!world.addFreshEntity(caster)) return false;
+        caster.playSound(EngenderSounds.BUG_SPECIAL.value(), 10, .5F);
+        caster.playSound(EngenderSounds.BLAST.value(), 10, 1);
         discard();
         return true;
     }

@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier5;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.base.FlyingBoss;
 import io.github.mcdia1.engender.item.LearningBook;
@@ -266,7 +267,7 @@ public final class EntityGhasther extends FlyingBoss {
         for (Attack value : Attack.values()) if (value.name().equals(tag.getString("Behaviour"))) attack = value;
         timer = Math.clamp(tag.getInt("AttackTimer"), -80, attack.duration - 1);
         damageTaken = Math.max(0, tag.getInt("ScreamDamage"));
-        tracked = tag.hasUUID("AttackTarget") ? tag.getUUID("AttackTarget") : null;
+        tracked = LegacyUuid.read(tag, "AttackTarget");
         resume = tracked != null;
         destination = null;
     }

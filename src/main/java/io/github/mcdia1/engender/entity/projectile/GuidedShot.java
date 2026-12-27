@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.projectile;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
 import io.github.mcdia1.engender.registry.EngenderSounds;
@@ -141,7 +142,7 @@ public final class GuidedShot extends AbstractHurtingProjectile implements ItemS
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        targetId = tag.hasUUID("Target") ? tag.getUUID("Target") : null;
+        targetId = LegacyUuid.read(tag, "Target");
         age = Math.clamp(tag.getInt("Flight"), 0, 240);
         accelerationPower = 0;
     }

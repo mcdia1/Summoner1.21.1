@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.cameos.darkness;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.BeamHitbox;
 import io.github.mcdia1.engender.entity.DarkProjectileMotion;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -163,8 +164,8 @@ public final class EntityDarkProjectile extends Entity implements ItemSupplier {
     @Override protected void readAdditionalSaveData(CompoundTag tag) {
         entityData.set(KIND, Mth.clamp(tag.getInt("Type"), 0, 2));
         chase = tag.getBoolean("Chase");
-        shooter = tag.hasUUID("Shooter") ? tag.getUUID("Shooter") : null;
-        target = tag.hasUUID("Target") ? tag.getUUID("Target") : null;
+        shooter = LegacyUuid.read(tag, "Shooter");
+        target = LegacyUuid.read(tag, "Target");
         durability = tag.contains("Durability") ? tag.getFloat("Durability") : kind() == 2 ? 5 : 100;
         age = Mth.clamp(tag.getInt("FlightAge"), 0, 1201);
     }

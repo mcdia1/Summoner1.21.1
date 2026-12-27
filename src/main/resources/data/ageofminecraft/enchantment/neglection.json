@@ -2,10 +2,7 @@
   "description": {
     "translate": "enchantment.ageofminecraft.neglection"
   },
-  "supported_items": [
-    "#minecraft:enchantable/mining",
-    "#minecraft:enchantable/weapon"
-  ],
+  "supported_items": "#ageofminecraft:enchantable/neglection",
   "weight": 1,
   "max_level": 1,
   "anvil_cost": 8,

@@ -139,6 +139,7 @@ public final class OrderItem extends Item {
             case MORALHORN, ENDERDRAGONSHORN -> soundHorn(world, player, action == Action.ENDERDRAGONSHORN);
             case CONVERTINGSTAFF, COMMANDINGSTAFF -> {
                 boolean command = action == Action.COMMANDINGSTAFF;
+                boolean recruited = false;
                 int index = 0;
                 for (EntityFriendlyCreature mob : nearby(player, command ? 32 : 10 * (1 + rank))) {
                     if (!mob.isWild() || mob.hasLimitedLife() || mob instanceof EntityPortal) continue;
@@ -147,6 +148,7 @@ public final class OrderItem extends Item {
                     if (command) {
                         if (!mob.isHero() && rank == 4 && index++ < rank * world.random.nextInt(4 * rank)) {
                             mob.setOwnerId(player.getUUID());
+                            recruited = true;
                             mob.setTarget(null);
                             mob.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 40));
                         }
@@ -154,6 +156,7 @@ public final class OrderItem extends Item {
                         for (int i = 0; i <= rank && mob.isWild(); i++) mob.convertStep(player, threshold);
                     }
                 }
+                if (recruited) world.playSound(null, player.blockPosition(), EngenderSounds.CHAOS.value(), SoundSource.PLAYERS, 5, 1);
                 if (!command) player.getCooldowns().addCooldown(this, 20);
             }
             case SUMMONINGSTAFF -> recall(world, player, rank);
@@ -218,6 +221,7 @@ public final class OrderItem extends Item {
         }
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1));
+        world.playSound(null, player.blockPosition(), EngenderSounds.BATTLECRY.value(), SoundSource.PLAYERS, 5, 1);
         world.playSound(null, player.blockPosition(), (dragon ? EngenderSounds.HORN_DRAGON :
                 EngenderSounds.HORN_MORALLITY).value(), SoundSource.PLAYERS, 5, 1);
     }

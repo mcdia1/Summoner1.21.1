@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier6;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.base.FlyingBoss;
@@ -406,7 +407,7 @@ public final class EntityCommandBlockWither extends StormBoss {
         verifyReceipt = true;
         converted = tag.getBoolean("Converted");
         pending = !dead && !converted && growth() >= THRESHOLD;
-        successor = tag.hasUUID("StormSuccessor") ? tag.getUUID("StormSuccessor") : null;
+        successor = LegacyUuid.read(tag, "StormSuccessor");
         boolean oldCorpse = dead && tag.getInt("EngenderDataVersion") < 1;
         deathNotified = oldCorpse || tag.getBoolean("DeathNotified");
         droppedBlock = dead || tag.getBoolean("DroppedCommandBlock");

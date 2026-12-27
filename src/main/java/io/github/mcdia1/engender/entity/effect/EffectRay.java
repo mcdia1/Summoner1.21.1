@@ -1,7 +1,9 @@
 package io.github.mcdia1.engender.entity.effect;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
+import io.github.mcdia1.engender.registry.EngenderSounds;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -72,6 +74,7 @@ public final class EffectRay extends Entity {
         if (age < (lightning ? 6 : 5)) return;
         boolean boss = target.getType().is(Tags.EntityTypes.BOSSES);
         if (lightning) {
+            playSound(EngenderSounds.LIGHTNING_SHOT.value(), 5, .8F + random.nextFloat() * .2F);
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(world);
             if (bolt != null) {
                 bolt.setVisualOnly(true);
@@ -104,8 +107,8 @@ public final class EffectRay extends Entity {
     }
 
     @Override protected void readAdditionalSaveData(CompoundTag tag) {
-        sourceId = tag.hasUUID("Shooter") ? tag.getUUID("Shooter") : null;
-        targetId = tag.hasUUID("Target") ? tag.getUUID("Target") : null;
+        sourceId = LegacyUuid.read(tag, "Shooter");
+        targetId = LegacyUuid.read(tag, "Target");
         age = Math.clamp(tag.getInt("Age"), 0, 20);
     }
 }

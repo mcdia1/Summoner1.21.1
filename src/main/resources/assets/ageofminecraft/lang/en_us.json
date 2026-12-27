@@ -536,7 +536,7 @@
   "item.minecraft.lingering_potion.effect.breaking": "Lingering Potion of Fragility",
   "item.minecraft.tipped_arrow.effect.breaking": "Arrow of Fragility",
   "subtitles.spawnmob": "Summoned engendered mob",
-  "subtitles.spawnbossmob": "Summoned powerful engengered mob",
+  "subtitles.spawnbossmob": "Powerful ally summoned",
   "subtitles.battlecry": "Cheer",
   "subtitles.hornmorallity": "Battle horn",
   "subtitles.horndragon": "Gigantic horn",
@@ -776,5 +776,15 @@
   "gui.ageofminecraft.xp": "EXP %s / %s",
   "gui.ageofminecraft.total": "Total EXP %s",
   "gui.ageofminecraft.special": "Special %s ticks",
-  "commands.ageofminecraft.destroyteam": "Removed %s Engender creatures."
+  "commands.ageofminecraft.destroyteam": "Removed %s Engender creatures.",
+  "subtitles.witherspecial": "Wither unleashes its special attack",
+  "subtitles.witchspecial": "Witch casts a spell",
+  "subtitles.pigmanspecial": "Zombified piglin charges",
+  "subtitles.bugspecial": "Insects split",
+  "subtitles.smash": "Golem slams the ground",
+  "subtitles.golemspecial": "Golem prepares a slam",
+  "subtitles.skeletonspecial": "Arrows rain down",
+  "subtitles.pigspecial": "Pig squeals",
+  "subtitles.zombiespecial": "Zombie powers up",
+  "subtitles.commandblockhum": "Command block hums"
 }

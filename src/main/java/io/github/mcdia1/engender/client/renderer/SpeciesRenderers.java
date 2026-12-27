@@ -4,8 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.mcdia1.engender.entity.base.FriendlySpecies;
 import io.github.mcdia1.engender.entity.tier3.EntityZombie;
 import io.github.mcdia1.engender.registry.FriendlyEntities;
+import java.util.List;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -61,6 +63,11 @@ final class SpeciesRenderers {
         bind(event, FriendlyEntities.PRISON_GOLEM.get(), ModelLayers.IRON_GOLEM, "ageofminecraft:prisongolem1,ageofminecraft:prisongolem2", 0.75F);
     }
 
+    private static <T extends FriendlySpecies> SpeciesModel<T> bake(ModelLayerLocation layer, ModelPart parts) {
+        // The 1.21.1 Vex layer wraps the animated head and body under a named root.
+        return new SpeciesModel<>(layer == ModelLayers.VEX ? parts.getChild("root") : parts);
+    }
+
     private static <T extends FriendlySpecies> void bind(EntityRenderersEvent.RegisterRenderers event,
             EntityType<T> type, ModelLayerLocation layer, String texture, float shadow) {
         String[] skins = texture.split(",");
@@ -69,20 +76,26 @@ final class SpeciesRenderers {
             locations[i] = FriendlyRenderer.skin(skins[i]);
         }
         event.registerEntityRenderer(type, context -> new FriendlyRenderer<T, SpeciesModel<T>>(
-                context, layer, SpeciesModel::new, skins[0], shadow) {
+                context, layer, parts -> bake(layer, parts), skins[0], shadow) {
             private final SpeciesModel<T> regular = model;
             private final ModelLayerLocation disguiseLayer = type.equals(FriendlyEntities.BAT.get()) ? ModelLayers.BLAZE
                     : type.equals(FriendlyEntities.BLAZE.get()) ? ModelLayers.VEX
                     : type.equals(FriendlyEntities.CREEPER.get()) ? ModelLayers.PIG
                     : type.equals(FriendlyEntities.IRON_GOLEM.get()) ? ModelLayers.VILLAGER : null;
-            private final SpeciesModel<T> disguise = disguiseLayer == null ? null : new SpeciesModel<>(context.bakeLayer(disguiseLayer));
+            private final SpeciesModel<T> disguise = disguiseLayer == null ? null : bake(disguiseLayer, context.bakeLayer(disguiseLayer));
+            private final List<SpeciesModel<T>> forms = layer == ModelLayers.ILLUSIONER ? List.of(
+                    regular, new SpeciesModel<>(context.bakeLayer(ModelLayers.VILLAGER)),
+                    new SpeciesModel<>(context.bakeLayer(ModelLayers.VINDICATOR)),
+                    new SpeciesModel<>(context.bakeLayer(ModelLayers.EVOKER))) : List.of();
             private final SpeciesModel<T> villager = layer == ModelLayers.ZOMBIE
                     ? new SpeciesModel<>(context.bakeLayer(ModelLayers.ZOMBIE_VILLAGER)) : null;
 
             @Override public void render(T mob, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-                model = disguise != null && mob.illusionTicks() > 0 ? disguise
-                        : villager != null && mob instanceof EntityZombie zombie && zombie.villagerProfession() >= 0
-                        ? villager : regular;
+                if (!forms.isEmpty()) model = forms.get(Math.clamp(mob.variant(), 0, forms.size() - 1));
+                else if (disguise != null && mob.illusionTicks() > 0) model = disguise;
+                else if (villager != null && mob instanceof EntityZombie zombie && zombie.villagerProfession() >= 0)
+                    model = villager;
+                else model = regular;
                 super.render(mob, yaw, partial, pose, buffers, light);
             }
 

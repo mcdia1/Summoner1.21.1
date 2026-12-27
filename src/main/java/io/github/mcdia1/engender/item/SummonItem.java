@@ -35,6 +35,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.Tags;
 
 /** One server transaction per summon, including mounts and all four horsemen. */
 public final class SummonItem extends Item {
@@ -128,7 +129,8 @@ public final class SummonItem extends Item {
         }
         context.getItemInHand().consume(1, player);
         FriendlyDamage.awardSummonExperience(world, group.getFirst().getEyePosition(), experience);
-        group.getFirst().playSound(EngenderSounds.SPAWN_MOB.value(), 5, 1);
+        boolean boss = group.stream().anyMatch(member -> member.getType().is(Tags.EntityTypes.BOSSES));
+        group.getFirst().playSound((boss ? EngenderSounds.BOSS_BIRTH : EngenderSounds.SPAWN_MOB).value(), 5, 1);
         return InteractionResult.CONSUME;
     }
 
