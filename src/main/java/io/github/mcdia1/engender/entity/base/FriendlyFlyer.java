@@ -38,6 +38,8 @@ public abstract class FriendlyFlyer extends FriendlyMount {
         if (dead) setNoGravity(false);
     }
 
+    protected boolean randomFlightAllowed() { return true; }
+
     protected BlockPos flightOrigin() { return blockPosition(); }
 
     @Override protected void registerGoals() {
@@ -45,7 +47,7 @@ public abstract class FriendlyFlyer extends FriendlyMount {
         goalSelector.addGoal(8, new Goal() {
             { setFlags(EnumSet.of(Flag.MOVE)); }
             @Override public boolean canUse() {
-                return !isVehicle() && getNavigation().isDone() && getTarget() == null && random.nextInt(15) == 0;
+                return randomFlightAllowed() && !isVehicle() && getNavigation().isDone() && getTarget() == null && random.nextInt(15) == 0;
             }
             @Override public boolean canContinueToUse() {
                 return !isVehicle() && getTarget() == null && !getNavigation().isDone();

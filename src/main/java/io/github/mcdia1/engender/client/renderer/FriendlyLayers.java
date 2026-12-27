@@ -23,6 +23,7 @@ final class FriendlyLayers {
     static final ModelLayerLocation GHASTHER = layer("ghasther");
     static final ModelLayerLocation COMMAND = layer("command_wither");
     static final ModelLayerLocation MATTER = layer("command_matter");
+    static final ModelLayerLocation BEAM = layer("tractor_beam");
 
     private FriendlyLayers() {}
 
@@ -35,6 +36,7 @@ final class FriendlyLayers {
         event.registerLayerDefinition(GHASTHER, FriendlyLayers::ghasther);
         event.registerLayerDefinition(COMMAND, FriendlyLayers::command);
         event.registerLayerDefinition(MATTER, FriendlyLayers::matter);
+        event.registerLayerDefinition(BEAM, FriendlyLayers::beam);
         event.registerLayerDefinition(CREEDER, FriendlyLayers::creeder);
         event.registerLayerDefinition(ICE_GOLEM, FriendlyLayers::iceGolem);
         event.registerLayerDefinition(ICY_ENDER, FriendlyLayers::icyEnder);
@@ -121,11 +123,13 @@ final class FriendlyLayers {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("shoulders", uv(0, 16).addBox(-10, 3.9F, -.5F, 20, 3, 3), PartPose.offset(0, 1, 0));
-        root.addOrReplaceChild("center_head", uv(0, 0).addBox(-4, -8, -4, 8, 8, 8), PartPose.offset(0, 5, 0));
+        root.addOrReplaceChild("center_head", uv(0, 0).addBox(-4, -4, -4, 8, 8, 8), PartPose.offset(0, 1, 0));
         root.addOrReplaceChild("left_head", uv(32, 0).addBox(-3, -3, -3, 6, 6, 6), PartPose.offset(9, 4, 0));
         root.addOrReplaceChild("right_head", uv(32, 0).addBox(-3, -3, -3, 6, 6, 6), PartPose.offset(-9, 4, 0));
         PartDefinition spine = root.addOrReplaceChild("ribcage", uv(0, 22).addBox(-1.5F, 0, 0, 3, 10, 3),
                 PartPose.offset(0, 7.9F, -.5F));
+        // Both command wither atlases include the original 8px core in their lower right corner.
+        spine.addOrReplaceChild("command_block", uv(32, 48).addBox(-4, -4, -4, 8, 8, 8), PartPose.offset(0, 5, -2));
         for (int i = 0; i < 3; i++) {
             float y = 2.5F + i * 2.5F;
             spine.addOrReplaceChild("rib" + i, uv(24, 22).addBox(-5.5F, y - 1, .5F, 11, 2, 2), PartPose.ZERO);
@@ -146,14 +150,13 @@ final class FriendlyLayers {
         for (int[] box : offsets) matter.texOffs(random.nextInt(16), random.nextInt(16))
                 .addBox(box[0], box[1], box[2], 8, 8, 8);
         mesh.getRoot().addOrReplaceChild("matter", matter, PartPose.offset(0, 16, 0));
-        mesh.getRoot().addOrReplaceChild("beam", uv(0, 0).addBox(-4, -256, -4, 8, 256, 8), PartPose.ZERO);
-        PartDefinition tendril = mesh.getRoot();
-        for (int i = 0; i < 6; i++) {
-            int width = 8 - i;
-            tendril = tendril.addOrReplaceChild("link" + i,
-                    uv(0, 0).addBox(-width / 2F, -12, -width / 2F, width, 12, width),
-                    PartPose.offset(0, i == 0 ? 0 : -12, 0));
-        }
         return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static LayerDefinition beam() {
+        MeshDefinition mesh = new MeshDefinition();
+        // ModelTractorBeam uses a 32x256 UV grid. The first eight pixels are the end caps.
+        mesh.getRoot().addOrReplaceChild("beam", uv(0, -8).addBox(-4, -256, -4, 8, 256, 8), PartPose.ZERO);
+        return LayerDefinition.create(mesh, 32, 256);
     }
 }

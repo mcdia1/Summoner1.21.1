@@ -12,7 +12,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
@@ -29,12 +28,12 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
 public final class EntityWitherStorm extends StormBoss {
     public enum Phase { DESTROYER, DEVOURER, THUNDER_STORM }
     static final int MIN_GROWTH = 12_500;
+    private final StormFlight flight = new StormFlight();
     private final StormIntake intake = new StormIntake();
     final StormParts parts = new StormParts();
     private UUID sourceStorm;
@@ -140,6 +139,8 @@ public final class EntityWitherStorm extends StormBoss {
         return taken;
     }
 
+    @Override protected boolean randomFlightAllowed() { return false; }
+
     @Override public void aiStep() {
         super.aiStep();
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
@@ -155,9 +156,10 @@ public final class EntityWitherStorm extends StormBoss {
             world.setWeatherParameters(0, 200, true, true);
         heal(severed() ? 1 : 2);
         Player owner = getOwner();
-        if (combatReady() && owner != null && distanceToSqr(owner) >= 48400) {
+        if (combatReady() && owner != null && owner.position().subtract(position()).horizontalDistanceSqr() >= 48400) {
             intake.clear();
-            teleportTo(owner.getX(), owner.getY(), owner.getZ());
+            teleportTo(owner.getX(), getY(), owner.getZ());
+            flight.resetSurface();
         }
         if (!combatReady() || severed()) intake.clear();
         else intake.tick(world, this);
@@ -170,17 +172,16 @@ public final class EntityWitherStorm extends StormBoss {
         if (owner != null) owner.removeEffect(MobEffects.WITHER);
         LivingEntity target = enemy();
         focus(target);
-        if (target != null || owner != null) {
+        if (!isPassenger() && !isVehicle()) {
             getNavigation().stop();
-            Vec3 goal = target == null ? owner.position().add(0, 18, 0) : target.position().add(0, 8, 0);
-            flyTo(goal, .8, .1);
+            flight.tick(world, this, target != null ? target : owner);
         }
-        if (getY() > 200 || getY() < 0) setPos(getX(), Mth.clamp(getY(), 0, 200), getZ());
     }
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         parts.save(tag);
+        flight.save(tag);
         if (sourceStorm != null) tag.putUUID("SourceStorm", sourceStorm);
         tag.putBoolean("NoCommandBlock", severed());
         tag.putInt("SplitClock", splitClock);
@@ -191,6 +192,7 @@ public final class EntityWitherStorm extends StormBoss {
         super.readAdditionalSaveData(tag);
         intake.clear();
         parts.load(tag);
+        flight.load(tag);
         sourceStorm = LegacyUuid.read(tag, "SourceStorm");
         action(tag.getBoolean("NoCommandBlock") ? 1 : 0);
         if (!tag.contains("TotalEXP") && !tag.contains("Level")) startingLevel(300);

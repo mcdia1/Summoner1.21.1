@@ -32,6 +32,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -171,8 +172,9 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
             ExperienceOrb.award(server, position(), 10 + random.nextInt(40));
         }
         if (!maximum && getOwner() instanceof ServerPlayer player) {
-            player.sendSystemMessage(getDisplayName().copy().append(" has reached "
-                    + (challenge ? "Max Level" : "Level " + (next + 1)) + "!"));
+            player.sendSystemMessage(challenge
+                    ? Component.translatable("message.ageofminecraft.max_level", getDisplayName())
+                    : Component.translatable("message.ageofminecraft.level_up", getDisplayName(), next + 1));
         }
         playSound(maximum ? SoundEvents.ARROW_HIT_PLAYER : challenge
                 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, challenge ? 1 : 0.5F, 1);
@@ -483,7 +485,8 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
         setEnergy(getEnergy() - 0.25F);
         gainExperience(damage);
         if (EngenderCombat.isInactiveBeforeDeathFlag(victim) && getOwner() instanceof ServerPlayer player) {
-            player.sendSystemMessage(victim.getDisplayName().copy().append(" was slain by ").append(getDisplayName()));
+            player.sendSystemMessage(Component.translatable("message.ageofminecraft.kill",
+                    victim.getDisplayName(), getDisplayName()));
         }
         return hit;
     }
@@ -559,12 +562,14 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
             stopGoals();
             if (EngenderConfig.MESSAGES.get() && (isHero() || isEngenderBoss())) {
                 Player owner = getOwner();
-                String name = getName().getString();
+                Component name = getName();
                 for (ServerPlayer viewer : world.getServer().getPlayerList().getPlayers()) {
                     boolean own = isOwner(viewer);
-                    String text = own ? "Your " + name + " was slain!"
-                            : name + (owner == null ? "" : " of " + owner.getName().getString() + "'s forces") + " was slain";
-                    new Dialogue("", text, false, own ? Dialogue.TEXT_ENEMY : Dialogue.TEXT_ALLY,
+                    Component text;
+                    if (own) text = Component.translatable("message.ageofminecraft.own_fallen", name);
+                    else if (owner == null) text = Component.translatable("message.ageofminecraft.fallen", name);
+                    else text = Component.translatable("message.ageofminecraft.army_fallen", name, owner.getName());
+                    new Dialogue(Component.empty(), text, false, own ? Dialogue.TEXT_ENEMY : Dialogue.TEXT_ALLY,
                             own ? Dialogue.BACKGROUND_ENEMY : Dialogue.BACKGROUND_ALLY).sendTo(viewer);
                 }
             }

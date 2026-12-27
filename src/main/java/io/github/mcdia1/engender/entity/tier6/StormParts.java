@@ -80,9 +80,17 @@ final class StormParts {
         for (int i = 0; i < cooldown.length; i++) cooldown[i] = i < old.length ? Mth.clamp(old[i], 0, 60) : 0;
     }
 
-    void tick(ServerLevel level, EntityWitherStorm body, int deathAge) {
-        Vec3 forward = Vec3.directionFromRotation(0, body.yBodyRot);
+    // Use the networked entity yaw on both sides. LivingEntity.yBodyRot is simulated separately.
+    static Vec3 anchor(Vec3 origin, float yaw, boolean severed, int slot) {
+        int[][] layout = severed ? SEVERED : CORE;
+        if (slot < 0 || slot >= layout.length) return origin;
+        int[] offset = layout[slot];
+        Vec3 forward = Vec3.directionFromRotation(0, yaw);
         Vec3 right = new Vec3(forward.z, 0, -forward.x);
+        return origin.add(right.scale(offset[0])).add(0, offset[1], 0).add(forward.scale(offset[2]));
+    }
+
+    void tick(ServerLevel level, EntityWitherStorm body, int deathAge) {
         int[][] layout = body.severed() ? SEVERED : CORE;
         Map<LivingEntity, Float> hits = new LinkedHashMap<>();
         boolean combat = deathAge == 0 && body.combatReady();
@@ -95,7 +103,7 @@ final class StormParts {
                 continue;
             }
             int[] offset = layout[i];
-            Vec3 pos = body.position().add(right.scale(offset[0])).add(0, offset[1], 0).add(forward.scale(offset[2]));
+            Vec3 pos = anchor(body.position(), body.getYRot(), body.severed(), i);
             if (!level.hasChunkAt(BlockPos.containing(pos))) {
                 remove(i);
                 continue;
@@ -107,13 +115,13 @@ final class StormParts {
                 part = type.create(level);
                 if (part == null) continue;
                 part.bind(body, i);
-                part.moveTo(pos, body.yBodyRot + offset[3], 0);
+                part.moveTo(pos, body.getYRot() + offset[3], 0);
                 if (Float.isFinite(health[i]) && health[i] > 0) part.setHealth(health[i]);
                 if (!level.addFreshEntity(part)) continue;
                 parts[i] = part;
             }
             part.setPos(pos);
-            part.setYRot(body.yBodyRot + offset[3]);
+            part.setYRot(body.getYRot() + offset[3]);
             part.yBodyRot = part.getYRot();
             part.setYHeadRot(part.getYRot());
             if (!combat) continue;

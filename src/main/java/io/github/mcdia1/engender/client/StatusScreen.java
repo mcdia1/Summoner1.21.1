@@ -29,7 +29,7 @@ final class StatusScreen extends AbstractContainerScreen<StatusMenu> {
     @Override protected void renderLabels(GuiGraphics g, int x, int y) {
         g.drawString(font, font.plainSubstrByWidth(title.getString(), imageWidth - 20), 10, 8, 0xffffff);
         line(g, 30, "level", menu.value(0), menu.value(14) == 1 ? "★" : "");
-        g.drawString(font, "T" + menu.value(16), 124, 30, 0xffdc86);
+        g.drawString(font, Component.translatable("gui.ageofminecraft.tier", menu.value(16)), 124, 30, 0xffdc86);
         if (minecraft != null && minecraft.level != null
                 && minecraft.level.getEntity(menu.value(17)) instanceof EntityFriendlyCreature mob) {
             for (int i = 0; i < GEAR.length; i++) {
@@ -45,7 +45,7 @@ final class StatusScreen extends AbstractContainerScreen<StatusMenu> {
         line(g, 110, "total", menu.value(3));
         line(g, 126, "special", menu.value(15));
         for (int i = 0; i < STATS.length; i++) {
-            g.drawString(font, STATS[i], 162, 32 + i * 23, 0x83cfe4);
+            g.drawString(font, Component.translatable("gui.ageofminecraft." + STATS[i]), 162, 32 + i * 23, 0x83cfe4);
             g.drawString(font, Integer.toString(menu.value(9 + i)), 190, 32 + i * 23, 0xffdc86);
         }
     }

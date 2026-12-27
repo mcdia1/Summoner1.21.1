@@ -42,7 +42,7 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
         book = new BookModel(context.bakeLayer(ModelLayers.BOOK));
         root = context.bakeLayer(ModelLayers.ENDER_DRAGON);
         bones = root.getAllParts().toArray(ModelPart[]::new);
-        laser = context.bakeLayer(FriendlyLayers.MATTER).getChild("beam");
+        laser = context.bakeLayer(FriendlyLayers.BEAM).getChild("beam");
     }
 
     private static ResourceLocation skin(String name) {
@@ -64,7 +64,7 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
         try {
             pose.translate(offset.x, offset.y, offset.z);
             pose.mulPose(Axis.YP.rotationDegrees(180 - heading));
-            pose.scale(scale, -scale, scale);
+            pose.scale(-scale, -scale, scale);
             if (dragon.deathTime > 0) {
                 int alpha = Mth.clamp((int) ((dragon.deathTime + partial) * 255 / 200), 0, 255);
                 draw(dragon, partial, heading, scale, body, pose, buffers.getBuffer(RenderType.dragonExplosionAlpha(DECAY)),
@@ -95,7 +95,8 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
     }
 
     private static Vec3 local(Vec3 point, Vec3 origin, float heading, float scale) {
-        return point.subtract(origin).yRot(heading * Mth.DEG_TO_RAD).scale(-16 / scale);
+        // Invert the same yaw and two-axis reflection as the mesh, keeping its winding.
+        return point.subtract(origin).yRot(heading * Mth.DEG_TO_RAD).multiply(16 / scale, -16 / scale, -16 / scale);
     }
 
     private void draw(T dragon, float partial, float heading, float scale, Vec3 body, PoseStack pose,
@@ -104,29 +105,41 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
         float pulse = (dragon.tickCount + partial) * .3F;
         var parts = dragon.getParts();
         for (String name : BODY) {
-            if (!root.hasChild(name)) continue;
             ModelPart piece = root.getChild(name);
+            // The vanilla torso spans y=4..28 and z=-8..56. Centre every socket on part 2.
             piece.y -= 16;
-            if (!name.equals("body")) piece.xRot += .2F * Mth.sin(pulse) + (dragon.onGround() ? .6F : 0);
+            piece.z -= 24;
+            if (!name.equals("body")) {
+                boolean front = name.contains("front");
+                float flex = .1F * Mth.sin(pulse);
+                piece.xRot = (front ? 1.3F : 1F) + flex;
+                ModelPart shin = piece.getChild(name + "_tip");
+                shin.xRot = (front ? -.5F : .5F) + flex;
+                shin.getChild(name.replace("_leg", "_foot")).xRot = .75F + flex;
+            }
             piece.render(pose, vertices, light, overlay, color);
         }
         for (int i = 0; i < 2; i++) {
             Vec3 wing = local(parts[6 + i].center(partial), body, heading, scale);
-            String name = wing.x < 0 ? "left_wing" : "right_wing";
+            // Slot order is stable even during spawn or a sharp turn when projected X is zero.
+            String name = i == 0 ? "left_wing" : "right_wing";
             ModelPart arm = root.getChild(name);
-            float side = wing.x < 0 ? -1 : 1;
+            float side = i == 0 ? 1 : -1;
             arm.zRot = (float) Math.atan2(wing.y - (arm.y - 16), Math.max(1, Math.abs(wing.x - arm.x))) * side;
             arm.y -= 16;
-            arm.xRot = .125F - Mth.cos(pulse) * .25F;
-            if (arm.hasChild(name + "_tip")) arm.getChild(name + "_tip").zRot = side * (.45F + Mth.cos(pulse) * .5F);
+            arm.z -= 24;
+            arm.xRot = .125F - Mth.cos(pulse) * .2F;
+            arm.yRot = -.25F * side;
+            arm.getChild(name + "_tip").zRot = side * (Mth.sin(pulse + 2) + .5F) * .75F;
             arm.render(pose, vertices, light, overlay, color);
         }
         for (int[] chain : CHAINS) {
-            Vec3 start = Vec3.ZERO;
+            Vec3 start = new Vec3(0, 0, chain[0] == 1 ? -28 : 28);
             for (int slot : chain) {
                 Vec3 end = local(parts[slot].center(partial), body, heading, scale);
                 Vec3 delta = end.subtract(start);
-                int steps = Mth.clamp((int) Math.ceil(delta.length() / 10), 1, 16);
+                // Leave a small overlap between 10px cubes when adjacent segments bend.
+                int steps = Mth.clamp((int) Math.ceil(delta.length() / 8), 1, 32);
                 for (int k = 1; k <= steps; k++) {
                     boolean head = slot == 0 && k == steps;
                     ModelPart bone = root.getChild(head ? "head" : "neck");
@@ -148,7 +161,7 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
 
     @Override public boolean shouldRender(T dragon, Frustum frustum, double x, double y, double z) {
         if (dragon instanceof EntityDarkness) return StormRenderer.visible(dragon, frustum, x, y, z, 300);
-        return super.shouldRender(dragon, frustum, x, y, z);
+        return StormRenderer.visible(dragon, frustum, x, y, z, 12 * dragon.getFittness());
     }
 
     private void links(EntityDarkness dark, float partial, PoseStack pose, MultiBufferSource buffers) {

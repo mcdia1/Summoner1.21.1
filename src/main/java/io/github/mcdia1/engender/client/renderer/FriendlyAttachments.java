@@ -48,10 +48,11 @@ import net.minecraft.world.level.block.Blocks;
 
 /** Shared by all friendly mob renderers. Only allocate extra meshes for compatible families. */
 final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends EntityModel<T>> extends RenderLayer<T, M> {
+    private static final String[] WITHER_PARTS = {"shoulders", "ribcage", "tail", "center_head", "right_head", "left_head"};
     private final EntityRendererProvider.Context context;
     private final ModelLayerLocation layer;
     private final BookModel book;
-    private final ModelPart cape, gel, stray;
+    private final ModelPart cape, gel, stray, witherArmor;
     private final Armor<T> armor, villagerArmor;
 
     FriendlyAttachments(FriendlyRenderer<T, M> parent, EntityRendererProvider.Context context, ModelLayerLocation layer) {
@@ -62,6 +63,7 @@ final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends Enti
         ModelPart player = context.bakeLayer(ModelLayers.PLAYER);
         cape = player.hasChild("cloak") ? player.getChild("cloak") : null;
         gel = layer == ModelLayers.SLIME ? context.bakeLayer(ModelLayers.SLIME_OUTER) : null;
+        witherArmor = layer == ModelLayers.WITHER ? context.bakeLayer(ModelLayers.WITHER_ARMOR) : null;
         stray = layer == ModelLayers.SKELETON ? context.bakeLayer(ModelLayers.STRAY_OUTER_LAYER) : null;
         armor = layer == ModelLayers.ZOMBIE || layer == ModelLayers.ZOMBIFIED_PIGLIN || layer == ModelLayers.SKELETON
                 ? new Armor<>(context, ModelLayers.ZOMBIE_INNER_ARMOR, ModelLayers.ZOMBIE_OUTER_ARMOR) : null;
@@ -176,6 +178,7 @@ final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends Enti
         try {
             if (root != null && layer == ModelLayers.VEX) root.translateAndRotate(pose);
             if (root != null && root.hasChild("head")) anchor(pose, root, "head");
+            else if (root != null && root.hasChild("center_head")) anchor(pose, root, "center_head");
             else pose.translate(0, 1.5 - mob.getBbHeight(), 0);
             pose.translate(0, -.25, 0);
             pose.mulPose(Axis.YP.rotationDegrees(180));
@@ -220,14 +223,18 @@ final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends Enti
                     : mob instanceof EntityPrisonSpider ? "ageofminecraft:prison_spider_eyes" : "spider_eyes");
             getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(skin)), 15728880, OverlayTexture.NO_OVERLAY);
         }
-        boolean aura = mob instanceof EntityWither wither && wither.armored() && mob.isAlive();
+        if (witherArmor != null && mob instanceof EntityWither wither && wither.armored() && mob.isAlive()) {
+            for (String part : WITHER_PARTS) witherArmor.getChild(part).copyFrom(root().getChild(part));
+            witherArmor.render(pose, buffers.getBuffer(RenderType.energySwirl(texture("wither/wither_armor"),
+                    Mth.cos(age * .02F) * 3, age * .01F % 1)), 15728880, OverlayTexture.NO_OVERLAY, 0xFF808080);
+        }
         boolean charged = mob instanceof FriendlySpecies species && species.variant() == 1
                 && (layer == ModelLayers.CREEPER || layer == FriendlyLayers.CREEDER);
-        if (aura || charged) {
+        if (charged) {
             pose.pushPose();
             try {
                 pose.scale(1.04F, 1.04F, 1.04F);
-                var skin = texture(aura ? "wither/wither_armor" : "creeper/creeper_armor");
+                var skin = texture("creeper/creeper_armor");
                 getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.energySwirl(skin, age * .01F % 1,
                         age * .01F % 1)), 15728880, OverlayTexture.NO_OVERLAY, 0xFF808080);
             } finally { pose.popPose(); }

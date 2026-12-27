@@ -27,14 +27,19 @@ final class StormPartRenderer extends EntityRenderer<StormPart> {
         maw = layer.equals(StormMeshes.MAW);
         root = context.bakeLayer(layer);
         skin = StormRenderer.texture(head ? "wither_storm_head" : "wither_storm_hue");
-        beam = head ? context.bakeLayer(FriendlyLayers.MATTER).getChild("beam") : null;
+        beam = head ? context.bakeLayer(FriendlyLayers.BEAM).getChild("beam") : null;
+        joints = joints(root, head);
+    }
+
+    static ModelPart[] joints(ModelPart root, boolean head) {
         String[] names = head ? new String[]{"Jaw"} : new String[]{
                 "TentecleBlock", "TentecleBase1", "TentecleBase2", "TentecleBase3", "TentecleBase4", "TentecleMiddle1", "TentecleMiddle2", "TentecleMiddle3", "TentecleTip1", "TentecleTip2", "TentecleTip3"};
-        joints = new ModelPart[names.length];
+        ModelPart[] joints = new ModelPart[names.length];
         for (int i = 0; i < names.length; i++) {
             String name = names[i];
             joints[i] = root.getAllParts().filter(p -> p.hasChild(name)).findFirst().orElseThrow().getChild(name);
         }
+        return joints;
     }
 
     @Override public ResourceLocation getTextureLocation(StormPart part) { return skin; }
@@ -49,18 +54,22 @@ final class StormPartRenderer extends EntityRenderer<StormPart> {
         if (part.isInvisible() || age <= 1) return;
         pose.pushPose();
         try {
-            pose.mulPose(Axis.YP.rotationDegrees(180 - yaw));
+            var offset = part.attachmentOffset(partial);
+            pose.translate(offset.x, offset.y, offset.z);
+            pose.mulPose(Axis.YP.rotationDegrees(180 - Mth.rotLerp(partial, part.yRotO, part.getYRot())));
+            if (head) pose.translate(0, 3.5, 0);
             pose.mulPose(Axis.XP.rotationDegrees(-part.getViewXRot(partial)));
             float scale = (head ? 2 : maw ? 3 : 1.5F) * Mth.sqrt(Mth.clamp((age - 1) * .04F, 0, 1));
             pose.scale(-scale, -scale, scale);
-            pose.translate(0, head ? -1.751 : -2.001, head ? 2.25 : -2);
+            pose.translate(0, head ? 0 : -2.001, head ? 2.25 : -2);
             if (head) joints[0].xRot = part.mouthOpen() ? .5F : 0;
-            else animate(age);
+            else animate(joints, maw, age);
             root.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(skin)), light, OverlayTexture.NO_OVERLAY);
             if (head && part.isAlive()) {
+                // Front of the face is 78 pixels forward from the root, 12 above the mouth.
+                pose.translate(0, -12 / 16F, -78 / 16F);
                 pose.mulPose(Axis.XP.rotationDegrees(90));
                 pose.scale(1.5F, 18, 1.5F);
-                pose.translate(.025, -.1, .475);
                 beam.render(pose, buffers.getBuffer(RenderType.energySwirl(BEAM, 0, -age * .005F % 1)),
                         0xF000F0, OverlayTexture.NO_OVERLAY, 0x997f36ff);
             }
@@ -69,7 +78,7 @@ final class StormPartRenderer extends EntityRenderer<StormPart> {
         }
     }
 
-    private void animate(float age) {
+    static void animate(ModelPart[] joints, boolean maw, float age) {
         if (maw) {
             joints[0].xRot = 1.575F;
             joints[1].yRot = (0.4F * Mth.sin(age * 0.031200068F + 3.9F));

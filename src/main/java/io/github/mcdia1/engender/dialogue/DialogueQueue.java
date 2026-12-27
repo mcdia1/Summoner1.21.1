@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 public final class DialogueQueue {
     public static final DialogueQueue CLIENT = new DialogueQueue();
     private final Deque<Dialogue> messages = new ArrayDeque<>();
+    private String translated;
     private int cursor;
     private int frame;
     private int completedFrames;
@@ -28,6 +29,7 @@ public final class DialogueQueue {
     }
 
     private void restart() {
+        translated = null;
         cursor = frame = completedFrames = alpha = 0;
     }
 
@@ -37,7 +39,9 @@ public final class DialogueQueue {
         if (line == null) {
             return null;
         }
-        String text = line.text();
+        // Freeze this line while it types out, even if the language changes mid-sentence.
+        if (translated == null) translated = line.text().getString();
+        String text = translated;
         boolean done = cursor == text.length();
         int opacity = alpha;
         if (!paused) {

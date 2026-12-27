@@ -95,19 +95,28 @@ public final class EntityWither extends MultipartBoss {
         entityData.set(LEFT, -1);
     }
 
+    @Override public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(2 * getFittness());
+    }
+
+    public float skullScale() { return 2 - Math.clamp(variant(), 0, 220) / 440F; }
+
     private void positionParts() {
         double a = Math.toRadians(yBodyRot);
         Vec3 right = new Vec3(Math.cos(a), 0, Math.sin(a));
         Vec3 back = new Vec3(right.z, 0, -right.x);
         double bob = onGround() || isInvisible() ? 0 : Math.cos(tickCount * .2) * .2;
-        Vec3 eye = getEyePosition().add(0, bob, 0);
-        place(0, eye.add(0, -.4, 0));
+        // Part positions are bottom centres. ModelLayers.WITHER centres the three skulls at
+        // (0,0,0), (-9,3,-1) and (9,3,-1) relative to the model origin at y=24.
+        double pixel = skullScale() * getFittness() * (isHero() ? 1.05 : 1) / 16;
+        Vec3 eye = position().add(0, 24 * pixel, 0);
+        place(0, eye.add(0, -.5 * getFittness(), 0));
         Vec3 spine = position().add(0, .75 + bob, 0).add(back.scale(.25 + Math.cos(tickCount * .1) * .1));
         place(3, spine);
         place(4, position().add(0, .25 + bob, 0).add(back.scale(.75 + Math.cos(tickCount * .1 - 1) * .2)));
         for (int i = 0; i < 2; i++) {
             Vec3 axis = right.scale(i == 0 ? -1 : 1);
-            place(1 + i, eye.add(axis.scale(1.15)).add(0, -.7, 0));
+            place(1 + i, eye.add(axis.scale(9 * pixel)).add(back.scale(-pixel)).add(0, -3 * pixel - .375 * getFittness(), 0));
             place(5 + i, spine.add(axis.scale(.375)).add(0, .2, 0));
             place(7 + i, eye.add(axis.scale(.5)).add(0, -.8, 0));
         }

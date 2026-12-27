@@ -33,6 +33,8 @@ final class FriendlyWitherModel<T extends FlyingBoss> extends HierarchicalModel<
         boolean crouch = mob.isShiftKeyDown() || mob instanceof EntityWither && mob.action() > 100 && mob.action() < 180;
         float pulse = Mth.cos(age * (crouch ? .25F : .1F));
         ModelPart ribs = root.getChild("ribcage");
+        if (mob instanceof EntityCommandBlockWither command)
+            ribs.getChild("command_block").visible = command.growth() < 6000;
         ribs.xRot = (crouch ? .35F + .025F * pulse : .065F + .05F * pulse) * Mth.PI;
         ModelPart tail = root.getChild("tail");
         tail.y = ribs.y + Mth.cos(ribs.xRot) * 10;
@@ -41,20 +43,14 @@ final class FriendlyWitherModel<T extends FlyingBoss> extends HierarchicalModel<
                 + .1F * pulse * Mth.PI;
         for (int i = 0; i < heads.length; i++) {
             ModelPart head = heads[i];
+            // Hit volumes supply aim only. The baked pivots already include the skull offsets.
             Vec3 origin = mob.getEyePosition(partial);
             int id = mob.focusId();
             if (mob instanceof EntityWither wither) {
                 id = wither.headTarget(i);
                 origin = wither.getParts()[i].center(partial);
-                if (mob.tickCount > 20 && mob.isAlive()) {
-                    Vec3 local = origin.subtract(mob.getPosition(partial)).yRot(bodyYaw * Mth.DEG_TO_RAD);
-                    float factor = (2 - wither.variant() / 440F) * mob.getFittness() * (mob.isHero() ? 1.05F : 1);
-                    double pixels = 16 / Math.max(.01F, factor);
-                    head.setPos((float) (local.x * pixels), 24 - (float) (local.y * pixels) + (i == 0 ? 4 : 0),
-                            (float) (-local.z * pixels));
-                }
-            } else if (mob instanceof EntityCommandBlockWither) {
-                origin = mob.getPosition(partial).add(0, 1.75, 0);
+            } else if (mob instanceof EntityCommandBlockWither command) {
+                origin = mob.getPosition(partial).add(0, command.skullHeight(), 0);
             }
             Entity victim = id < 0 ? null : mob.level().getEntity(id);
             head.yRot = yaw * Mth.DEG_TO_RAD;
@@ -76,14 +72,14 @@ final class FriendlyWitherModel<T extends FlyingBoss> extends HierarchicalModel<
         return new FriendlyRenderer<EntityWither, FriendlyWitherModel<EntityWither>>(context, ModelLayers.WITHER,
                 FriendlyWitherModel::new, "wither/wither", 1) {
             @Override public ResourceLocation getTextureLocation(EntityWither mob) {
-                return mob.variant() > 0 || mob.armored() && mob.tickCount % 10 < 5
+                return mob.variant() > 0
                         ? ResourceLocation.withDefaultNamespace("textures/entity/wither/wither_invulnerable.png")
                         : super.getTextureLocation(mob);
             }
 
             @Override protected void scale(EntityWither mob, PoseStack pose, float partial) {
                 super.scale(mob, pose, partial);
-                float s = 2 - mob.variant() / 440F;
+                float s = mob.skullScale();
                 pose.scale(s, s, s);
             }
         };

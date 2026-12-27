@@ -6,6 +6,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
@@ -19,6 +20,10 @@ import net.minecraft.world.phys.Vec3;
 public final class StormPart extends Mob {
     private static final EntityDataAccessor<Boolean> OPEN =
             SynchedEntityData.defineId(StormPart.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> PARENT =
+            SynchedEntityData.defineId(StormPart.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SLOT =
+            SynchedEntityData.defineId(StormPart.class, EntityDataSerializers.INT);
     private EntityWitherStorm parent;
     private int slot, mouthTicks;
 
@@ -33,11 +38,23 @@ public final class StormPart extends Mob {
     @Override protected void defineSynchedData(SynchedEntityData.Builder data) {
         super.defineSynchedData(data);
         data.define(OPEN, false);
+        data.define(PARENT, -1);
+        data.define(SLOT, -1);
     }
 
     void bind(EntityWitherStorm storm, int index) {
         parent = storm;
         slot = index;
+        entityData.set(PARENT, storm.getId());
+        entityData.set(SLOT, index);
+    }
+
+    /** The client can start tracking a limb before its parent. Fall back to its own packet then. */
+    public Vec3 attachmentOffset(float partial) {
+        if (!(level().getEntity(entityData.get(PARENT)) instanceof EntityWitherStorm storm)) return Vec3.ZERO;
+        float yaw = Mth.rotLerp(partial, storm.yRotO, storm.getYRot());
+        return StormParts.anchor(storm.getPosition(partial), yaw, storm.severed(), entityData.get(SLOT))
+                .subtract(getPosition(partial));
     }
 
     public EntityWitherStorm parent() { return parent; }

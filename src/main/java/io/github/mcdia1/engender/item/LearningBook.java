@@ -4,6 +4,7 @@ import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.progression.FriendlyStat;
 import io.github.mcdia1.engender.registry.EngenderAttributes;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -19,21 +20,22 @@ public final class LearningBook extends Item {
     private static final List<FriendlyStat> STATS = List.of(FriendlyStat.STRENGTH, FriendlyStat.STAMINA,
             FriendlyStat.INTELLIGENCE, FriendlyStat.DEXTERITY, FriendlyStat.AGILITY);
     private final int tier;
-    private final String description;
     private final float[] increments;
 
-    public LearningBook(int tier, String description, int durability, int experience, float... increments) {
+    public LearningBook(int tier, int durability, int experience, float... increments) {
         super(new Properties().durability(durability));
         this.tier = tier;
-        this.description = description;
         this.increments = increments;
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.literal(description));
+        lines.add(Component.translatable(getDescriptionId() + ".desc"));
         for (int i = 0; i < STATS.size(); i++) {
-            if (increments[i] != 0) lines.add(Component.literal(STATS.get(i).name() + " " + increments[i]));
+            if (increments[i] != 0) {
+                String key = "engender." + STATS.get(i).name().toLowerCase(Locale.ROOT);
+                lines.add(Component.translatable(key).append(" " + increments[i]));
+            }
         }
     }
 

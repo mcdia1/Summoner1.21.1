@@ -12,6 +12,7 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -105,7 +106,7 @@ public final class EntityDarkness extends MultipartBoss implements BeamHitbox.Ha
                 setPhase(1);
                 speak(world, 7, "phase2", true);
                 for (ServerPlayer player : world.getServer().getPlayerList().getPlayers())
-                    new Dialogue("", getName().getString() + " is rallying!", false,
+                    new Dialogue(Component.empty(), Component.translatable("message.ageofminecraft.rallying", getName()), false,
                             Dialogue.TEXT_ENEMY, Dialogue.BACKGROUND_NORMAL).sendTo(player);
             }
         }
@@ -118,9 +119,9 @@ public final class EntityDarkness extends MultipartBoss implements BeamHitbox.Ha
         String key = Translations.variant("entity.darkness.dialog." + suffix, id <= 1 ? 10 : 5,
                 java.util.random.RandomGenerator.getDefault());
         playSound(SoundEvents.ENDER_DRAGON_GROWL, 30, .7F + random.nextFloat() * .1F);
-        String enemy = getTarget() == null ? "" : " " + getTarget().getName().getString();
+        Component enemy = getTarget() == null ? Component.empty() : Component.literal(" ").append(getTarget().getName());
         for (ServerPlayer player : world.getServer().getPlayerList().getPlayers())
-            new Dialogue(getName().getString(), Translations.translateServer(key, player.getName().getString(), enemy),
+            new Dialogue(getName(), Component.translatable(key, player.getName(), enemy),
                     once, Dialogue.TEXT_ENEMY, Dialogue.BACKGROUND_NORMAL).sendTo(player);
     }
 

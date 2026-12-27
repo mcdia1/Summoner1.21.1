@@ -22,6 +22,8 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.named('processResources', ProcessResources) {
+    // Keep the loose upload in the checkout. Minecraft loads the namespaced event map.
+    exclude 'assets/desktop.ini', 'assets/sounds.json'
     def metadata = [
         mod_id: project.mod_id,
         mod_version: project.mod_version,

@@ -96,6 +96,13 @@ public final class EntityCommandBlockWither extends StormBoss {
         return growth() >= 1000 ? size.scale(2, 4F / 3.3F).withEyeHeight(size.eyeHeight()) : size;
     }
 
+    @Override public AABB getBoundingBoxForCulling() {
+        // Include the back clusters, juvenile arm and, once active, the 128-block tractor beam.
+        return getBoundingBox().inflate((growth() >= 6000 ? 132 : 5) * getFittness());
+    }
+
+    public double skullHeight() { return 23 / 8D * getFittness() * (isHero() ? 1.05 : 1); }
+
     private void setGrowth(int value) {
         boolean large = growth() >= 1000;
         variant(Math.max(0, value));
@@ -210,7 +217,7 @@ public final class EntityCommandBlockWither extends StormBoss {
         if (delta.horizontalDistanceSqr() <= 64) goal = new Vec3(getX(), goal.y, getZ());
         flyTo(goal, .35, moraleTicks() > 200 ? .5 : .6);
         if (shotDelay > 0 || distanceToSqr(target) > 1024 || !hasLineOfSight(target)) return;
-        Vec3 origin = position().add(0, 1.75, 0);
+        Vec3 origin = position().add(0, skullHeight(), 0);
         Vec3 direction = target.position().add(0, target.getBbHeight() * .75, 0).subtract(origin);
         if (direction.lengthSqr() < 1e-6) return;
         StormSkull skull = StormSkull.aimed(this, origin, direction, (float)getAttributeValue(Attributes.ATTACK_DAMAGE));

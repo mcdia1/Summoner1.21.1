@@ -2,9 +2,7 @@ package io.github.mcdia1.engender.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.tier6.EntityWitherStorm;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -30,9 +28,7 @@ final class StormRenderer extends EntityRenderer<EntityWitherStorm> {
     }
 
     static ResourceLocation texture(String name) {
-        var id = ResourceLocation.fromNamespaceAndPath(EngenderMod.MOD_ID, "textures/entities/" + name + ".png");
-        return Minecraft.getInstance().getResourceManager().getResource(id).isPresent() ? id
-                : ResourceLocation.withDefaultNamespace("textures/block/obsidian.png");
+        return FriendlyRenderer.skin("ageofminecraft:" + name);
     }
 
     static boolean visible(Entity entity, Frustum frustum, double x, double y, double z, double radius) {
@@ -55,33 +51,33 @@ final class StormRenderer extends EntityRenderer<EntityWitherStorm> {
         if (!storm.isInvisible()) {
             pose.pushPose();
             try {
-                pose.mulPose(Axis.YP.rotationDegrees(180 - yaw));
+                pose.mulPose(Axis.YP.rotationDegrees(180 - Mth.rotLerp(partial, storm.yRotO, storm.getYRot())));
                 pose.scale(-1, -1, 1);
                 pose.translate(0, -1.501, 0);
                 if (storm.severed()) {
-                    pose.mulPose(Axis.YP.rotationDegrees(180));
-                    pose.scale(6, 6, 6);
-                    pose.translate(0, -.5, -.5);
-                    pose.mulPose(Axis.XP.rotationDegrees(90));
-                    pose.mulPose(Axis.YP.rotationDegrees(180));
-                    pose.scale(3, 3, 3);
-                    pose.translate(0, .5, .5);
-                    pose.mulPose(Axis.XP.rotationDegrees(180));
+                    // The debris mesh spans (-12,9,-8)..(14,32,8) in pixels. Keep its centre
+                    // at the centre of the detached storm, between the three head anchors.
+                    pose.translate(0, 1.501 - storm.getBbHeight() * .5, 0);
+                    pose.scale(10, 9, 12);
+                    pose.translate(-1 / 16F, -20.5F / 16F, 0);
                     debris.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(broken)), light, OverlayTexture.NO_OVERLAY);
                 } else {
                     core.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(skin)), light, OverlayTexture.NO_OVERLAY);
                     float g = storm.growth();
                     float scale = .01F + g * .000025F;
+                    // Pin the front lower edge of TopBody1 to the core. Growth and pitch
+                    // must not multiply the distance between the hull and the heads.
+                    pose.translate(0, -3, .5);
                     pose.scale(scale, scale, scale);
-                    pose.translate(0, -12 - g * .0000005, g * .000000625);
-                    if (g > 50000) pose.translate(0, 4 + g * .0000005, .5 + g * .00001);
-                    if (g > 250000) pose.translate(0, 2 - g * .0000001, 1 - g * .00001);
                     pose.mulPose(Axis.XP.rotationDegrees(storm.isShiftKeyDown() ? -60 : -20));
                     if (g >= 300000) {
-                        float age = storm.tickCount + partial;
+                        float age = (storm.tickCount + partial) * .05F;
                         float xy = 1 + .01F * Mth.cos(age);
                         pose.scale(xy, xy, 1 + .01F * Mth.sin(age));
                     }
+                    // TopBody1 is already pitched -20° around its base, with half-depth 128px.
+                    float tilt = 20 * Mth.DEG_TO_RAD;
+                    pose.translate(0, 8 * Mth.sin(tilt), 8 * Mth.cos(tilt));
                     body.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(hull)), light, OverlayTexture.NO_OVERLAY);
                 }
             } finally {

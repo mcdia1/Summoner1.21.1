@@ -52,3 +52,5 @@ entity/tier5/EntityWither.java	LEFT	INT	-1	左侧头目标，重选
 entity/tier5/EntityWither.java	RIGHT	INT	-1	右侧头目标，重选
 entity/tier5/EntityWither.java	SPAWNED_SKELETONS	BOOLEAN	false	SpawnSkeletons
 entity/tier6/StormPart.java	OPEN	BOOLEAN	false	临时子件，随本体重建
+entity/tier6/StormPart.java	PARENT	INT	-1	临时父实体 ID，重新绑定，不写 NBT
+entity/tier6/StormPart.java	SLOT	INT	-1	静态布局索引，重新绑定，不写 NBT
