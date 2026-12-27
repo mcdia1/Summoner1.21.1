@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_golem",
+    "minecraft:snow_golem",
+    "ageofminecraft:snowmanhelpful",
+    "ageofminecraft:icegolemhelpful",
+    "ageofminecraft:villagergolemhelpful",
+    "ageofminecraft:magmagolemhelpful",
+    "ageofminecraft:prisongolemhelpful",
+    "ageofminecraft:abomniablesnowmanhelpful",
+    "ageofminecraft:portal"
+  ]
+}

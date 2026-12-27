@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " xx",
+    " xx",
+    " ox"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:diamond"
+    },
+    "o": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:diamond_cleaver",
+    "count": 1
+  }
+}

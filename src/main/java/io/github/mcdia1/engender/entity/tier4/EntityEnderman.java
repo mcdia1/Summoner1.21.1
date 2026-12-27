@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier4;
 
+import io.github.mcdia1.engender.compat.LegacyCarriedBlock;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
 import io.github.mcdia1.engender.entity.base.FriendlyTeleporter;
@@ -17,7 +18,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
@@ -33,7 +33,6 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -57,9 +56,7 @@ public final class EntityEnderman extends FriendlyTeleporter {
 
     private static final EntityDataAccessor<Optional<BlockState>> CARRIED =
             SynchedEntityData.defineId(EntityEnderman.class, EntityDataSerializers.OPTIONAL_BLOCK_STATE);
-    private Tag unresolvedBlock;
-    private CompoundTag unresolvedState;
-    private short legacyMeta;
+    private CompoundTag unresolvedBlock;
     private static final EntityDataAccessor<Boolean> OMNI =
             SynchedEntityData.defineId(EntityEnderman.class, EntityDataSerializers.BOOLEAN);
 
@@ -158,9 +155,7 @@ public final class EntityEnderman extends FriendlyTeleporter {
         tag.putBoolean("Andrea", andrea());
         tag.putBoolean("OmniDodge", entityData.get(OMNI));
         if (unresolvedBlock != null) {
-            tag.put("carried", unresolvedBlock.copy());
-            if (unresolvedState != null) tag.put("CarriedState", unresolvedState.copy());
-            tag.putShort("carriedData", legacyMeta);
+            tag.merge(unresolvedBlock);
         } else entityData.get(CARRIED).ifPresent(state -> {
             tag.putString("carried", BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
             tag.put("CarriedState", NbtUtils.writeBlockState(state));
@@ -172,23 +167,29 @@ public final class EntityEnderman extends FriendlyTeleporter {
         super.readAdditionalSaveData(tag);
         variant(tag.getBoolean("Andrea") ? 1 : 0);
         entityData.set(OMNI, tag.getBoolean("OmniDodge"));
-        legacyMeta = tag.getShort("carriedData");
-        unresolvedBlock = tag.get("carried");
-        unresolvedState = null;
+        unresolvedBlock = null;
+        boolean modern = tag.contains("CarriedState");
+        boolean legacy = tag.contains("carried");
+        boolean empty = !modern && !legacy;
         Optional<BlockState> state = Optional.empty();
-        if (tag.contains("CarriedState", Tag.TAG_COMPOUND)) {
+        if (modern && tag.contains("CarriedState", Tag.TAG_COMPOUND)) {
             CompoundTag saved = tag.getCompound("CarriedState");
+            empty = "minecraft:air".equals(saved.getString("Name"));
             state = Optional.of(NbtUtils.readBlockState(level().holderLookup(Registries.BLOCK), saved));
-            if (state.get().isAir()) {
-                unresolvedState = saved.copy();
-                if (unresolvedBlock == null) unresolvedBlock = saved.get("Name");
-            }
-        } else if (unresolvedBlock != null && legacyMeta == 0 && tag.contains("carried", Tag.TAG_STRING)) {
-            ResourceLocation id = ResourceLocation.tryParse(tag.getString("carried"));
-            if (id != null) state = BuiltInRegistries.BLOCK.getOptional(id).map(Block::defaultBlockState);
+        } else if (!modern && legacy) {
+            empty = tag.contains("carried", Tag.TAG_ANY_NUMERIC) && tag.getInt("carried") == 0
+                    || "minecraft:air".equals(tag.getString("carried")) || "air".equals(tag.getString("carried"));
+            state = LegacyCarriedBlock.read(tag);
         }
         state = state.filter(s -> !s.isAir());
-        if (state.isPresent()) unresolvedBlock = null;
+        if (state.isEmpty() && !empty) {
+            unresolvedBlock = new CompoundTag();
+            for (String key : new String[]{"carried", "carriedData", "CarriedState"}) {
+                if (tag.contains(key)) unresolvedBlock.put(key, tag.get(key).copy());
+            }
+        }
         entityData.set(CARRIED, state);
     }
+
+    public boolean enhanced() { return andrea() || entityData.get(OMNI); }
 }

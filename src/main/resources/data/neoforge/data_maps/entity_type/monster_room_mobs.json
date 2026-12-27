@@ -1,0 +1,47 @@
+{
+  "replace": false,
+  "values": {
+    "minecraft:creeper": {
+      "weight": 25
+    },
+    "minecraft:cave_spider": {
+      "weight": 50
+    },
+    "minecraft:silverfish": {
+      "weight": 50
+    },
+    "minecraft:enderman": {
+      "weight": 10
+    },
+    "minecraft:wither_skeleton": {
+      "weight": 1
+    },
+    "minecraft:endermite": {
+      "weight": 1
+    },
+    "minecraft:blaze": {
+      "weight": 1
+    },
+    "ageofminecraft:zombiehelpful": {
+      "weight": 50
+    },
+    "ageofminecraft:skeletonhelpful": {
+      "weight": 25
+    },
+    "ageofminecraft:spiderhelpful": {
+      "weight": 25
+    },
+    "ageofminecraft:creeperhelpful": {
+      "weight": 10
+    },
+    "ageofminecraft:silverfishhelpful": {
+      "weight": 10
+    },
+    "ageofminecraft:endermanhelpful": {
+      "weight": 1
+    },
+    "ageofminecraft:blazehelpful": {
+      "weight": 10
+    }
+  }
+}

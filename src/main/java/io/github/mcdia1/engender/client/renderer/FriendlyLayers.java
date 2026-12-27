@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** Only meshes that differ from the baked vanilla family need local definitions. */
 final class FriendlyLayers {
+    static final ModelLayerLocation PORTAL = layer("portal");
     static final ModelLayerLocation CREEDER = layer("creeder");
     static final ModelLayerLocation ICE_GOLEM = layer("ice_golem");
     static final ModelLayerLocation ICY_ENDER = layer("icy_ender_creeper");
@@ -30,6 +31,7 @@ final class FriendlyLayers {
     }
 
     static void register(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(PORTAL, FriendlyLayers::portal);
         event.registerLayerDefinition(GHASTHER, FriendlyLayers::ghasther);
         event.registerLayerDefinition(COMMAND, FriendlyLayers::command);
         event.registerLayerDefinition(MATTER, FriendlyLayers::matter);
@@ -40,6 +42,21 @@ final class FriendlyLayers {
 
     private static CubeListBuilder uv(int u, int v) {
         return CubeListBuilder.create().texOffs(u, v);
+    }
+
+    private static LayerDefinition portal() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("base", uv(0, 0).addBox(-8, -4, -8, 16, 4, 16), PartPose.ZERO);
+        for (int i = 0; i < 4; i++) {
+            float angle = i * Mth.HALF_PI;
+            root.addOrReplaceChild("edge" + i, uv(0, 20).addBox(-12, -6, -8, 4, 4, 16),
+                    PartPose.rotation(0, angle, 0));
+            root.addOrReplaceChild("spike" + i, uv(0, 44).addBox(-2, -16, -2, 4, 16, 4),
+                    PartPose.offsetAndRotation(i < 2 ? 9 : -9, -2, i == 0 || i == 3 ? 9 : -9,
+                            -.4375F, angle + Mth.PI / 4, 0));
+        }
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     private static LayerDefinition creeder() {

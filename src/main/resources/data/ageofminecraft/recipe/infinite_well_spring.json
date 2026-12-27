@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "geg",
+    "mwm",
+    "geg"
+  ],
+  "key": {
+    "w": {
+      "item": "ageofminecraft:withered_nether_star"
+    },
+    "g": {
+      "item": "minecraft:gold_block"
+    },
+    "e": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:entropy_collector",
+      "rank": 9
+    },
+    "m": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:mana_collector",
+      "rank": 9
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:infinite_well_spring",
+    "count": 1
+  }
+}

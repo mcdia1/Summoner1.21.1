@@ -23,6 +23,17 @@ public final class Nexudium extends SavedData {
     private final Map<UUID, EngenderTeam> teams = new LinkedHashMap<>();
     private final Map<UUID, UUID> byLeader = new HashMap<>();
 
+    // SavedData's dirty flag may be cleared by a disk save before the next broadcast.
+    private boolean syncPending;
+
+    private void directoryChanged() {
+        setDirty();
+        syncPending = true;
+    }
+
+    boolean needsSync() { return syncPending; }
+    void markSynced() { syncPending = false; }
+
     public static Nexudium get(MinecraftServer server) {
         Factory<Nexudium> factory = new Factory<>(
                 () -> LegacyTeams.importIfPresent(server.getWorldPath(LevelResource.ROOT)),
@@ -94,7 +105,7 @@ public final class Nexudium extends SavedData {
         }
         EngenderTeam created = new EngenderTeam(id, leader, false);
         index(created);
-        setDirty();
+        directoryChanged();
         return created;
     }
 
@@ -120,7 +131,7 @@ public final class Nexudium extends SavedData {
                 }
             }
         }
-        setDirty();
+        directoryChanged();
         return true;
     }
 
@@ -128,7 +139,7 @@ public final class Nexudium extends SavedData {
         if (!teams.isEmpty()) {
             teams.clear();
             byLeader.clear();
-            setDirty();
+            directoryChanged();
         }
     }
 }

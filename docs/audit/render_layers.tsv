@@ -1,0 +1,38 @@
+旧文件	直接引用	现代次序或批次	条件	处理与共享
+LayerArrowCustomSized.java	RenderAbomniableSnowman,RenderBat,RenderBlaze,RenderChicken,RenderCommandBlockWither,RenderCow,RenderCreeder,RenderCreeper,RenderEnderDragon,RenderEndermite,RenderEversource,RenderGhast,RenderGhasther,RenderGiant,RenderGuardian,RenderIceGolem,RenderIronGolem,RenderLlama,RenderMagmaGolem,RenderMooshroom,RenderOcelot,RenderPig,RenderPigZombie,RenderPolarBear,RenderPrisonGolem,RenderRabbit,RenderSheep,RenderShulker,RenderSilverfish,RenderSkeleton,RenderSnowMan,RenderSpider,RenderSquid,RenderVillager,RenderWitch,RenderWither,RenderWolf,RenderZombie	5	箭数>0，实体 ID 作固定种子	arrows，按共享局部坐标布置
+LayerCreederCharge.java	RenderCreeder	8	variant=1	glow，滚动能量层
+LayerCreederEyes.java	RenderCreeder	8	可见	glow，共用蜘蛛遮罩，缺原眼图及生存测试皮肤
+LayerCreeperCharge.java	RenderCreeper	8	variant=1 且没有猪幻象	glow，滚动能量层
+LayerCreeperGlow.java	RenderCreeper	—	旧绘制方法为空	不注册
+LayerCustomArmor.java	RenderSkeleton,RenderZombie	1	双足护甲槽	Armor，原版 HumanoidArmorLayer
+LayerCustomElytra.java	—	9	胸槽鞘翅	ElytraLayer，与披风互斥
+LayerCustomHeadEngender.java	RenderBlaze,RenderChicken,RenderCow,RenderCreeper,RenderEnderman,RenderEndermite,RenderEversource,RenderEvoker,RenderGhast,RenderGhasther,RenderGiant,RenderGuardian,RenderIcyEnderCreeper,RenderIronGolem,RenderLlama,RenderMagmaGolem,RenderMooshroom,RenderPig,RenderPigZombie,RenderPolarBear,RenderPrisonGolem,RenderPrisonSlime,RenderSheep,RenderShulker,RenderSilverfish,RenderSkeleton,RenderSlime,RenderSpider,RenderVex,RenderVillager,RenderVindicator,RenderWitch,RenderWither,RenderWolf,RenderZombie	3	成年，有头部物品且未由盔甲处理	headItem，缺头骨时按实体高度定位
+LayerDarknessEyes.java	RenderDarkness	40	存活可见	FriendlyDragonRenderer.eyes
+LayerEnderDragonDeath.java	RenderEnderDragon	38	死亡刻>0	FriendlyDragonRenderer 溶解
+LayerEnderDragonEyes.java	RenderEnderDragon	38	可见且未死亡	FriendlyDragonRenderer 眼部
+LayerEndermanEyes.java	RenderEnderman	8	可见	glow，原版末影人眼睛
+LayerEversource.java	RenderEversource	2	成年，头槽空	details，金冠与勋章几何代用
+LayerGhastEyes.java	RenderGhast	—	旧绘制方法为空	不注册
+LayerHeldBlock.java	RenderEnderman	2	末影人同步携带方块	details，使用真实 BlockState
+LayerHeldItemWitch.java	RenderWitch	4	药水或手持物	held，巫师头部锚点
+LayerIceSpiderEyes.java	—	8	可见	glow，原蜘蛛眼睛代用
+LayerIronGolemFlower.java	RenderIronGolem	2	无幻象，献花计时>0	details，右臂罂粟
+LayerLearningBook.java	RenderAbomniableSnowman,RenderBat,RenderBlaze,RenderChicken,RenderCow,RenderCreeder,RenderCreeper,RenderEnderDragon,RenderEnderman,RenderEndermite,RenderEversource,RenderEvoker,RenderGhast,RenderGhasther,RenderGiant,RenderGuardian,RenderIceGolem,RenderIcyEnderCreeper,RenderIronGolem,RenderLlama,RenderMagmaCube,RenderMagmaGolem,RenderMooshroom,RenderOcelot,RenderPig,RenderPigZombie,RenderPolarBear,RenderPrisonGolem,RenderPrisonSlime,RenderRabbit,RenderSheep,RenderShulker,RenderSilverfish,RenderSkeleton,RenderSlime,RenderSnowMan,RenderSpider,RenderSquid,RenderVex,RenderVillager,RenderVindicator,RenderWitch,RenderWither,RenderWolf,RenderZombie	4	主手学习书	BookModel，避免主手重复绘制
+LayerMobCape.java	RenderAbomniableSnowman,RenderBlaze,RenderCommandBlockWither,RenderCreeder,RenderCreeper,RenderEnderman,RenderEvoker,RenderGhast,RenderGhasther,RenderGiant,RenderGuardian,RenderIceGolem,RenderIcyEnderCreeper,RenderIronGolem,RenderMagmaCube,RenderMagmaGolem,RenderPigZombie,RenderPrisonGolem,RenderSilverfish,RenderSkeleton,RenderSnowMan,RenderSpider,RenderVex,RenderVillager,RenderVindicator,RenderWitch,RenderWither,RenderZombie	6	成年、有可见主人披风、无鞘翅	玩家皮肤，不含缺失的专属披风
+LayerMooshroomMushroom.java	RenderMooshroom	10	可见成年	RedMushroomLayer
+LayerPortalGlow.java	RenderPortal	单独	等级0–4	PortalRenderer，柱体全亮
+LayerPortalOverlay.java	RenderPortal	单独	可见	PortalRenderer，透明旋转面代用
+LayerSaddle.java	RenderPig	10	有鞍	FriendlyRenderer.overlay
+LayerSheepWool.java	RenderSheep	10	未剪毛	FriendlySheepModel 羊毛染色
+LayerSkeletonType.java	RenderSkeleton	1	流浪者 variant=2	STRAY_OUTER_LAYER，复制骨骼
+LayerSlimeGel.java	RenderPrisonSlime,RenderSlime	7	可见，非岩浆怪	SLIME_OUTER 半透明
+LayerSnowmanHead.java	RenderSnowMan，另有 RenderIceGolem / RenderAbomniableSnowman 内嵌类	2	普通雪人成年、未剪且头槽空，冰傀儡与巨型雪人可见时常驻	details，两个 Render 内嵌同名层用 0.55 缩放
+LayerSpiderEyes.java	RenderSpider	8	蜘蛛家族可见	glow，共用眼部遮罩
+LayerVillagerArmor.java	—	1	僵尸村民职业>=0	Armor，村民盔甲内外层
+LayerWitherAura.java	RenderWither	8	存活且装甲阶段	glow，滚动护盾
+LayerWitherBody.java	RenderCommandBlockWither	38	成长≥1000/5000/5250/8000/12250	CommandWitherRenderer
+LayerWitherStormBody.java	RenderWitherStorm	39	断核分支互斥	StormRenderer
+LayerWitherStormEyes.java	—	39	旧入口未挂接	不新增
+LayerWitherStormTDOverlay.java	—	39	旧入口未挂接	不新增
+LayerWitherStormTractorBeam.java	RenderWitherStormHead	39	头存活且可见	StormPartRenderer
+LayerWitherTractorBeam.java	RenderCommandBlockWither	38	成长≥6000	CommandWitherRenderer

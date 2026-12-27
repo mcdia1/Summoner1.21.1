@@ -13,6 +13,9 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -39,11 +42,22 @@ import net.minecraft.world.phys.Vec3;
 
 /** This is a friendly mob. Its flight origin and death lifecycle never belong to a vanilla dragon fight. */
 public final class EntityEnderDragon extends MultipartBoss {
+    private static final EntityDataAccessor<Integer> DRAGON_ID =
+            SynchedEntityData.defineId(EntityEnderDragon.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> CRYSTAL =
+            SynchedEntityData.defineId(EntityEnderDragon.class, EntityDataSerializers.BOOLEAN);
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DRAGON_ID, 0);
+        builder.define(CRYSTAL, false);
+    }
+
     private final float[] yawTrail = new float[64];
     private final double[] heightTrail = new double[64];
     private int cursor = -1;
-    private int legacyId;
-    private boolean crystal;
+    public int dragonId() { return entityData.get(DRAGON_ID); }
+    public boolean carriesCrystal() { return entityData.get(CRYSTAL); }
     private Vec3 roost;
     private Vec3 perch;
     private UUID breathCloud;
@@ -274,9 +288,9 @@ public final class EntityEnderDragon extends MultipartBoss {
                 }
                 return InteractionResult.sidedSuccess(level().isClientSide());
             }
-            if (stack.is(Items.END_CRYSTAL) && !crystal) {
+            if (stack.is(Items.END_CRYSTAL) && !carriesCrystal()) {
                 if (!level().isClientSide()) {
-                    crystal = true;
+                    entityData.set(CRYSTAL, true);
                     stack.consume(1, player);
                     level().levelEvent(3000, blockPosition(), 0);
                 }
@@ -364,8 +378,8 @@ public final class EntityEnderDragon extends MultipartBoss {
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
         getNavigation().stop();
         if (roost == null) roost = position();
-        if (legacyId == 0 && tickCount % 20 == 0) heal(1);
-        if (crystal && tickCount % 5 == 0) heal(1);
+        if (dragonId() == 0 && tickCount % 20 == 0) heal(1);
+        if (carriesCrystal() && tickCount % 5 == 0) heal(1);
         if (getControllingPassenger() instanceof Player rider && canRide(rider)) {
             enter(DragonPhase.CIRCLE);
             setYRot(rider.getYRot());
@@ -388,7 +402,7 @@ public final class EntityEnderDragon extends MultipartBoss {
     }
 
     @Override protected float partDamage(int slot, DamageSource source, float damage) {
-        if (legacyId == 3 || source.is(DamageTypes.WITHER) || source.is(DamageTypes.IN_WALL)
+        if (dragonId() == 3 || source.is(DamageTypes.WITHER) || source.is(DamageTypes.IN_WALL)
                 || source.is(DamageTypes.DROWN) || source.is(DamageTypes.CACTUS)) return 0;
         if (phase() == DragonPhase.LAND && source.getDirectEntity() instanceof AbstractArrow arrow) {
             arrow.igniteForSeconds(1);
@@ -450,8 +464,8 @@ public final class EntityEnderDragon extends MultipartBoss {
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("CarryingCrystal", crystal);
-        tag.putInt("ID", legacyId);
+        tag.putBoolean("CarryingCrystal", carriesCrystal());
+        tag.putInt("ID", dragonId());
         tag.putInt("DragonPhase", phase().id);
         tag.putInt("PhaseTime", phaseTime);
         tag.putInt("Breaths", breaths);
@@ -474,8 +488,8 @@ public final class EntityEnderDragon extends MultipartBoss {
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        crystal = tag.getBoolean("CarryingCrystal");
-        legacyId = tag.getInt("ID");
+        entityData.set(CRYSTAL, tag.getBoolean("CarryingCrystal"));
+        entityData.set(DRAGON_ID, tag.getInt("ID"));
         cursor = -1;
         DragonPhase saved = DragonPhase.read(tag.getInt("DragonPhase"));
         variant(dead ? DragonPhase.DYING.id : saved == DragonPhase.DYING ? 0 : saved.id);

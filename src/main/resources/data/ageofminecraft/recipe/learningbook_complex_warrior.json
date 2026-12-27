@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofminecraft:learningbook_complex"
+    },
+    {
+      "item": "ageofminecraft:moralhorn"
+    },
+    {
+      "item": "minecraft:stone_axe"
+    },
+    {
+      "item": "minecraft:stone_axe"
+    }
+  ],
+  "result": {
+    "id": "ageofminecraft:learningbook_complex_warrior",
+    "count": 1
+  }
+}

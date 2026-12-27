@@ -1,0 +1,100 @@
+source	binding	modern	status	evidence
+LayerArrowCustomSized.java	RenderAbomniableSnowman,RenderBat,RenderBlaze,RenderChicken,RenderCommandBlockWither,RenderCow,RenderCreeder,RenderCreeper,RenderEnderDragon,RenderEndermite,RenderEversource,RenderGhast,RenderGhasther,RenderGiant,RenderGuardian,RenderIceGolem,RenderIronGolem,RenderLlama,RenderMagmaGolem,RenderMooshroom,RenderOcelot,RenderPig,RenderPigZombie,RenderPolarBear,RenderPrisonGolem,RenderRabbit,RenderSheep,RenderShulker,RenderSilverfish,RenderSkeleton,RenderSnowMan,RenderSpider,RenderSquid,RenderVillager,RenderWitch,RenderWither,RenderWolf,RenderZombie	arrows，按共享局部坐标布置	PARTIAL	箭数>0，实体 ID 作固定种子
+LayerCreederCharge.java	RenderCreeder	glow，滚动能量层	IMPLEMENTED	variant=1
+LayerCreederEyes.java	RenderCreeder	glow，共用蜘蛛遮罩，缺原眼图及生存测试皮肤	PARTIAL	可见
+LayerCreeperCharge.java	RenderCreeper	glow，滚动能量层	IMPLEMENTED	variant=1 且没有猪幻象
+LayerCreeperGlow.java	RenderCreeper	不注册	EXCLUDED	旧绘制方法为空
+LayerCustomArmor.java	RenderSkeleton,RenderZombie	Armor，原版 HumanoidArmorLayer	IMPLEMENTED	双足护甲槽
+LayerCustomElytra.java	共享层，旧直接构造未检出	ElytraLayer，与披风互斥	IMPLEMENTED	胸槽鞘翅
+LayerCustomHeadEngender.java	RenderBlaze,RenderChicken,RenderCow,RenderCreeper,RenderEnderman,RenderEndermite,RenderEversource,RenderEvoker,RenderGhast,RenderGhasther,RenderGiant,RenderGuardian,RenderIcyEnderCreeper,RenderIronGolem,RenderLlama,RenderMagmaGolem,RenderMooshroom,RenderPig,RenderPigZombie,RenderPolarBear,RenderPrisonGolem,RenderPrisonSlime,RenderSheep,RenderShulker,RenderSilverfish,RenderSkeleton,RenderSlime,RenderSpider,RenderVex,RenderVillager,RenderVindicator,RenderWitch,RenderWither,RenderWolf,RenderZombie	headItem，缺头骨时按实体高度定位	PARTIAL	成年，有头部物品且未由盔甲处理
+LayerDarknessEyes.java	RenderDarkness	FriendlyDragonRenderer.eyes	IMPLEMENTED	存活可见
+LayerEnderDragonDeath.java	RenderEnderDragon	FriendlyDragonRenderer 溶解	IMPLEMENTED	死亡刻>0
+LayerEnderDragonEyes.java	RenderEnderDragon	FriendlyDragonRenderer 眼部	IMPLEMENTED	可见且未死亡
+LayerEndermanEyes.java	RenderEnderman	glow，原版末影人眼睛	IMPLEMENTED	可见
+LayerEversource.java	RenderEversource	details，金冠与勋章几何代用	PARTIAL	成年，头槽空
+LayerGhastEyes.java	RenderGhast	不注册	EXCLUDED	旧绘制方法为空
+LayerHeldBlock.java	RenderEnderman	details，使用真实 BlockState	IMPLEMENTED	末影人同步携带方块
+LayerHeldItemWitch.java	RenderWitch	held，巫师头部锚点	IMPLEMENTED	药水或手持物
+LayerIceSpiderEyes.java	共享层，旧直接构造未检出	glow，原蜘蛛眼睛代用	PARTIAL	可见
+LayerIronGolemFlower.java	RenderIronGolem	details，右臂罂粟	IMPLEMENTED	无幻象，献花计时>0
+LayerLearningBook.java	RenderAbomniableSnowman,RenderBat,RenderBlaze,RenderChicken,RenderCow,RenderCreeder,RenderCreeper,RenderEnderDragon,RenderEnderman,RenderEndermite,RenderEversource,RenderEvoker,RenderGhast,RenderGhasther,RenderGiant,RenderGuardian,RenderIceGolem,RenderIcyEnderCreeper,RenderIronGolem,RenderLlama,RenderMagmaCube,RenderMagmaGolem,RenderMooshroom,RenderOcelot,RenderPig,RenderPigZombie,RenderPolarBear,RenderPrisonGolem,RenderPrisonSlime,RenderRabbit,RenderSheep,RenderShulker,RenderSilverfish,RenderSkeleton,RenderSlime,RenderSnowMan,RenderSpider,RenderSquid,RenderVex,RenderVillager,RenderVindicator,RenderWitch,RenderWither,RenderWolf,RenderZombie	BookModel，避免主手重复绘制	IMPLEMENTED	主手学习书
+LayerMobCape.java	RenderAbomniableSnowman,RenderBlaze,RenderCommandBlockWither,RenderCreeder,RenderCreeper,RenderEnderman,RenderEvoker,RenderGhast,RenderGhasther,RenderGiant,RenderGuardian,RenderIceGolem,RenderIcyEnderCreeper,RenderIronGolem,RenderMagmaCube,RenderMagmaGolem,RenderPigZombie,RenderPrisonGolem,RenderSilverfish,RenderSkeleton,RenderSnowMan,RenderSpider,RenderVex,RenderVillager,RenderVindicator,RenderWitch,RenderWither,RenderZombie	玩家皮肤，不含缺失的专属披风	PARTIAL	成年、有可见主人披风、无鞘翅
+LayerMooshroomMushroom.java	RenderMooshroom	RedMushroomLayer	IMPLEMENTED	可见成年
+LayerPortalGlow.java	RenderPortal	PortalRenderer，柱体全亮	IMPLEMENTED	等级0–4
+LayerPortalOverlay.java	RenderPortal	PortalRenderer，透明旋转面代用	PARTIAL	可见
+LayerSaddle.java	RenderPig	FriendlyRenderer.overlay	IMPLEMENTED	有鞍
+LayerSheepWool.java	RenderSheep	FriendlySheepModel 羊毛染色	IMPLEMENTED	未剪毛
+LayerSkeletonType.java	RenderSkeleton	STRAY_OUTER_LAYER，复制骨骼	IMPLEMENTED	流浪者 variant=2
+LayerSlimeGel.java	RenderPrisonSlime,RenderSlime	SLIME_OUTER 半透明	IMPLEMENTED	可见，非岩浆怪
+LayerSnowmanHead.java	RenderSnowMan，另有 RenderIceGolem / RenderAbomniableSnowman 内嵌类	details，两个 Render 内嵌同名层用 0.55 缩放	IMPLEMENTED	普通雪人成年、未剪且头槽空，冰傀儡与巨型雪人可见时常驻
+LayerSpiderEyes.java	RenderSpider	glow，共用眼部遮罩	IMPLEMENTED	蜘蛛家族可见
+LayerVillagerArmor.java	共享层，旧直接构造未检出	Armor，村民盔甲内外层	IMPLEMENTED	僵尸村民职业>=0
+LayerWitherAura.java	RenderWither	glow，滚动护盾	IMPLEMENTED	存活且装甲阶段
+LayerWitherBody.java	RenderCommandBlockWither	CommandWitherRenderer	IMPLEMENTED	成长≥1000/5000/5250/8000/12250
+LayerWitherStormBody.java	RenderWitherStorm	StormRenderer	IMPLEMENTED	断核分支互斥
+LayerWitherStormEyes.java	—	不新增	EXCLUDED	旧入口未挂接
+LayerWitherStormTDOverlay.java	—	不新增	EXCLUDED	旧入口未挂接
+LayerWitherStormTractorBeam.java	RenderWitherStormHead	StormPartRenderer	IMPLEMENTED	头存活且可见
+LayerWitherTractorBeam.java	RenderCommandBlockWither	CommandWitherRenderer	IMPLEMENTED	成长≥6000
+RenderAbomniableSnowman.java	ageofminecraft:abomniablesnowmanhelpful	SpeciesRenderers.bind / FriendlyLayers.ICE_GOLEM	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderBat.java	ageofminecraft:bathelpful	SpeciesRenderers.bind / ModelLayers.BAT	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderBlaze.java	ageofminecraft:blazehelpful	SpeciesRenderers.bind / ModelLayers.BLAZE	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderCaveSpider.java	ageofminecraft:cavespiderhelpful	SpeciesRenderers.bind / ModelLayers.CAVE_SPIDER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderChicken.java	ageofminecraft:chickenhelpful	FriendlyRenderers.register / ModelLayers.CHICKEN	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderCommandBlockWither.java	ageofminecraft:witherbosscommandblockhelpful	FriendlyRenderers.register / FriendlyLayers.COMMAND + MATTER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderCow.java	ageofminecraft:cowhelpful	FriendlyRenderers.register / ModelLayers.COW	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderCreeder.java	ageofminecraft:creederhelpful	SpeciesRenderers.bind / FriendlyLayers.CREEDER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderCreeper.java	ageofminecraft:creeperhelpful	SpeciesRenderers.bind / ModelLayers.CREEPER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderDarkProjectile.java	ageofminecraft:darkball	DarkProjectileRenderer	PARTIAL	FriendlyRenderers.register
+RenderDarkness.java	ageofminecraft:darkness	FriendlyDragonRenderer / ENDER_DRAGON + MATTER.beam	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderEnderDragon.java	ageofminecraft:enderdragonhelpful	FriendlyRenderers.register / ModelLayers.ENDER_DRAGON	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderEnderman.java	ageofminecraft:endermanhelpful	SpeciesRenderers.bind / ModelLayers.ENDERMAN	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderEndermite.java	ageofminecraft:endermitehelpful	SpeciesRenderers.bind / ModelLayers.ENDERMITE	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderEversource.java	ageofminecraft:eversourcehelpful	SpeciesRenderers.bind / ModelLayers.CHICKEN	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderEvoker.java	ageofminecraft:evokerhelpful	SpeciesRenderers.bind / ModelLayers.EVOKER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderGhast.java	ageofminecraft:ghasthelpful	SpeciesRenderers.bind / ModelLayers.GHAST	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderGhasther.java	ageofminecraft:ghastherhelpful	SpeciesRenderers.bind / FriendlyLayers.GHASTHER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderGiant.java	ageofminecraft:gianthelpful	SpeciesRenderers.bind / ModelLayers.ZOMBIE	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderGuardian.java	ageofminecraft:guardianhelpful,ageofminecraft:elderguardianhelpful	SpeciesRenderers.bind / ModelLayers.ELDER_GUARDIAN | SpeciesRenderers.bind / ModelLayers.GUARDIAN	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderIceGolem.java	ageofminecraft:icegolemhelpful	SpeciesRenderers.bind / FriendlyLayers.ICE_GOLEM	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderIceSpider.java	ageofminecraft:icespiderhelpful	SpeciesRenderers.bind / ModelLayers.SPIDER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderIcyEnderCreeper.java	ageofminecraft:icyendercreeperhelpful	SpeciesRenderers.bind / FriendlyLayers.ICY_ENDER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderIllusioner.java	ageofminecraft:illusionerhelpful	SpeciesRenderers.bind / ModelLayers.ILLUSIONER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderIronGolem.java	ageofminecraft:villagergolemhelpful	SpeciesRenderers.bind / ModelLayers.IRON_GOLEM	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderLlama.java	ageofminecraft:llamahelpful	SpeciesRenderers.bind / ModelLayers.LLAMA	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderMagicMissile.java	ageofminecraft:magicmissile	ThrownItemRenderer / GuidedShot	PARTIAL	原版弹体或物品代绘，旧专属图尚缺
+RenderMagmaCube.java	ageofminecraft:lavaslimehelpful	SpeciesRenderers.bind / ModelLayers.MAGMA_CUBE	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderMagmaGolem.java	ageofminecraft:magmagolemhelpful	SpeciesRenderers.bind / ModelLayers.IRON_GOLEM	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderManaOrb.java	ageofminecraft:manaorb	ThrownItemRenderer / ManaOrb	PARTIAL	原版弹体或物品代绘，旧专属图尚缺
+RenderMooshroom.java	ageofminecraft:mushroomcowhelpful	FriendlyRenderers.register / ModelLayers.MOOSHROOM	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderNullEntity.java	ageofminecraft:portallightning,ageofminecraft:disintigrationray,ageofminecraft:frostray,ageofminecraft:areaeffectcloudother,ageofminecraft:invisiblefangsprojectile	NoopRenderer ×5，见报告	IMPLEMENTED	FriendlyRenderers.register
+RenderOcelot.java	ageofminecraft:ozelothelpful	SpeciesRenderers.bind / ModelLayers.OCELOT	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderParrot.java	ageofminecraft:parrothelpful	SpeciesRenderers.bind / ModelLayers.PARROT	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderPig.java	ageofminecraft:pighelpful	FriendlyRenderers.register / ModelLayers.PIG	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderPigZombie.java	ageofminecraft:pigzombiehelpful	SpeciesRenderers.bind / ModelLayers.ZOMBIFIED_PIGLIN	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderPolarBear.java	ageofminecraft:polarbearhelpful	SpeciesRenderers.bind / ModelLayers.POLAR_BEAR	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderPortal.java	ageofminecraft:portal	FriendlyRenderers.register / PortalRenderer/方块	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderPrisonGolem.java	ageofminecraft:prisongolemhelpful	SpeciesRenderers.bind / ModelLayers.IRON_GOLEM	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderPrisonSlime.java	ageofminecraft:prisonslimehelpful	SpeciesRenderers.bind / ModelLayers.SLIME	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderPrisonSpider.java	ageofminecraft:prisonspiderhelpful	SpeciesRenderers.bind / ModelLayers.SPIDER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderRabbit.java	ageofminecraft:rabbithelpful	SpeciesRenderers.bind / ModelLayers.RABBIT	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderSheep.java	ageofminecraft:sheephelpful	FriendlyRenderers.register / ModelLayers.SHEEP	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderShulker.java	ageofminecraft:shulkerhelpful	SpeciesRenderers.bind / ModelLayers.SHULKER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderSilverfish.java	ageofminecraft:silverfishhelpful	SpeciesRenderers.bind / ModelLayers.SILVERFISH	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderSkeleton.java	ageofminecraft:skeletonhelpful	SpeciesRenderers.bind / ModelLayers.SKELETON	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderSlime.java	ageofminecraft:slimehelpful	SpeciesRenderers.bind / ModelLayers.SLIME	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderSnowMan.java	ageofminecraft:snowmanhelpful	SpeciesRenderers.bind / ModelLayers.SNOW_GOLEM	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderSpider.java	ageofminecraft:spiderhelpful	SpeciesRenderers.bind / ModelLayers.SPIDER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderSquid.java	ageofminecraft:squidhelpful	SpeciesRenderers.bind / ModelLayers.SQUID	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderStormSkull.java	ageofminecraft:witherstormskull	WitherSkullRenderer	PARTIAL	原版弹体或物品代绘，旧专属图尚缺
+RenderVex.java	ageofminecraft:vexhelpful	SpeciesRenderers.bind / ModelLayers.VEX	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderVillager.java	ageofminecraft:villagerhelpful	SpeciesRenderers.bind / ModelLayers.VILLAGER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderVindicator.java	ageofminecraft:vindicatorhelpful	SpeciesRenderers.bind / ModelLayers.VINDICATOR	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderWitch.java	ageofminecraft:witchhelpful	SpeciesRenderers.bind / ModelLayers.WITCH	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderWither.java	ageofminecraft:witherbosshelpful	FriendlyRenderers.register / ModelLayers.WITHER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderWitherStorm.java	ageofminecraft:witherstormbosshelpful	StormRenderer / StormMeshes.CORE + BODY / FriendlyLayers.MATTER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderWitherStormHead.java	ageofminecraft:witherstormbossheadhelpful	StormPartRenderer / StormMeshes.HEAD	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderWitherStormTentacle.java	ageofminecraft:witherstormbosstentaclehelpful	StormPartRenderer / StormMeshes.ARM	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderWitherStormTentacleDevourer.java	ageofminecraft:witherstormbosstentacledevourerhelpful	StormPartRenderer / StormMeshes.MAW	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderWolf.java	ageofminecraft:wolfhelpful	SpeciesRenderers.bind / ModelLayers.WOLF	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照
+RenderZombie.java	ageofminecraft:zombiehelpful	SpeciesRenderers.bind / ModelLayers.ZOMBIE / ZOMBIE_VILLAGER	PARTIAL	绑定已追踪，原皮肤和动态姿势仍需对照

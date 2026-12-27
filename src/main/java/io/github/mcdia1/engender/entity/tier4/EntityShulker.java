@@ -2,6 +2,7 @@ package io.github.mcdia1.engender.entity.tier4;
 
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.base.FriendlySpecies;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +35,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public final class EntityShulker extends FriendlySpecies {
+    private static final EntityDataAccessor<Optional<BlockPos>> ANCHOR =
+            SynchedEntityData.defineId(EntityShulker.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
+
     public EntityShulker(EntityType<? extends EntityShulker> type, Level level) {
         super(type, level);
         xpReward = 10;
@@ -52,11 +56,12 @@ public final class EntityShulker extends FriendlySpecies {
     private static final AttributeModifier SHELL = new AttributeModifier(
             ResourceLocation.fromNamespaceAndPath(EngenderMod.MOD_ID, "covered"), 20, AttributeModifier.Operation.ADD_VALUE);
     private int delay = 60;
-    private BlockPos anchor;
+    public Optional<BlockPos> attachment() { return entityData.get(ANCHOR); }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
+        builder.define(ANCHOR, Optional.empty());
         builder.define(FACE, Direction.DOWN);
     }
 
@@ -76,7 +81,7 @@ public final class EntityShulker extends FriendlySpecies {
             BlockPos base = pos.relative(face);
             if (world.hasChunkAt(base) && world.getBlockState(base).isFaceSturdy(world, base, face.getOpposite())) {
                 entityData.set(FACE, face);
-                anchor = pos;
+                entityData.set(ANCHOR, Optional.of(pos.immutable()));
                 setPos(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
                 setNoGravity(true);
                 return true;
@@ -188,14 +193,15 @@ public final class EntityShulker extends FriendlySpecies {
         super.aiStep();
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
         if (!isPassenger()) {
+            BlockPos anchor = attachment().orElse(null);
             if (anchor == null || !anchor.equals(blockPosition()) || !world.getBlockState(anchor.relative(face()))
                     .isFaceSturdy(world, anchor.relative(face()), face().getOpposite())) {
                 if (!attach(world, blockPosition())) {
-                    anchor = null;
+                    entityData.set(ANCHOR, Optional.empty());
                     setNoGravity(false);
                 }
             }
-            if (anchor != null) setDeltaMovement(Vec3.ZERO);
+            if (attachment().isPresent()) setDeltaMovement(Vec3.ZERO);
             Player owner = getOwner();
             if (owner != null && combatReady() && distanceToSqr(owner) > 1024 && tickCount % 20 == 0) {
                 relocate(world, owner.blockPosition());
@@ -239,6 +245,7 @@ public final class EntityShulker extends FriendlySpecies {
         tag.putByte("Color", (byte)variant());
         tag.putByte("Peek", (byte)action());
         tag.putByte("AttachFace", (byte)face().get3DDataValue());
+        BlockPos anchor = attachment().orElse(null);
         if (anchor != null) {
             tag.putInt("APX", anchor.getX());
             tag.putInt("APY", anchor.getY());
@@ -252,7 +259,9 @@ public final class EntityShulker extends FriendlySpecies {
         variant(tag.contains("Color") ? tag.getByte("Color") & 15 : DyeColor.PURPLE.getId());
         peek(Math.clamp(tag.getByte("Peek"), 0, 100));
         entityData.set(FACE, Direction.from3DDataValue(tag.getByte("AttachFace")));
-        anchor = tag.contains("APX") ? new BlockPos(tag.getInt("APX"), tag.getInt("APY"), tag.getInt("APZ")) : null;
-        setNoGravity(anchor != null);
+        boolean attached = tag.contains("APX") && tag.contains("APY") && tag.contains("APZ");
+        entityData.set(ANCHOR, attached ? Optional.of(new BlockPos(tag.getInt("APX"), tag.getInt("APY"), tag.getInt("APZ")))
+                : Optional.empty());
+        setNoGravity(attached);
     }
 }

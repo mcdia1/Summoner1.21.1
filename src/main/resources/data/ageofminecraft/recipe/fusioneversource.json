@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "cpc",
+    "pep",
+    "cpc"
+  ],
+  "key": {
+    "c": {
+      "item": "minecraft:emerald_block"
+    },
+    "p": {
+      "item": "ageofminecraft:mob_spawner_spc"
+    },
+    "e": {
+      "item": "ageofminecraft:chicken"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:fusioneversource",
+    "count": 1
+  }
+}

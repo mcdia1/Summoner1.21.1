@@ -1,6 +1,44 @@
 {
+  "overrides": [
+    {
+      "predicate": {
+        "ageofminecraft:carrying": 0
+      },
+      "model": "ageofminecraft:item/carrier_empty"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:carrying": 0.1
+      },
+      "model": "ageofminecraft:item/carrier_mob"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:carrying": 0.3
+      },
+      "model": "ageofminecraft:item/carrier_boss"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:carrying": 0.4
+      },
+      "model": "ageofminecraft:item/carrier_hero"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:carrying": 0.6
+      },
+      "model": "ageofminecraft:item/carrier_hero_boss"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:carrying": 1
+      },
+      "model": "ageofminecraft:item/carrier_wither_storm"
+    }
+  ],
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/bundle"
+    "layer0": "ageofminecraft:item/carrier"
   }
 }

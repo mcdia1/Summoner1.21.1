@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lel",
+    "qdq",
+    "lel"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:lapis_block"
+    },
+    "q": {
+      "item": "minecraft:blaze_powder"
+    },
+    "e": {
+      "item": "minecraft:quartz"
+    },
+    "d": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:entropy_collector",
+      "rank": 2
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:entropy_collector",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " ao",
+    " xa",
+    "x  "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:diamond_block"
+    },
+    "a": {
+      "item": "ageofminecraft:heromaker"
+    },
+    "o": {
+      "item": "minecraft:dragon_egg"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:portalstaff",
+    "count": 1
+  }
+}

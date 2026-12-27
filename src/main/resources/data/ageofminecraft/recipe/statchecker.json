@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xyx",
+    "opo",
+    "xyx"
+  ],
+  "key": {
+    "o": {
+      "item": "minecraft:repeater"
+    },
+    "p": {
+      "item": "minecraft:comparator"
+    },
+    "x": {
+      "item": "minecraft:iron_ingot"
+    },
+    "y": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:statchecker",
+    "count": 1
+  }
+}

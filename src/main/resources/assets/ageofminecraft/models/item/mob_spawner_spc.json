@@ -1,3 +1,3 @@
 {
-  "parent": "minecraft:block/spawner"
+  "parent": "ageofminecraft:block/mob_spawner_spc"
 }

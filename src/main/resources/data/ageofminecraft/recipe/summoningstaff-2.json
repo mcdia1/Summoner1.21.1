@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xax",
+    "bob",
+    "xax"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:iron_block"
+    },
+    "a": {
+      "item": "minecraft:diamond"
+    },
+    "b": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "o": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:summoningstaff",
+      "rank": 0
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:summoningstaff",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 1
+      }
+    }
+  }
+}

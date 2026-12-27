@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:the_end",
+  "spawners": [
+    {
+      "type": "minecraft:endermite",
+      "weight": 20,
+      "minCount": 1,
+      "maxCount": 4
+    },
+    {
+      "type": "minecraft:shulker",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

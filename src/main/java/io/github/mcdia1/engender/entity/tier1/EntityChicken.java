@@ -11,7 +11,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -34,7 +33,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 
 public final class EntityChicken extends FriendlyMount {
@@ -191,11 +189,6 @@ public final class EntityChicken extends FriendlyMount {
     @Override
     protected int getBaseExperienceReward() {
         return isChickenJockey() ? 10 : super.getBaseExperienceReward();
-    }
-
-    @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return EntityType.CHICKEN.getDefaultLootTable();
     }
 
     @Override

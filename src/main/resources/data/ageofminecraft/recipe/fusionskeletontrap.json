@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ksk",
+    "ses",
+    "ksk"
+  ],
+  "key": {
+    "k": {
+      "item": "ageofminecraft:fusionskeleton"
+    },
+    "s": {
+      "item": "minecraft:saddle"
+    },
+    "e": {
+      "item": "minecraft:emerald_block"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:fusionskeletontrap",
+    "count": 1
+  }
+}

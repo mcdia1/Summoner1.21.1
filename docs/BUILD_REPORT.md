@@ -1,5 +1,25 @@
 # 构建与验证记录
 
+## 第 48 批 · 首次全量主源码编译与打包
+
+**COMPILE_PASS / JAR_PASS**　[开发版 JAR](../dist/Engender_Mod-0.8.5-indev.jar) · [SHA-256](../dist/Engender_Mod-0.8.5-indev.jar.sha256)
+
+基于 main 的 b50a92c 和第 39–47 批工作区。目标为 Minecraft 1.21.1、NeoForge 21.1.268、模组 ID `ageofminecraft`，版本 `0.8.5-indev`。使用 Gradle Wrapper 9.2.1、ModDevGradle 2.0.150 和经过发行方 SHA-256 校验的 Temurin JDK 21.0.13.1+2。系统预装的 Java 21 缺少 javac，构建环境单独指定完整 JDK。未将下载缓存、代理或工具链路径写入工程配置。
+
+| 阶段 | 结果 |
+| --- | --- |
+| 首次完整 `./gradlew clean compileJava` | 8 分 50 秒，成功。包含首次 NeoForm 依赖处理。三个客户端类共 6 条待移除 API 警告 |
+| 修正事件注册及复编 | FML 4.0.45 按事件类型识别 IModBusEvent。FriendlyRenderers、ClientItemProperties、FusionScreen 去掉废弃的 bus 参数，保留客户端和模组范围 |
+| 临时启用 `-Xlint:deprecation` | 编译通过，49 处普通弃用提示。其中 hasChunkAt 31、canBeAffected 8、renderSingleBlock 4、finalizeSpawn 2、getItemEnchantmentLevel 2、isSolid 和 CustomData.STREAM_CODEC 各 1。保留现有行为，不屏蔽提示 |
+| 最终 `./gradlew clean compileJava` | BUILD SUCCESSFUL，13 秒，3 项任务执行。无编译错误及待移除警告，仍有普通弃用说明 |
+| `./gradlew jar` | BUILD SUCCESSFUL，5 秒，生成 2,928,316 字节的开发包 |
+
+逐项核对归档 CRC、重复路径、174 份主源码的对应类和全部 229 个 class 文件，字节码主版本均为 65。787 份处理后资源与归档逐字节一致。解析 591 份 JSON、2 份 mcmeta 和展开后的模组元数据，另含 192 张 PNG 和 1 份访问转换配置。声音配置中 54 项引用原版事件，包内无独立音频。未打包游戏本体、NeoForge 依赖或测试类。校验值为 `046223377e7f40579f13c442ec088416c401346b074cdfb232419562a98d38b1`。
+
+本次未运行单元测试或启动 Minecraft。编译和归档检查不验证游戏内注册、多人同步、存档转换或资源加载。第 47 批遗留的 8 条 BLOCKED 和第 46 批未核销资源仍按原记录跟进。
+
+## 历史构建范围
+
 **局部 COMPILE_PASS**。验证对象为 [cd09543f92d6df158c42a94b8247cf70398af4c4](https://github.com/mcdia1/Summoner1.21.1/commit/cd09543f92d6df158c42a94b8247cf70398af4c4)。21 个生产 Java 文件和 6 个测试文件编译成功。21 项 JUnit 测试全部通过，失败、错误、跳过均为零。仓库尚未包含原模组的全部功能。A8 和资源适配均未开始。
 
 ## 编译记录

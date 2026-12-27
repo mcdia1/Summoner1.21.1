@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:enderman",
+    "minecraft:endermite",
+    "minecraft:shulker",
+    "minecraft:ender_dragon",
+    "ageofminecraft:endermanhelpful",
+    "ageofminecraft:endermitehelpful",
+    "ageofminecraft:shulkerhelpful",
+    "ageofminecraft:icyendercreeperhelpful",
+    "ageofminecraft:enderdragonhelpful"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "oho",
+    "ede",
+    "oyo"
+  ],
+  "key": {
+    "o": {
+      "item": "minecraft:emerald_block"
+    },
+    "h": {
+      "item": "minecraft:dragon_head"
+    },
+    "e": {
+      "item": "minecraft:end_crystal"
+    },
+    "d": {
+      "item": "minecraft:dragon_egg"
+    },
+    "y": {
+      "item": "minecraft:elytra"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:fusionenderdragon",
+    "count": 1
+  }
+}

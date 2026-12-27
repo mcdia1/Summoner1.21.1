@@ -6,6 +6,7 @@ import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -64,6 +65,11 @@ public final class EntityDarkProjectile extends Entity implements ItemSupplier {
 
     @Override public void tick() {
         super.tick();
+        if (level().isClientSide()) {
+            level().addParticle(kind() == 1 ? ParticleTypes.DRAGON_BREATH : ParticleTypes.PORTAL,
+                    getX(), getY() + radius() * .25, getZ(), 0, .02, 0);
+            return;
+        }
         if (!(level() instanceof ServerLevel world)) return;
         if (shooter == null || !(world.getEntity(shooter) instanceof EntityFriendlyCreature boss)
                 || !boss.isAlive() || boss.isNoAi() || !boss.isWild() && boss.getOwner() == null) {

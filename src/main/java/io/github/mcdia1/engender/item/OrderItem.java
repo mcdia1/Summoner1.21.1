@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.item;
 
+import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.EntityPortal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.cameos.darkness.EntityDarkness;
@@ -7,6 +8,7 @@ import io.github.mcdia1.engender.entity.tier5.EntityEnderDragon;
 import io.github.mcdia1.engender.entity.tier5.EntityEvoker;
 import io.github.mcdia1.engender.entity.tier5.EntityWither;
 import io.github.mcdia1.engender.entity.tier6.StormBoss;
+import io.github.mcdia1.engender.menu.StatusMenu;
 import io.github.mcdia1.engender.registry.EngenderSounds;
 import io.github.mcdia1.engender.registry.FriendlyEntities;
 import java.util.List;
@@ -17,6 +19,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -80,12 +83,11 @@ public final class OrderItem extends Item {
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof EntityFriendlyCreature mob) || !mob.isAlive() || player.isSpectator()) return InteractionResult.FAIL;
         if (action == Action.STATCHECKER) {
-            if (!player.level().isClientSide()) player.displayClientMessage(Component.translatable("message.ageofminecraft.stats",
-                    mob.getDisplayName(), mob.getLevelIndex() + 1, mob.getHealth(), mob.getMaxHealth(), mob.getEnergy()), true);
+            if (player instanceof ServerPlayer viewer) StatusMenu.open(viewer, mob);
         } else {
             if (!mob.isOwner(player) || mob.hasLimitedLife() || mob instanceof EntityPortal
                     || mob instanceof StormBoss || mob instanceof EntityDarkness) return InteractionResult.FAIL;
-            if (action == Action.HEROMAKER && !mob.isHero()) {
+            if (action == Action.HEROMAKER && EngenderConfig.HEROES.get() && !mob.isHero()) {
                 if (!player.level().isClientSide()) {
                     mob.setHero(true);
                     if (mob instanceof EntityWither wither) wither.charge();

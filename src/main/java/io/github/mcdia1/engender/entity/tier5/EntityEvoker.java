@@ -23,7 +23,6 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -68,17 +67,9 @@ public final class EntityEvoker extends FriendlySpellcaster {
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
     }
 
-    private int morphDelay;
-
     public void setMorphDelay(int ticks) {
-        morphDelay = Math.max(0, ticks);
-        delayMorph(morphDelay);
-    }
-
-    @Override
-    public void aiStep() {
-        if (morphDelay > 0 && !level().isClientSide()) --morphDelay;
-        super.aiStep();
+        setPolymorphTime(ticks);
+        delayMorph(getPolymorphTime());
     }
 
     public static int threshold(EntityFriendlyCreature creature) {
@@ -132,7 +123,7 @@ public final class EntityEvoker extends FriendlySpellcaster {
             }
             return;
         }
-        if (!hasLimitedLife() && rank >= 50 && morphDelay == 0 && prepare(Spell.CHANGE, target)) return;
+        if (!hasLimitedLife() && rank >= 50 && getPolymorphTime() == 0 && prepare(Spell.CHANGE, target)) return;
         if (summoning && nearby.stream().filter(EntityFriendlyCreature::hasLimitedLife).count() <= 10 && prepare(Spell.SUMMON, target)) return;
         if (rank >= 50 && prepare(Spell.METEOR, target)) return;
         double distance = distanceTo(target);
@@ -305,17 +296,5 @@ public final class EntityEvoker extends FriendlySpellcaster {
             ally.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 4000));
             addAlly(world, ally);
         }
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("MorphTime", morphDelay);
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        morphDelay = Math.max(0, tag.getInt("MorphTime"));
     }
 }

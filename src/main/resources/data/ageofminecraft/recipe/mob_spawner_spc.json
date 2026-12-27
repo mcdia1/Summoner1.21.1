@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xyx",
+    "yoy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:iron_ingot"
+    },
+    "y": {
+      "item": "minecraft:iron_bars"
+    },
+    "o": {
+      "item": "minecraft:emerald"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:mob_spawner_spc",
+    "count": 1
+  }
+}

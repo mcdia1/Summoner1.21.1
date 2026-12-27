@@ -1,0 +1,316 @@
+{
+  "display": {
+    "icon": {
+      "id": "ageofminecraft:fusionenderdragon"
+    },
+    "title": {
+      "translate": "advancements.engender.vanilla.defeat_all_mobs.title"
+    },
+    "description": {
+      "translate": "advancements.engender.vanilla.defeat_all_mobs.desc"
+    },
+    "frame": "challenge"
+  },
+  "parent": "ageofminecraft:defeat_mob",
+  "rewards": {
+    "experience": 24000
+  },
+  "criteria": {
+    "bat": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:bathelpful"
+        }
+      }
+    },
+    "chicken": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:chickenhelpful"
+        }
+      }
+    },
+    "cow": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:cowhelpful"
+        }
+      }
+    },
+    "mooshroom": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:mushroomcowhelpful"
+        }
+      }
+    },
+    "pig": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:pighelpful"
+        }
+      }
+    },
+    "rabbit": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:rabbithelpful"
+        }
+      }
+    },
+    "sheep": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:sheephelpful"
+        }
+      }
+    },
+    "ocelot": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:ozelothelpful"
+        }
+      }
+    },
+    "squid": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:squidhelpful"
+        }
+      }
+    },
+    "llama": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:llamahelpful"
+        }
+      }
+    },
+    "villager": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:villagerhelpful"
+        }
+      }
+    },
+    "snow_golem": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:snowmanhelpful"
+        }
+      }
+    },
+    "silverfish": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:silverfishhelpful"
+        }
+      }
+    },
+    "endermite": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:endermitehelpful"
+        }
+      }
+    },
+    "wolf": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:wolfhelpful"
+        }
+      }
+    },
+    "spider": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:spiderhelpful"
+        }
+      }
+    },
+    "zombie": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:zombiehelpful"
+        }
+      }
+    },
+    "skeleton": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:skeletonhelpful"
+        }
+      }
+    },
+    "creeper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:creeperhelpful"
+        }
+      }
+    },
+    "polar_bear": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:polarbearhelpful"
+        }
+      }
+    },
+    "slime": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:slimehelpful"
+        }
+      }
+    },
+    "magma_cube": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:lavaslimehelpful"
+        }
+      }
+    },
+    "vex": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:vexhelpful"
+        }
+      }
+    },
+    "blaze": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:blazehelpful"
+        }
+      }
+    },
+    "cave_spider": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:cavespiderhelpful"
+        }
+      }
+    },
+    "enderman": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:endermanhelpful"
+        }
+      }
+    },
+    "ghast": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:ghasthelpful"
+        }
+      }
+    },
+    "guardian": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:guardianhelpful"
+        }
+      }
+    },
+    "zombie_pigman": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:pigzombiehelpful"
+        }
+      }
+    },
+    "shulker": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:shulkerhelpful"
+        }
+      }
+    },
+    "vindicator": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:vindicatorhelpful"
+        }
+      }
+    },
+    "witch": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:witchhelpful"
+        }
+      }
+    },
+    "ender_dragon": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:enderdragonhelpful"
+        }
+      }
+    },
+    "evoker": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:evokerhelpful"
+        }
+      }
+    },
+    "giant": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:gianthelpful"
+        }
+      }
+    },
+    "iron_golem": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:villagergolemhelpful"
+        }
+      }
+    },
+    "wither": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:witherbosshelpful"
+        }
+      }
+    }
+  }
+}

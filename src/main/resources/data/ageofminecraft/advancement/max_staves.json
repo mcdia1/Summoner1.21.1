@@ -1,0 +1,85 @@
+{
+  "display": {
+    "icon": {
+      "id": "ageofminecraft:portalstaff",
+      "components": {
+        "minecraft:custom_data": {
+          "Rank": 4
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.engender.vanilla.max_staves.title"
+    },
+    "description": {
+      "translate": "advancements.engender.vanilla.max_staves.desc"
+    },
+    "frame": "challenge"
+  },
+  "parent": "ageofminecraft:upgrade_staff",
+  "rewards": {
+    "experience": 500
+  },
+  "criteria": {
+    "convertstaff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "Rank": 4
+              }
+            },
+            "items": "ageofminecraft:convertingstaff"
+          }
+        ]
+      }
+    },
+    "summonstaff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "Rank": 4
+              }
+            },
+            "items": "ageofminecraft:summoningstaff"
+          }
+        ]
+      }
+    },
+    "commandstaff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "Rank": 4
+              }
+            },
+            "items": "ageofminecraft:commandingstaff"
+          }
+        ]
+      }
+    },
+    "portalstaff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "Rank": 4
+              }
+            },
+            "items": "ageofminecraft:portalstaff"
+          }
+        ]
+      }
+    }
+  }
+}

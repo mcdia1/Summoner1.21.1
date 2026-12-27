@@ -1,6 +1,38 @@
 {
+  "overrides": [
+    {
+      "predicate": {
+        "ageofminecraft:percent": 0
+      },
+      "model": "ageofminecraft:item/mana_crystal_empty"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:percent": 0.25
+      },
+      "model": "ageofminecraft:item/mana_crystal_25"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:percent": 0.5
+      },
+      "model": "ageofminecraft:item/mana_crystal_50"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:percent": 0.75
+      },
+      "model": "ageofminecraft:item/mana_crystal_75"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:percent": 1
+      },
+      "model": "ageofminecraft:item/mana_crystal_full"
+    }
+  ],
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/diamond"
+    "layer0": "ageofminecraft:item/mana_crystal"
   }
 }

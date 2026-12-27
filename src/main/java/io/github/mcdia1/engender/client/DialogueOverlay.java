@@ -36,16 +36,17 @@ public final class DialogueOverlay {
             return;
         }
 
-        int x = graphics.guiWidth() / 2 - 150;
+        int width = Math.min(300, graphics.guiWidth() - 8);
+        int x = (graphics.guiWidth() - width) / 2;
         int y = graphics.guiHeight() - 90;
         int alpha = frame.alpha() << 24;
         Dialogue message = frame.message();
-        graphics.fill(x, y, x + 300, y + 42, alpha | (message.frameColor() & 0xFFFFFF));
-        graphics.fill(x + 2, y + 2, x + 298, y + 40, (frame.alpha() / 2 << 24) | 0x323232);
+        graphics.fill(x, y, x + width, y + 42, alpha | (message.frameColor() & 0xFFFFFF));
+        graphics.fill(x + 2, y + 2, x + width - 2, y + 40, (frame.alpha() / 2 << 24) | 0x323232);
         if (frame.showText()) {
             Font font = client.font;
             graphics.drawString(font, message.speaker(), x + 8, y - 10, alpha | (message.nameColor() & 0xFFFFFF), false);
-            List<FormattedCharSequence> lines = font.split(Component.literal(frame.visibleText()), 290);
+            List<FormattedCharSequence> lines = font.split(Component.literal(frame.visibleText()), width - 10);
             int first = Math.max(0, lines.size() - 4);
             for (int i = first; i < lines.size(); i++) {
                 graphics.drawString(font, lines.get(i), x + 4, y + 4 + (i - first) * 9, alpha | 0xEEEEEE, false);

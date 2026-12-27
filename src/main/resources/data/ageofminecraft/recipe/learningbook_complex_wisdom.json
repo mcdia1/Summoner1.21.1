@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofminecraft:learningbook_complex"
+    },
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "item": "minecraft:experience_bottle"
+    }
+  ],
+  "result": {
+    "id": "ageofminecraft:learningbook_complex_wisdom",
+    "count": 1
+  }
+}

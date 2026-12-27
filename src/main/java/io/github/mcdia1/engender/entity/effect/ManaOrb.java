@@ -1,6 +1,7 @@
 package io.github.mcdia1.engender.entity.effect;
 
 import io.github.mcdia1.engender.EngenderMod;
+import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.item.ManaCollector;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
 import net.minecraft.core.particles.ParticleTypes;
@@ -58,7 +59,7 @@ public final class ManaOrb extends Entity implements ManaCollector.Orb, ItemSupp
         Entity attacker = event.getSource().getEntity();
         if (!(victim.level() instanceof ServerLevel world) || attacker == null || victim.isAlliedTo(attacker)
                 || !world.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)
-                || world.getNearestPlayer(victim, 16) == null) return;
+                || !EngenderConfig.MANA.get() || world.getNearestPlayer(victim, EngenderConfig.MANA_RANGE.get()) == null) return;
         float health = victim.getMaxHealth();
         split(world, victim.getEyePosition(), (int)(victim instanceof AgeableMob ? health * .25F : health), false);
         if (health >= 100) split(world, victim.getEyePosition(), (int)(health * .1F), true);
@@ -79,6 +80,7 @@ public final class ManaOrb extends Entity implements ManaCollector.Orb, ItemSupp
 
     @Override public boolean isAttackable() { return false; }
     @Override public ItemStack getItem() { return new ItemStack(entropy() ? Items.FIRE_CHARGE : Items.HEART_OF_THE_SEA); }
+    public int amount() { return entityData.get(VALUE); }
     @Override public boolean entropy() { return entityData.get(ENTROPY); }
     @Override public void attract(Player player, ItemStack stack) {
         this.player = player;

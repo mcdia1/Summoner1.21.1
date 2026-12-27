@@ -3,6 +3,9 @@ package io.github.mcdia1.engender.entity.tier4;
 import io.github.mcdia1.engender.entity.base.FriendlyFuse;
 import io.github.mcdia1.engender.entity.tier3.EntitySpider;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -14,6 +17,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 public final class EntityCreeder extends EntitySpider {
+    private static final EntityDataAccessor<Boolean> IGNITED =
+            SynchedEntityData.defineId(EntityCreeder.class, EntityDataSerializers.BOOLEAN);
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(IGNITED, false);
+    }
+
     public EntityCreeder(EntityType<? extends EntityCreeder> type, Level level) {
         super(type, level);
         xpReward = 10;
@@ -37,7 +48,7 @@ public final class EntityCreeder extends EntitySpider {
         return true;
     }
 
-    private final FriendlyFuse fuse = new FriendlyFuse(this, true);
+    private final FriendlyFuse fuse = new FriendlyFuse(this, IGNITED, true);
     @Override public void thunderHit(ServerLevel level, LightningBolt bolt) { fuse.charge(); }
 
     @Override

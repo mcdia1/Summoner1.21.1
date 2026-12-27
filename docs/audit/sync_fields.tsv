@@ -1,0 +1,54 @@
+source	field	serializer	initial	reload
+entity/EntityPortal.java	TARGETS[0]	INT	-1	塔目标按本维度实体 ID 重选
+entity/EntityPortal.java	TARGETS[1]	INT	-1	塔目标按本维度实体 ID 重选
+entity/EntityPortal.java	TARGETS[2]	INT	-1	塔目标按本维度实体 ID 重选
+entity/EntityPortal.java	TARGETS[3]	INT	-1	塔目标按本维度实体 ID 重选
+entity/base/EntityFriendlyCreature.java	ANTI	BOOLEAN	false	Anti
+entity/base/EntityFriendlyCreature.java	BABY	BOOLEAN	false	Age 优先，缺失时 IsBaby
+entity/base/EntityFriendlyCreature.java	ENERGY	FLOAT	100F	Energy
+entity/base/EntityFriendlyCreature.java	GUARD	OPTIONAL_BLOCK_POS	Optional.empty()	GPX/GPY/GPZ + GuardDimension
+entity/base/EntityFriendlyCreature.java	HERO	BOOLEAN	false	Hero
+entity/base/EntityFriendlyCreature.java	ILLUSION	INT	0	IllusionTime
+entity/base/EntityFriendlyCreature.java	LAST_CHANCE	BOOLEAN	false	LastChance
+entity/base/EntityFriendlyCreature.java	MIRROR	INT	0	MirrorTime
+entity/base/EntityFriendlyCreature.java	MORPH_TIME	INT	0	MorphTime，快照留服务端
+entity/base/EntityFriendlyCreature.java	OWNER_ID	OPTIONAL_UUID	Optional.empty()	OwnerUUID
+entity/base/EntityFriendlyCreature.java	OWNER_UNRESOLVED	BOOLEAN	false	OwnerUUID 或 Owner 未解析保留
+entity/base/EntityFriendlyCreature.java	RESTING	BOOLEAN	false	SitResting
+entity/base/EntityFriendlyCreature.java	SPECIAL_TIMER	INT	0	SAT
+entity/base/EntityFriendlyCreature.java	TOTAL_EXP	FLOAT	0F	Level → TotalEXP
+entity/base/EntityFriendlyCreature.java	TRAINING_HEALTH	FLOAT	0F	FakeHealth
+entity/base/FriendlySpecies.java	ACTION	INT	0	按物种恢复或战斗时重算
+entity/base/FriendlySpecies.java	FOCUS	INT	-1	运行时 ID，重选
+entity/base/FriendlySpecies.java	VARIANT	INT	0	按物种读取，见 storage_status
+entity/cameos/darkness/EntityDarkProjectile.java	KIND	INT	0	Type
+entity/effect/EffectRay.java	TARGET	INT	-1	Target UUID → 本维度 ID
+entity/effect/FriendlyCloud.java	COLOR	INT	-1	Color
+entity/effect/FriendlyCloud.java	RADIUS	FLOAT	3F	Radius
+entity/effect/FriendlyCloud.java	STYLE	INT	0	Style / Particle
+entity/effect/FriendlyCloud.java	WAITING	BOOLEAN	false	Age < WaitTime
+entity/effect/ManaOrb.java	ENTROPY	BOOLEAN	false	Entropy
+entity/effect/ManaOrb.java	VALUE	INT	0	Value
+entity/tier1/EntityChicken.java	JOCKEY	BOOLEAN	false	IsChickenJockey
+entity/tier1/EntityPig.java	SADDLE	BOOLEAN	false	Saddle
+entity/tier1/EntitySheep.java	BEAM_TARGET	INT	-1	运行时 ID，重选
+entity/tier1/EntitySheep.java	FLEECE	BYTE	(byte) 0	Color + Sheared
+entity/tier2/EntityVillager.java	CAREER	INT	0	Career
+entity/tier3/EntityCreeper.java	IGNITED	BOOLEAN	false	ignited
+entity/tier3/EntitySpider.java	CLIMBING	BOOLEAN	false	碰撞重算
+entity/tier3/EntityZombie.java	CONVERTING	BOOLEAN	false	ConversionTime ≥ 0
+entity/tier3/EntityZombie.java	PROFESSION	INT	-1	IsVillager + VillagerProfession
+entity/tier4/EntityCreeder.java	IGNITED	BOOLEAN	false	ignited
+entity/tier4/EntityEnderman.java	CARRIED	OPTIONAL_BLOCK_STATE	Optional.empty()	CarriedState / carried + carriedData
+entity/tier4/EntityEnderman.java	OMNI	BOOLEAN	false	OmniDodge
+entity/tier4/EntityPigZombie.java	OLD_SKIN	BOOLEAN	false	OldPEPigman
+entity/tier4/EntityShulker.java	ANCHOR	OPTIONAL_BLOCK_POS	Optional.empty()	APX/APY/APZ
+entity/tier4/EntityShulker.java	FACE	DIRECTION	Direction.DOWN	AttachFace
+entity/tier5/EntityEnderDragon.java	CRYSTAL	BOOLEAN	false	CarryingCrystal
+entity/tier5/EntityEnderDragon.java	DRAGON_ID	INT	0	ID
+entity/tier5/EntityIllusioner.java	DISGUISE_TIME	INT	0	DiguiseTime
+entity/tier5/EntityWither.java	HOVER	INT	0	Hover
+entity/tier5/EntityWither.java	LEFT	INT	-1	左侧头目标，重选
+entity/tier5/EntityWither.java	RIGHT	INT	-1	右侧头目标，重选
+entity/tier5/EntityWither.java	SPAWNED_SKELETONS	BOOLEAN	false	SpawnSkeletons
+entity/tier6/StormPart.java	OPEN	BOOLEAN	false	临时子件，随本体重建

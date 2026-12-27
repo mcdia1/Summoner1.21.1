@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "no ",
+    "ob ",
+    " oo"
+  ],
+  "key": {
+    "n": {
+      "item": "minecraft:nether_star"
+    },
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "b": {
+      "item": "ageofminecraft:moralhorn"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:enderdragonshorn",
+    "count": 1
+  }
+}

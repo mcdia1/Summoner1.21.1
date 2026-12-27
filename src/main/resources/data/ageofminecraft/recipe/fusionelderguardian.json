@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "cpc",
+    "pep",
+    "cpc"
+  ],
+  "key": {
+    "c": {
+      "item": "minecraft:emerald_block"
+    },
+    "p": {
+      "item": "minecraft:sea_lantern"
+    },
+    "e": {
+      "item": "minecraft:sponge"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:fusionelderguardian",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+package io.github.mcdia1.engender.config;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+public final class EngenderConfig {
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue MESSAGES, MUSIC, BLEEDING;
+    public static final ModConfigSpec.BooleanValue MANA, NATURAL, HIT_SOUNDS, DRAGON_EGG, CHUNKS, HEROES;
+    public static final ModConfigSpec.DoubleValue MANA_RANGE, LEVEL_FACTOR;
+    public static final ModConfigSpec.IntValue MAX_LEVEL;
+
+    static {
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        MESSAGES = builder.define("general.useMessage", true);
+        MUSIC = builder.define("general.useMusic", true);
+        BLEEDING = builder.define("general.useBleeding", true);
+        MANA = builder.define("general.mana", true);
+        MANA_RANGE = builder.defineInRange("general.manaDistance", 16.0, 0, 1024);
+        DRAGON_EGG = builder.define("general.dragonEgg", true);
+        NATURAL = builder.define("mobs.naturalSpawns", false);
+        HIT_SOUNDS = builder.define("mobs.useHitSounds", true);
+        HEROES = builder.define("mobs.useHeros", true);
+        CHUNKS = builder.define("mobs.chunkLoading", true);
+        LEVEL_FACTOR = builder.defineInRange("mobs.levelFactor", 0.045, 0.000001, 100.0);
+        MAX_LEVEL = builder.defineInRange("mobs.maxLevel", 300, 2, 1000000);
+        SPEC = builder.build();
+    }
+
+    private EngenderConfig() {}
+}

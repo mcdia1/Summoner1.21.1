@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lel",
+    "qdq",
+    "lel"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:redstone_block"
+    },
+    "q": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "e": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "d": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:entropy_collector",
+      "rank": 0
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:entropy_collector",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 1
+      }
+    }
+  }
+}

@@ -16,10 +16,10 @@ import net.minecraft.world.level.block.Blocks;
 
 final class CommandWitherRenderer extends FriendlyRenderer<EntityCommandBlockWither, FriendlyWitherModel<EntityCommandBlockWither>> {
     private static final ResourceLocation MATTER = ResourceLocation.withDefaultNamespace("textures/block/obsidian.png");
-    private static final ResourceLocation BEAM = ResourceLocation.withDefaultNamespace("textures/entity/beacon_beam.png");
+    private static final ResourceLocation BEAM = FriendlyRenderer.skin("ageofminecraft:tractor_beam");
 
     CommandWitherRenderer(EntityRendererProvider.Context context) {
-        super(context, FriendlyLayers.COMMAND, FriendlyWitherModel::new, "wither/wither", 1);
+        super(context, FriendlyLayers.COMMAND, FriendlyWitherModel::new, "ageofminecraft:command_block_wither", 1);
         ModelPart details = context.bakeLayer(FriendlyLayers.MATTER);
         attach(new RenderLayer<>(this) {
             @Override public void render(PoseStack pose, MultiBufferSource buffers, int light, EntityCommandBlockWither mob,
@@ -98,8 +98,8 @@ final class CommandWitherRenderer extends FriendlyRenderer<EntityCommandBlockWit
     }
 
     @Override public ResourceLocation getTextureLocation(EntityCommandBlockWither mob) {
-        return mob.action() > 0 || mob.growth() >= 5000
-                ? ResourceLocation.withDefaultNamespace("textures/entity/wither/wither_invulnerable.png")
+        return mob.growth() >= 5000
+                ? FriendlyRenderer.skin("ageofminecraft:command_block_wither_cycloptic")
                 : super.getTextureLocation(mob);
     }
 }

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "ucu",
+    "aua"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "u": {
+      "item": "minecraft:soul_sand"
+    },
+    "c": {
+      "item": "minecraft:command_block"
+    },
+    "a": {
+      "item": "ageofminecraft:fusionwither"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:fusionwitherstorm",
+    "count": 1
+  }
+}

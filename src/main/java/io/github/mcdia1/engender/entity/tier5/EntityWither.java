@@ -40,12 +40,18 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 
 public final class EntityWither extends MultipartBoss {
+    private static final EntityDataAccessor<Integer> HOVER =
+            SynchedEntityData.defineId(EntityWither.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> SPAWNED_SKELETONS =
+            SynchedEntityData.defineId(EntityWither.class, EntityDataSerializers.BOOLEAN);
+
     private static final EntityDataAccessor<Integer> RIGHT = SynchedEntityData.defineId(EntityWither.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LEFT = SynchedEntityData.defineId(EntityWither.class, EntityDataSerializers.INT);
     private final int[] delay = new int[3], idle = new int[3];
-    private int hover;
+    public int hoverTicks() { return entityData.get(HOVER); }
     private double hoverX, hoverZ;
-    private boolean spawnedSkeletons, compact;
+    public boolean hasSpawnedSkeletons() { return entityData.get(SPAWNED_SKELETONS); }
+    private boolean compact;
 
     public EntityWither(EntityType<? extends EntityWither> type, Level world) {
         super(type, world, 500, 3, 1, 1, .75F, .75F, .75F, .75F, .4F, 1.6F,
@@ -61,6 +67,8 @@ public final class EntityWither extends MultipartBoss {
     @Override public boolean fireImmune() { return true; }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
+        builder.define(HOVER, 0);
+        builder.define(SPAWNED_SKELETONS, false);
         builder.define(RIGHT, -1);
         builder.define(LEFT, -1);
     }
@@ -210,13 +218,13 @@ public final class EntityWither extends MultipartBoss {
                     hit.hurt(damageSources().mobAttack(this), Float.MAX_VALUE);
             }
         }
-        if (armored() && !spawnedSkeletons && getFakeHealth() <= 0) {
+        if (armored() && !hasSpawnedSkeletons() && getFakeHealth() <= 0) {
             if (!onGround()) setDeltaMovement(0, -.7, 0);
             else summonGuard(world);
             return;
         }
         if (target == null) {
-            hover = 0;
+            entityData.set(HOVER, 0);
             if (armored() && random.nextInt(400) == 0) variant(220);
             return;
         }
@@ -237,18 +245,19 @@ public final class EntityWither extends MultipartBoss {
             flyTo(target.getEyePosition().add(0, ram ? 0 : 4, 0), ram ? 2.5 : .65, ram ? .6 : .2);
             if (ram && tickCount % 5 == 0) for (LivingEntity hit : enemies(5)) doHurtTarget(hit);
         } else {
-            if (--hover <= 0) {
-                hover = 120;
+            if (hoverTicks() > 0) entityData.set(HOVER, hoverTicks() - 1);
+            if (hoverTicks() <= 0) {
+                entityData.set(HOVER, 120);
                 hoverX = target.getX() + random.nextGaussian() * 10;
                 hoverZ = target.getZ() + random.nextGaussian() * 10;
             }
-            if (!centerFired && hover >= 60 && tickCount % 20 == 0) shoot(world, 0, target);
-            flyTo(hover > 40 ? new Vec3(hoverX, target.getEyeY() + 4, hoverZ) : target.getEyePosition(), .9, .25);
+            if (!centerFired && hoverTicks() >= 60 && tickCount % 20 == 0) shoot(world, 0, target);
+            flyTo(hoverTicks() > 40 ? new Vec3(hoverX, target.getEyeY() + 4, hoverZ) : target.getEyePosition(), .9, .25);
         }
     }
 
     private void summonGuard(ServerLevel world) {
-        spawnedSkeletons = true;
+        entityData.set(SPAWNED_SKELETONS, true);
         blast(isHero() ? 35 : 7, true);
         for (int i = 0; i < 4; i++) {
             var guard = FriendlyEntities.SKELETON.get().create(world);
@@ -289,7 +298,7 @@ public final class EntityWither extends MultipartBoss {
             Arrays.fill(delay, 0);
             Arrays.fill(idle, 0);
             action(0);
-            hover = 0;
+            entityData.set(HOVER, 0);
         }
     }
 
@@ -310,9 +319,9 @@ public final class EntityWither extends MultipartBoss {
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("SpawnSkeletons", spawnedSkeletons);
+        tag.putBoolean("SpawnSkeletons", hasSpawnedSkeletons());
         tag.putInt("Invul", variant());
-        tag.putInt("Hover", hover);
+        tag.putInt("Hover", hoverTicks());
         tag.putDouble("HoverX", hoverX);
         tag.putDouble("HoverZ", hoverZ);
         tag.putInt("Ram", action());
@@ -323,11 +332,12 @@ public final class EntityWither extends MultipartBoss {
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         clearHeads();
-        spawnedSkeletons = tag.getBoolean("SpawnSkeletons");
+        entityData.set(SPAWNED_SKELETONS, tag.getBoolean("SpawnSkeletons"));
         variant(Math.clamp(tag.getInt("Invul"), 0, 220));
-        hover = tag.contains("HoverX") ? Math.clamp(tag.getInt("Hover"), 0, 120) : 0;
-        hoverX = tag.getDouble("HoverX");
-        hoverZ = tag.getDouble("HoverZ");
+        entityData.set(HOVER, Math.clamp(tag.getInt("Hover"), 0, 120));
+        // Old saves had only the timer. Hold position until a fresh destination is chosen.
+        hoverX = tag.contains("HoverX") ? tag.getDouble("HoverX") : getX();
+        hoverZ = tag.contains("HoverZ") ? tag.getDouble("HoverZ") : getZ();
         action(Math.clamp(tag.getInt("Ram"), 0, 200));
         int[] times = tag.getIntArray("HeadDelay"), counts = tag.getIntArray("IdleHeads");
         for (int i = 0; i < 3; i++) {

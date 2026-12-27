@@ -1,12 +1,13 @@
 package io.github.mcdia1.engender.entity.base;
 
+import io.github.mcdia1.engender.compat.LegacyStacks;
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
 import io.github.mcdia1.engender.entity.tier5.EntityEvoker;
 import io.github.mcdia1.engender.registry.FriendlyEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -29,23 +30,38 @@ import javax.annotation.Nullable;
 
 public abstract class FriendlyMount extends FriendlySpecies implements PlayerRideableJumping {
     private float jumpPower;
-    // Golem and multipart boss forms carry one evoker snapshot across saves.
-    private CompoundTag origin;
-    private int morphTime;
 
-    protected final boolean isPolymorphed() { return origin != null; }
+    protected final boolean isPolymorphed() {
+        return morphOrigin() != null && (getType() == FriendlyEntities.IRON_GOLEM.get()
+                || getType() == FriendlyEntities.GIANT.get() || getType() == FriendlyEntities.WITHER.get()
+                || getType() == FriendlyEntities.DRAGON.get());
+    }
 
     public final void transformFrom(EntityEvoker caster) {
-        origin = caster.saveWithoutId(new CompoundTag());
-        morphTime = 2400;
+        setMorphOrigin(caster.saveWithoutId(new CompoundTag()));
+        setPolymorphTime(2400);
         copyFormTraits(caster);
     }
 
     private boolean restoreCaster(int cooldown) {
-        if (origin == null || !(level() instanceof ServerLevel world) || !isWild() && getOwnerUUID() == null) return false;
+        if (!(level() instanceof ServerLevel world) || !isPolymorphed() || !isWild() && getOwnerUUID() == null)
+            return false;
+        CompoundTag data = morphOrigin().copy();
+        // Legacy serializeNBT includes an id. Modern saveWithoutId does not.
+        if ((data.contains("id") && !"ageofminecraft:evokerhelpful".equalsIgnoreCase(data.getString("id")))
+                || data.contains("Passengers") || data.contains("PolymorpherData")
+                || !LegacyUuid.normalizeEntity(data) || !LegacyStacks.prepareEquipment(world.registryAccess(), data)) return false;
+        for (ServerLevel level : world.getServer().getAllLevels()) {
+            if (level.getEntity(data.getUUID("UUID")) != null) return false;
+        }
         EntityEvoker caster = FriendlyEntities.EVOKER.get().create(world);
         if (caster == null) return false;
-        caster.load(origin.copy());
+        try {
+            caster.load(data);
+        } catch (net.minecraft.ReportedException | IllegalArgumentException invalid) {
+            return false;
+        }
+        if (!caster.isAlive()) return false;
         caster.moveTo(position(), getYRot(), getXRot());
         caster.copyFormTraits(this);
         caster.setMorphDelay(cooldown);
@@ -60,29 +76,12 @@ public abstract class FriendlyMount extends FriendlySpecies implements PlayerRid
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        if (origin != null) {
-            tag.put("PolymorpherData", origin.copy());
-            tag.putInt("MorphTime", morphTime);
-        }
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        origin = (this instanceof FriendlyGolem || this instanceof MultipartBoss)
-                && tag.contains("PolymorpherData", Tag.TAG_COMPOUND) ? tag.getCompound("PolymorpherData").copy() : null;
-        morphTime = tag.getInt("MorphTime");
-    }
-
-    @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide() || !isAlive()) return;
-        if (origin != null && --morphTime <= 0) {
+        if (isPolymorphed() && getPolymorphTime() == 0) {
             if (restoreCaster(600)) return;
-            morphTime = 20;
+            setPolymorphTime(20);
         }
     }
 

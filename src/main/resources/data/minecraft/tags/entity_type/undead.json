@@ -3,6 +3,9 @@
   "values": [
     "ageofminecraft:witherbosshelpful",
     "ageofminecraft:witherbosscommandblockhelpful",
-    "ageofminecraft:witherstormbosshelpful"
+    "ageofminecraft:witherstormbosshelpful",
+    "ageofminecraft:skeletonhelpful",
+    "ageofminecraft:zombiehelpful",
+    "ageofminecraft:pigzombiehelpful"
   ]
 }

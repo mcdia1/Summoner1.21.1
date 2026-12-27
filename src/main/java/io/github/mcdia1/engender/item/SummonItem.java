@@ -10,6 +10,7 @@ import io.github.mcdia1.engender.entity.tier3.EntityZombie;
 import io.github.mcdia1.engender.entity.tier5.EntityEnderDragon;
 import io.github.mcdia1.engender.entity.tier5.EntityWither;
 import io.github.mcdia1.engender.entity.tier6.EntityCommandBlockWither;
+import io.github.mcdia1.engender.progression.FriendlyTrigger;
 import io.github.mcdia1.engender.registry.EngenderSounds;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -117,6 +119,11 @@ public final class SummonItem extends Item {
                 bolt.setVisualOnly(true);
                 bolt.moveTo(Vec3.atCenterOf(pos));
                 world.addFreshEntity(bolt);
+            }
+        }
+        if (player instanceof ServerPlayer summoner) {
+            for (Mob member : added) {
+                if (member instanceof EntityFriendlyCreature friendly) FriendlyTrigger.summoned(summoner, friendly);
             }
         }
         context.getItemInHand().consume(1, player);

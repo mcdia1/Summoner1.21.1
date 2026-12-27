@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  o",
+    " x ",
+    "x  "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:stick"
+    },
+    "o": {
+      "item": "minecraft:torch"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:convertingstaff",
+    "count": 1
+  }
+}

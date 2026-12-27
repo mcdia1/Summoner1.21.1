@@ -1,0 +1,502 @@
+source	line	type	operation	keyOrField	modern	status	evidence
+blocks/TileEntityBeaconSPC.java	289	TileEntityBeaconSPC	getInteger	Primary	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+blocks/TileEntityBeaconSPC.java	290	TileEntityBeaconSPC	getInteger	Secondary	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+blocks/TileEntityBeaconSPC.java	291	TileEntityBeaconSPC	getInteger	Levels	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+blocks/TileEntityBeaconSPC.java	297	TileEntityBeaconSPC	setInteger	Primary	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+blocks/TileEntityBeaconSPC.java	298	TileEntityBeaconSPC	setInteger	Secondary	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+blocks/TileEntityBeaconSPC.java	299	TileEntityBeaconSPC	setInteger	Levels	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+blocks/TileEntityMonsterSpawnerSPC.java	127	TileEntityMonsterSpawnerSPC	getTagList	Items	FusionBlockEntity LegacyStacks	PARTIAL	完整校验 Slot、Count、Damage 与现代栈，未知列表保留，暂停菜单与加工
+blocks/TileEntityMonsterSpawnerSPC.java	130	TileEntityMonsterSpawnerSPC	getShort	CookTime	FusionBlockEntity	IMPLEMENTED	同名键存在读取与回写，见 FusionBlockEntity
+blocks/TileEntityMonsterSpawnerSPC.java	131	TileEntityMonsterSpawnerSPC	getShort	CookTimeTotal	FusionBlockEntity	IMPLEMENTED	同名键存在读取与回写，见 FusionBlockEntity
+blocks/TileEntityMonsterSpawnerSPC.java	132	TileEntityMonsterSpawnerSPC	getShort	Mana	FusionBlockEntity	PARTIAL	旧 setShort 仅余低 16 位，按无符号读取，丢失高位 BLOCKED。新 int 拆两路菜单值
+blocks/TileEntityMonsterSpawnerSPC.java	133	TileEntityMonsterSpawnerSPC	getShort	Entropy	FusionBlockEntity	IMPLEMENTED	同名键存在读取与回写，见 FusionBlockEntity
+blocks/TileEntityMonsterSpawnerSPC.java	135	TileEntityMonsterSpawnerSPC	hasKey	CustomName	FusionBlockEntity	IMPLEMENTED	旧 short 计数格式按纯文本，现代 Component JSON
+blocks/TileEntityMonsterSpawnerSPC.java	136	TileEntityMonsterSpawnerSPC	getString	CustomName	FusionBlockEntity	IMPLEMENTED	旧 short 计数格式按纯文本，现代 Component JSON
+blocks/TileEntityMonsterSpawnerSPC.java	141	TileEntityMonsterSpawnerSPC	setShort	CookTime	FusionBlockEntity	IMPLEMENTED	同名键存在读取与回写，见 FusionBlockEntity
+blocks/TileEntityMonsterSpawnerSPC.java	142	TileEntityMonsterSpawnerSPC	setShort	CookTimeTotal	FusionBlockEntity	IMPLEMENTED	同名键存在读取与回写，见 FusionBlockEntity
+blocks/TileEntityMonsterSpawnerSPC.java	143	TileEntityMonsterSpawnerSPC	setShort	Mana	FusionBlockEntity	PARTIAL	旧 setShort 仅余低 16 位，按无符号读取，丢失高位 BLOCKED。新 int 拆两路菜单值
+blocks/TileEntityMonsterSpawnerSPC.java	144	TileEntityMonsterSpawnerSPC	setShort	Entropy	FusionBlockEntity	IMPLEMENTED	同名键存在读取与回写，见 FusionBlockEntity
+blocks/TileEntityMonsterSpawnerSPC.java	147	TileEntityMonsterSpawnerSPC	setString	CustomName	FusionBlockEntity	IMPLEMENTED	旧 short 计数格式按纯文本，现代 Component JSON
+entity/EntityAbstractIllagers.java	13	EntityAbstractIllagers	createKey	AGGRESSIVE	FriendlySpellcaster	PARTIAL	目标 / 攻击姿态
+entity/EntityFriendlyCreature.java	162	EntityFriendlyCreature	createKey	ARMS_RAISED	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	PARTIAL	同步 → Mob 攻击姿势
+entity/EntityFriendlyCreature.java	163	EntityFriendlyCreature	createKey	IS_CHILD	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → BABY
+entity/EntityFriendlyCreature.java	164	EntityFriendlyCreature	createKey	HERO	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → HERO
+entity/EntityFriendlyCreature.java	165	EntityFriendlyCreature	createKey	REBIRTH	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → LAST_CHANCE · LastChance，仅服务端授予或消耗
+entity/EntityFriendlyCreature.java	166	EntityFriendlyCreature	createKey	ANTIMOB	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → ANTI · Anti，僵尸与骷髅日晒豁免
+entity/EntityFriendlyCreature.java	167	EntityFriendlyCreature	createKey	SITRESTING	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → RESTING · SitResting，导航暂停，受击或接令解除
+entity/EntityFriendlyCreature.java	168	EntityFriendlyCreature	createKey	OWNER_UNIQUE_ID	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	OwnerData + LegacyUuid，UUID 数组、字符串、双 long 与旧名。未解析保留并同步占用标志
+entity/EntityFriendlyCreature.java	173	EntityFriendlyCreature	createKey	HEROSPECIALATTACKTIMER	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → SPECIAL_TIMER
+entity/EntityFriendlyCreature.java	188	EntityFriendlyCreature	createKey	AGE	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	PARTIAL	Age 服务端递增，客户端同步 BABY 边界，未逐 tick 发送年龄数值
+entity/EntityFriendlyCreature.java	189	EntityFriendlyCreature	createKey	TOTALEXP	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → TOTAL_EXP
+entity/EntityFriendlyCreature.java	190	EntityFriendlyCreature	createKey	ENERGY	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → ENERGY
+entity/EntityFriendlyCreature.java	191	EntityFriendlyCreature	createKey	GUARD_BLOCK_POS	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → GUARD
+entity/EntityFriendlyCreature.java	192	EntityFriendlyCreature	createKey	BOOK_ID	EntityFriendlyCreature LearningBook LegacyStacks	PARTIAL	主手装备同步书种与损耗，冲突时只在服务端保存旧值，不发独立旧索引
+entity/EntityFriendlyCreature.java	193	EntityFriendlyCreature	createKey	BOOK_DURABILITY	EntityFriendlyCreature LearningBook LegacyStacks	PARTIAL	主手装备同步书种与损耗，冲突时只在服务端保存旧值，不发独立旧索引
+entity/EntityFriendlyCreature.java	194	EntityFriendlyCreature	createKey	FAKE_HEALTH	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → TRAINING_HEALTH
+entity/EntityFriendlyCreature.java	195	EntityFriendlyCreature	createKey	GHOST_TIME	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → MIRROR
+entity/EntityFriendlyCreature.java	196	EntityFriendlyCreature	createKey	ILLUSION_FORM_TIME	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同步 → ILLUSION
+entity/EntityFriendlyCreature.java	197	EntityFriendlyCreature	createKey	POLYMORPH_TIME	EntityFriendlyCreature FriendlyMount EntityEvoker LegacyUuid	IMPLEMENTED	四种形态复用服务端唤魔者快照，MORPH_TIME 同步。未知载荷按原值保留
+entity/EntityFriendlyCreature.java	351	EntityFriendlyCreature	hasKey	PolymorpherData	EntityFriendlyCreature FriendlyMount EntityEvoker LegacyUuid	IMPLEMENTED	四种形态复用服务端唤魔者快照，MORPH_TIME 同步。未知载荷按原值保留
+entity/EntityFriendlyCreature.java	352	EntityFriendlyCreature	getCompoundTag	PolymorpherData	EntityFriendlyCreature FriendlyMount EntityEvoker LegacyUuid	IMPLEMENTED	四种形态复用服务端唤魔者快照，MORPH_TIME 同步。未知载荷按原值保留
+entity/EntityFriendlyCreature.java	353	EntityFriendlyCreature	hasKey	LifeTicks	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	354	EntityFriendlyCreature	getInteger	LifeTicks	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	355	EntityFriendlyCreature	hasKey	FakeHealth	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	356	EntityFriendlyCreature	getFloat	FakeHealth	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	357	EntityFriendlyCreature	hasKey	CurrentBook	EntityFriendlyCreature LegacyStacks LearningBook	IMPLEMENTED	固定 58 项索引与 CurrentBook，耐久转主手装备同步，冲突原键保留，0 无物品时不推断
+entity/EntityFriendlyCreature.java	359	EntityFriendlyCreature	getTagList	CurrentBook	EntityFriendlyCreature LegacyStacks LearningBook	IMPLEMENTED	固定 58 项索引与 CurrentBook，耐久转主手装备同步，冲突原键保留，0 无物品时不推断
+entity/EntityFriendlyCreature.java	363	EntityFriendlyCreature	hasKey	Level	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyProgress 读旧索引，规范化写 TotalEXP 并移除 Level
+entity/EntityFriendlyCreature.java	364	EntityFriendlyCreature	getInteger	Level	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyProgress 读旧索引，规范化写 TotalEXP 并移除 Level
+entity/EntityFriendlyCreature.java	366	EntityFriendlyCreature	getFloat	TotalEXP	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature / FriendlyProgress
+entity/EntityFriendlyCreature.java	368	EntityFriendlyCreature	getDouble	VGR	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	368	EntityFriendlyCreature	hasKey	VGR	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	369	EntityFriendlyCreature	getDouble	STR	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	369	EntityFriendlyCreature	hasKey	STR	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	370	EntityFriendlyCreature	getDouble	STA	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	370	EntityFriendlyCreature	hasKey	STA	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	371	EntityFriendlyCreature	getDouble	INT	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	371	EntityFriendlyCreature	hasKey	INT	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	372	EntityFriendlyCreature	getDouble	DEX	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	372	EntityFriendlyCreature	hasKey	DEX	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	373	EntityFriendlyCreature	getDouble	AGI	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	373	EntityFriendlyCreature	hasKey	AGI	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	374	EntityFriendlyCreature	getDouble	FIT	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	374	EntityFriendlyCreature	hasKey	FIT	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	376	EntityFriendlyCreature	getBoolean	IsBaby	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	379	EntityFriendlyCreature	hasKey	OwnerUUID	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	OwnerData + LegacyUuid，UUID 数组、字符串、双 long 与旧名。未解析保留并同步占用标志
+entity/EntityFriendlyCreature.java	380	EntityFriendlyCreature	getString	OwnerUUID	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	OwnerData + LegacyUuid，UUID 数组、字符串、双 long 与旧名。未解析保留并同步占用标志
+entity/EntityFriendlyCreature.java	383	EntityFriendlyCreature	getString	Owner	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	OwnerData + LegacyUuid，UUID 数组、字符串、双 long 与旧名。未解析保留并同步占用标志
+entity/EntityFriendlyCreature.java	394	EntityFriendlyCreature	getBoolean	LastChance	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	读写与追踪共用 LAST_CHANCE
+entity/EntityFriendlyCreature.java	395	EntityFriendlyCreature	getBoolean	Hero	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	396	EntityFriendlyCreature	getBoolean	Anti	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	读写与追踪共用 ANTI
+entity/EntityFriendlyCreature.java	397	EntityFriendlyCreature	getBoolean	SitResting	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	读写与追踪共用 RESTING
+entity/EntityFriendlyCreature.java	398	EntityFriendlyCreature	getInteger	SAT	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	399	EntityFriendlyCreature	getInteger	Age	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	400	EntityFriendlyCreature	getInteger	BookID	EntityFriendlyCreature LegacyStacks LearningBook	IMPLEMENTED	固定 58 项索引与 CurrentBook，耐久转主手装备同步，冲突原键保留，0 无物品时不推断
+entity/EntityFriendlyCreature.java	401	EntityFriendlyCreature	getInteger	BookDurability	EntityFriendlyCreature LegacyStacks LearningBook	IMPLEMENTED	固定 58 项索引与 CurrentBook，耐久转主手装备同步，冲突原键保留，0 无物品时不推断
+entity/EntityFriendlyCreature.java	402	EntityFriendlyCreature	hasKey	Energy	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	403	EntityFriendlyCreature	getFloat	Energy	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	405	EntityFriendlyCreature	getInteger	MirrorTime	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	406	EntityFriendlyCreature	getInteger	IllusionTime	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	407	EntityFriendlyCreature	getInteger	MorphTime	EntityFriendlyCreature FriendlyMount EntityEvoker LegacyUuid	IMPLEMENTED	四种形态复用服务端唤魔者快照，MORPH_TIME 同步。未知载荷按原值保留
+entity/EntityFriendlyCreature.java	410	EntityFriendlyCreature	hasKey	GPX	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	412	EntityFriendlyCreature	getInteger	GPX	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	413	EntityFriendlyCreature	getInteger	GPY	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	414	EntityFriendlyCreature	getInteger	GPZ	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	430	EntityFriendlyCreature	setTag	PolymorpherData	EntityFriendlyCreature FriendlyMount EntityEvoker LegacyUuid	IMPLEMENTED	四种形态复用服务端唤魔者快照，MORPH_TIME 同步。未知载荷按原值保留
+entity/EntityFriendlyCreature.java	435	EntityFriendlyCreature	setInteger	LifeTicks	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	442	EntityFriendlyCreature	setTag	CurrentBook	EntityFriendlyCreature LegacyStacks LearningBook	IMPLEMENTED	固定 58 项索引与 CurrentBook，耐久转主手装备同步，冲突原键保留，0 无物品时不推断
+entity/EntityFriendlyCreature.java	443	EntityFriendlyCreature	setFloat	FakeHealth	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	444	EntityFriendlyCreature	setDouble	VGR	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	445	EntityFriendlyCreature	setDouble	STR	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	446	EntityFriendlyCreature	setDouble	STA	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	447	EntityFriendlyCreature	setDouble	INT	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	448	EntityFriendlyCreature	setDouble	DEX	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	449	EntityFriendlyCreature	setDouble	AGI	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	450	EntityFriendlyCreature	setDouble	FIT	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	FriendlyStat 对应同名属性修正，基值另存
+entity/EntityFriendlyCreature.java	453	EntityFriendlyCreature	setString	OwnerUUID	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	OwnerData + LegacyUuid，UUID 数组、字符串、双 long 与旧名。未解析保留并同步占用标志
+entity/EntityFriendlyCreature.java	455	EntityFriendlyCreature	setString	OwnerUUID	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	OwnerData + LegacyUuid，UUID 数组、字符串、双 long 与旧名。未解析保留并同步占用标志
+entity/EntityFriendlyCreature.java	457	EntityFriendlyCreature	setBoolean	IsBaby	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	458	EntityFriendlyCreature	setBoolean	Hero	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	459	EntityFriendlyCreature	setBoolean	LastChance	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	读写与追踪共用 LAST_CHANCE
+entity/EntityFriendlyCreature.java	460	EntityFriendlyCreature	setBoolean	Anti	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	读写与追踪共用 ANTI
+entity/EntityFriendlyCreature.java	461	EntityFriendlyCreature	setBoolean	SitResting	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	读写与追踪共用 RESTING
+entity/EntityFriendlyCreature.java	462	EntityFriendlyCreature	setInteger	SAT	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	463	EntityFriendlyCreature	setFloat	TotalEXP	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature / FriendlyProgress
+entity/EntityFriendlyCreature.java	464	EntityFriendlyCreature	setInteger	Age	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	465	EntityFriendlyCreature	setInteger	BookID	EntityFriendlyCreature LegacyStacks LearningBook	IMPLEMENTED	固定 58 项索引与 CurrentBook，耐久转主手装备同步，冲突原键保留，0 无物品时不推断
+entity/EntityFriendlyCreature.java	466	EntityFriendlyCreature	setInteger	BookDurability	EntityFriendlyCreature LegacyStacks LearningBook	IMPLEMENTED	固定 58 项索引与 CurrentBook，耐久转主手装备同步，冲突原键保留，0 无物品时不推断
+entity/EntityFriendlyCreature.java	467	EntityFriendlyCreature	setFloat	Energy	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	468	EntityFriendlyCreature	setInteger	MirrorTime	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	469	EntityFriendlyCreature	setInteger	IllusionTime	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	470	EntityFriendlyCreature	setInteger	MorphTime	EntityFriendlyCreature FriendlyMount EntityEvoker LegacyUuid	IMPLEMENTED	四种形态复用服务端唤魔者快照，MORPH_TIME 同步。未知载荷按原值保留
+entity/EntityFriendlyCreature.java	474	EntityFriendlyCreature	setInteger	GPX	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	475	EntityFriendlyCreature	setInteger	GPY	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	476	EntityFriendlyCreature	setInteger	GPZ	EntityFriendlyCreature OwnerData FriendlyProgress FriendlyStat	IMPLEMENTED	同名键存在读取与回写，见 EntityFriendlyCreature
+entity/EntityFriendlyCreature.java	1469	EntityFriendlyCreature	setString	id	—	EXCLUDED	1469 位于 setEntityOnShoulder，唯一调用方 EntityAILandOnOwnerPlayersShoulder 在 5972042 未实例化
+entity/EntityItemCarrier.java	33	EntityItemCarrier	hasKey	Entity	CarrierItem LegacyUuid LegacyStacks	IMPLEMENTED	ItemEntity 更新与破坏钩子，永久寿命。销毁时恢复，失败尝试保留载体，拾取和卸载不触发
+entity/EntityItemCarrier.java	35	EntityItemCarrier	getCompoundTag	Entity	CarrierItem LegacyUuid LegacyStacks	IMPLEMENTED	ItemEntity 更新与破坏钩子，永久寿命。销毁时恢复，失败尝试保留载体，拾取和卸载不触发
+entity/EntityItemCarrier.java	39	EntityItemCarrier	getCompoundTag	Entity	CarrierItem LegacyUuid LegacyStacks	IMPLEMENTED	ItemEntity 更新与破坏钩子，永久寿命。销毁时恢复，失败尝试保留载体，拾取和卸载不触发
+entity/EntityItemCarrier.java	51	EntityItemCarrier	removeTag	Entity	CarrierItem LegacyUuid LegacyStacks	IMPLEMENTED	ItemEntity 更新与破坏钩子，永久寿命。销毁时恢复，失败尝试保留载体，拾取和卸载不触发
+entity/EntityItemCarrier.java	52	EntityItemCarrier	removeTag	EntityName	CarrierItem LegacyUuid LegacyStacks	IMPLEMENTED	ItemEntity 更新与破坏钩子，永久寿命。销毁时恢复，失败尝试保留载体，拾取和卸载不触发
+entity/EntityManaOrb.java	34	EntityManaOrb	createKey	amount	ManaOrb	IMPLEMENTED	同步 → VALUE · Value，ManaOrbRenderer 读取客户端数值
+entity/EntityManaOrb.java	35	EntityManaOrb	createKey	entropy	ManaOrb	IMPLEMENTED	同步 → ENTROPY · Entropy，ManaOrbRenderer 选择图集区域
+entity/EntityManaOrb.java	229	EntityManaOrb	setShort	Age	ManaOrb	IMPLEMENTED	同名键存在读取与回写，见 ManaOrb
+entity/EntityManaOrb.java	230	EntityManaOrb	setInteger	Value	ManaOrb	IMPLEMENTED	同名键存在读取与回写，见 ManaOrb
+entity/EntityManaOrb.java	231	EntityManaOrb	setBoolean	Entropy	ManaOrb	IMPLEMENTED	同名键存在读取与回写，见 ManaOrb
+entity/EntityManaOrb.java	239	EntityManaOrb	getShort	Age	ManaOrb	IMPLEMENTED	同名键存在读取与回写，见 ManaOrb
+entity/EntityManaOrb.java	240	EntityManaOrb	getInteger	Value	ManaOrb	IMPLEMENTED	同名键存在读取与回写，见 ManaOrb
+entity/EntityManaOrb.java	241	EntityManaOrb	getBoolean	Entropy	ManaOrb	IMPLEMENTED	同名键存在读取与回写，见 ManaOrb
+entity/EntityPortal.java	78	EntityPortal	createKey	TOWER1_TARGET	EntityPortal	IMPLEMENTED	同步 → TARGETS[0] · 仅运行期，刷新和重载时重选
+entity/EntityPortal.java	79	EntityPortal	createKey	TOWER2_TARGET	EntityPortal	IMPLEMENTED	同步 → TARGETS[1] · 仅运行期，刷新和重载时重选
+entity/EntityPortal.java	80	EntityPortal	createKey	TOWER3_TARGET	EntityPortal	IMPLEMENTED	同步 → TARGETS[2] · 仅运行期，刷新和重载时重选
+entity/EntityPortal.java	81	EntityPortal	createKey	TOWER4_TARGET	EntityPortal	IMPLEMENTED	同步 → TARGETS[3] · 仅运行期，刷新和重载时重选
+entity/EntityPortal.java	83	EntityPortal	createKey	METADATA	EntityPortal	IMPLEMENTED	同步 → variant
+entity/EntityPortal.java	169	EntityPortal	setInteger	MetaData	EntityPortal	IMPLEMENTED	同名键存在读取与回写，见 EntityPortal
+entity/EntityPortal.java	175	EntityPortal	getInteger	MetaData	EntityPortal	IMPLEMENTED	同名键存在读取与回写，见 EntityPortal
+entity/EntitySpellcasterIllager.java	21	EntitySpellcasterIllager	createKey	SPELL	FriendlySpellcaster	IMPLEMENTED	同步 → action / 施法序号
+entity/EntitySpellcasterIllager.java	76	EntitySpellcasterIllager	getInteger	SpellTicks	FriendlySpellcaster	IMPLEMENTED	同名键存在读取与回写，见 FriendlySpellcaster
+entity/EntitySpellcasterIllager.java	85	EntitySpellcasterIllager	setInteger	SpellTicks	FriendlySpellcaster	IMPLEMENTED	同名键存在读取与回写，见 FriendlySpellcaster
+entity/cameos/Darkness/EntityDarkProjectile.java	29	EntityDarkProjectile	createKey	TYPE	EntityDarkProjectile	IMPLEMENTED	同步 → KIND
+entity/cameos/Darkness/EntityDarkProjectile.java	86	EntityDarkProjectile	getInteger	Type	EntityDarkProjectile	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkProjectile
+entity/cameos/Darkness/EntityDarkProjectile.java	87	EntityDarkProjectile	getBoolean	Chase	EntityDarkProjectile	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkProjectile
+entity/cameos/Darkness/EntityDarkProjectile.java	98	EntityDarkProjectile	setInteger	Type	EntityDarkProjectile	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkProjectile
+entity/cameos/Darkness/EntityDarkProjectile.java	99	EntityDarkProjectile	setBoolean	Chase	EntityDarkProjectile	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkProjectile
+entity/cameos/Darkness/EntityDarkness.java	69	EntityDarkness	createKey	PHASE	EntityDarkness	IMPLEMENTED	同步 → variant
+entity/cameos/Darkness/EntityDarkness.java	70	EntityDarkness	createKey	MOVESET	EntityDarkness	IMPLEMENTED	同步 → action
+entity/cameos/Darkness/EntityDarkness.java	149	EntityDarkness	setFloat	dragonHealth	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/Darkness/EntityDarkness.java	150	EntityDarkness	setInteger	dragonPhase	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/Darkness/EntityDarkness.java	151	EntityDarkness	setInteger	dragonMove	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/Darkness/EntityDarkness.java	158	EntityDarkness	hasKey	dragonHealth	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/Darkness/EntityDarkness.java	159	EntityDarkness	getFloat	dragonHealth	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/Darkness/EntityDarkness.java	160	EntityDarkness	hasKey	dragonPhase	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/Darkness/EntityDarkness.java	161	EntityDarkness	getInteger	dragonPhase	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/Darkness/EntityDarkness.java	162	EntityDarkness	hasKey	dragonMove	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/Darkness/EntityDarkness.java	163	EntityDarkness	getInteger	dragonMove	EntityDarkness	IMPLEMENTED	同名键存在读取与回写，见 EntityDarkness
+entity/cameos/EntitySans.java	25	EntitySans	createKey	DODGES	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	26	EntitySans	createKey	BADTIME	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	27	EntitySans	createKey	TIRED	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	28	EntitySans	createKey	SOULTHROW	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	29	EntitySans	createKey	FLASHINGEYE	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	30	EntitySans	createKey	SERIOUS	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	87	EntitySans	getInteger	Dodges	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	88	EntitySans	getBoolean	YourGonnaHaveABadTime	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	89	EntitySans	getBoolean	Zzzzz	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	90	EntitySans	getBoolean	SoulThrow	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	91	EntitySans	getBoolean	FlashingEye	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	92	EntitySans	getBoolean	Serious	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	97	EntitySans	setInteger	Dodges	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	98	EntitySans	setBoolean	YourGonnaHaveABadTime	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	99	EntitySans	setBoolean	Zzzzz	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	100	EntitySans	setBoolean	SoulThrow	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	101	EntitySans	setBoolean	FlashingEye	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/cameos/EntitySans.java	102	EntitySans	setBoolean	Serious	—	EXCLUDED	固定 EEntity / EBlock 未注册，不导入孤立对象
+entity/tier1/EntityBat.java	39	EntityBat	createKey	HANGING	EntityBat	IMPLEMENTED	同步 → variant
+entity/tier1/EntityBat.java	352	EntityBat	getByte	BatFlags	EntityBat	IMPLEMENTED	同名键存在读取与回写，见 EntityBat
+entity/tier1/EntityBat.java	357	EntityBat	setByte	BatFlags	EntityBat	IMPLEMENTED	同名键存在读取与回写，见 EntityBat
+entity/tier1/EntityChicken.java	194	EntityChicken	getBoolean	IsChickenJockey	EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityChicken
+entity/tier1/EntityChicken.java	195	EntityChicken	hasKey	EggLayTime	EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityChicken
+entity/tier1/EntityChicken.java	197	EntityChicken	getInteger	EggLayTime	EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityChicken
+entity/tier1/EntityChicken.java	207	EntityChicken	setBoolean	IsChickenJockey	EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityChicken
+entity/tier1/EntityChicken.java	208	EntityChicken	setInteger	EggLayTime	EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityChicken
+entity/tier1/EntityParrot.java	79	EntityParrot	createKey	VARIANT	EntityParrot	IMPLEMENTED	同步 → variant
+entity/tier1/EntityParrot.java	346	EntityParrot	setInteger	Variant	EntityParrot	IMPLEMENTED	同名键存在读取与回写，见 EntityParrot
+entity/tier1/EntityParrot.java	355	EntityParrot	getInteger	Variant	EntityParrot	IMPLEMENTED	同名键存在读取与回写，见 EntityParrot
+entity/tier1/EntityPig.java	49	EntityPig	createKey	SADDLED	EntityPig	IMPLEMENTED	同步 → SADDLE
+entity/tier1/EntityPig.java	147	EntityPig	setBoolean	Saddle	EntityPig	IMPLEMENTED	同名键存在读取与回写，见 EntityPig
+entity/tier1/EntityPig.java	152	EntityPig	getBoolean	Saddle	EntityPig	IMPLEMENTED	同名键存在读取与回写，见 EntityPig
+entity/tier1/EntityRabbit.java	52	EntityRabbit	createKey	RABBIT_TYPE	EntityRabbit	IMPLEMENTED	同步 → variant
+entity/tier1/EntityRabbit.java	263	EntityRabbit	setInteger	RabbitType	EntityRabbit	IMPLEMENTED	同名键存在读取与回写，见 EntityRabbit
+entity/tier1/EntityRabbit.java	264	EntityRabbit	setInteger	MoreCarrotTicks	EntityRabbit	IMPLEMENTED	同名键存在读取与回写，见 EntityRabbit
+entity/tier1/EntityRabbit.java	269	EntityRabbit	getInteger	RabbitType	EntityRabbit	IMPLEMENTED	同名键存在读取与回写，见 EntityRabbit
+entity/tier1/EntityRabbit.java	270	EntityRabbit	getInteger	MoreCarrotTicks	EntityRabbit	IMPLEMENTED	同名键存在读取与回写，见 EntityRabbit
+entity/tier1/EntitySheep.java	58	EntitySheep	createKey	DYE_COLOR	EntitySheep	IMPLEMENTED	同步 → FLEECE
+entity/tier1/EntitySheep.java	390	EntitySheep	setBoolean	Sheared	EntitySheep	IMPLEMENTED	同名键存在读取与回写，见 EntitySheep
+entity/tier1/EntitySheep.java	391	EntitySheep	setByte	Color	EntitySheep	IMPLEMENTED	同名键存在读取与回写，见 EntitySheep
+entity/tier1/EntitySheep.java	396	EntitySheep	getBoolean	Sheared	EntitySheep	IMPLEMENTED	同名键存在读取与回写，见 EntitySheep
+entity/tier1/EntitySheep.java	397	EntitySheep	getByte	Color	EntitySheep	IMPLEMENTED	同名键存在读取与回写，见 EntitySheep
+entity/tier2/EntityLlama.java	45	EntityLlama	createKey	DATA_COLOR_ID	EntityLlama	PARTIAL	装饰颜色未见独立同步
+entity/tier2/EntityLlama.java	46	EntityLlama	createKey	DATA_VARIANT_ID	EntityLlama	IMPLEMENTED	同步 → variant
+entity/tier2/EntityLlama.java	76	EntityLlama	setInteger	Variant	EntityLlama	IMPLEMENTED	同名键存在读取与回写，见 EntityLlama
+entity/tier2/EntityLlama.java	85	EntityLlama	getInteger	Variant	EntityLlama	IMPLEMENTED	同名键存在读取与回写，见 EntityLlama
+entity/tier2/EntityLlamaSpitOther.java	97	EntityLlamaSpitOther	hasKey	Owner	LlamaSpit	BLOCKED	现代生成路径由原版实体承接，缺少旧实体在世界加载层转换为原版 ID 的可靠入口
+entity/tier2/EntityLlamaSpitOther.java	99	EntityLlamaSpitOther	getCompoundTag	Owner	LlamaSpit	BLOCKED	现代生成路径由原版实体承接，缺少旧实体在世界加载层转换为原版 ID 的可靠入口
+entity/tier2/EntityLlamaSpitOther.java	113	EntityLlamaSpitOther	setUniqueId	OwnerUUID	LlamaSpit	BLOCKED	现代生成路径由原版实体承接，缺少旧实体在世界加载层转换为原版 ID 的可靠入口
+entity/tier2/EntityLlamaSpitOther.java	114	EntityLlamaSpitOther	setTag	Owner	LlamaSpit	BLOCKED	现代生成路径由原版实体承接，缺少旧实体在世界加载层转换为原版 ID 的可靠入口
+entity/tier2/EntitySnowman.java	48	EntitySnowman	createKey	PUMPKIN_EQUIPPED	EntitySnowman	IMPLEMENTED	同步 → variant · 旧 0x10 是已剪南瓜，1 对应剪后射击散布 45
+entity/tier2/EntityVillager.java	81	EntityVillager	createKey	PROFESSION	EntityVillager	IMPLEMENTED	同步 → variant
+entity/tier2/EntityVillager.java	82	EntityVillager	createKey	CAREER	EntityVillager	IMPLEMENTED	同步 → CAREER · Career，交易菜单另发等级
+entity/tier2/EntityVillager.java	289	EntityVillager	setInteger	Profession	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	290	EntityVillager	setInteger	Riches	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	291	EntityVillager	setInteger	Career	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	292	EntityVillager	setInteger	CareerLevel	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	293	EntityVillager	setBoolean	Willing	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	296	EntityVillager	setTag	Offers	EntityVillager LegacyStacks LegacyOffers	PARTIAL	现代格式和旧 Count 栈分流，原版农作物及固定商品、交易次数、单附魔书整组导入，异常原样回写
+entity/tier2/EntityVillager.java	311	EntityVillager	setTag	Inventory	EntityVillager LegacyStacks LegacyOffers	PARTIAL	现代格式和旧 Count 栈分流，原版农作物及固定商品、交易次数、单附魔书整组导入，异常原样回写
+entity/tier2/EntityVillager.java	316	EntityVillager	getInteger	Profession	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	317	EntityVillager	getInteger	Riches	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	318	EntityVillager	getInteger	Career	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	319	EntityVillager	getInteger	CareerLevel	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	320	EntityVillager	getBoolean	Willing	EntityVillager	IMPLEMENTED	同名键存在读取与回写，见 EntityVillager
+entity/tier2/EntityVillager.java	321	EntityVillager	hasKey	Offers	EntityVillager LegacyStacks LegacyOffers	PARTIAL	现代格式和旧 Count 栈分流，原版农作物及固定商品、交易次数、单附魔书整组导入，异常原样回写
+entity/tier2/EntityVillager.java	323	EntityVillager	getCompoundTag	Offers	EntityVillager LegacyStacks LegacyOffers	PARTIAL	现代格式和旧 Count 栈分流，原版农作物及固定商品、交易次数、单附魔书整组导入，异常原样回写
+entity/tier2/EntityVillager.java	327	EntityVillager	getTagList	Inventory	EntityVillager LegacyStacks LegacyOffers	PARTIAL	现代格式和旧 Count 栈分流，原版农作物及固定商品、交易次数、单附魔书整组导入，异常原样回写
+entity/tier2/EntityWolf.java	43	EntityWolf	createKey	ANGRY	EntityWolf	IMPLEMENTED	同步 → variant
+entity/tier2/EntityWolf.java	143	EntityWolf	setBoolean	Angry	EntityWolf	IMPLEMENTED	同名键存在读取与回写，见 EntityWolf
+entity/tier2/EntityWolf.java	148	EntityWolf	getBoolean	Angry	EntityWolf	IMPLEMENTED	同名键存在读取与回写，见 EntityWolf
+entity/tier3/EntityCreeper.java	55	EntityCreeper	createKey	STATE	EntityCreeper FriendlyFuse	IMPLEMENTED	同步 → action / 引信进度
+entity/tier3/EntityCreeper.java	56	EntityCreeper	createKey	POWERED	EntityCreeper FriendlyFuse	IMPLEMENTED	同步 → variant
+entity/tier3/EntityCreeper.java	57	EntityCreeper	createKey	IGNITED	EntityCreeper FriendlyFuse	IMPLEMENTED	同步 → IGNITED · 每个宿主分别定义，FriendlyFuse 读写 ignited
+entity/tier3/EntityCreeper.java	186	EntityCreeper	setBoolean	powered	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	188	EntityCreeper	setShort	Fuse	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	189	EntityCreeper	setByte	ExplosionRadius	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	190	EntityCreeper	setBoolean	ignited	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	195	EntityCreeper	getBoolean	powered	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	196	EntityCreeper	hasKey	Fuse	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	198	EntityCreeper	getShort	Fuse	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	200	EntityCreeper	hasKey	ExplosionRadius	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	202	EntityCreeper	getByte	ExplosionRadius	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityCreeper.java	204	EntityCreeper	getBoolean	ignited	EntityCreeper FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier3/EntityPolarBear.java	48	EntityPolarBear	createKey	IS_STANDING	EntityPolarBear	IMPLEMENTED	同步 → action / 抬身计数
+entity/tier3/EntitySkeleton.java	76	EntitySkeleton	createKey	SKELETON_VARIANT	EntitySkeleton	IMPLEMENTED	同步 → variant
+entity/tier3/EntitySkeleton.java	77	EntitySkeleton	createKey	ATTACKING	EntitySkeleton	PARTIAL	攻击姿势或 variant，逐帧差异待核
+entity/tier3/EntitySkeleton.java	752	EntitySkeleton	hasKey	SkeletonType	EntitySkeleton	IMPLEMENTED	同名键存在读取与回写，见 EntitySkeleton
+entity/tier3/EntitySkeleton.java	754	EntitySkeleton	getByte	SkeletonType	EntitySkeleton	IMPLEMENTED	同名键存在读取与回写，见 EntitySkeleton
+entity/tier3/EntitySkeleton.java	757	EntitySkeleton	hasKey	Helmets	EntitySkeleton	IMPLEMENTED	同名键存在读取与回写，见 EntitySkeleton
+entity/tier3/EntitySkeleton.java	759	EntitySkeleton	getInteger	Helmets	EntitySkeleton	IMPLEMENTED	同名键存在读取与回写，见 EntitySkeleton
+entity/tier3/EntitySkeleton.java	766	EntitySkeleton	setByte	SkeletonType	EntitySkeleton	IMPLEMENTED	同名键存在读取与回写，见 EntitySkeleton
+entity/tier3/EntitySkeleton.java	767	EntitySkeleton	setInteger	Helmets	EntitySkeleton	IMPLEMENTED	同名键存在读取与回写，见 EntitySkeleton
+entity/tier3/EntitySlime.java	48	EntitySlime	createKey	SLIME_SIZE	EntitySlime	IMPLEMENTED	同步 → variant
+entity/tier3/EntitySlime.java	133	EntitySlime	setInteger	Size	EntitySlime	IMPLEMENTED	同名键存在读取与回写，见 EntitySlime
+entity/tier3/EntitySlime.java	134	EntitySlime	setBoolean	wasOnGround	EntitySlime	IMPLEMENTED	同名键存在读取与回写，见 EntitySlime
+entity/tier3/EntitySlime.java	143	EntitySlime	getInteger	Size	EntitySlime	IMPLEMENTED	同名键存在读取与回写，见 EntitySlime
+entity/tier3/EntitySlime.java	149	EntitySlime	getBoolean	wasOnGround	EntitySlime	IMPLEMENTED	同名键存在读取与回写，见 EntitySlime
+entity/tier3/EntitySpider.java	61	EntitySpider	createKey	SURVIVAL_TEST_SKIN	EntitySpider	IMPLEMENTED	同步 → EasterEgg / variant
+entity/tier3/EntitySpider.java	62	EntitySpider	createKey	CLIMBING	EntitySpider	IMPLEMENTED	同步 → CLIMBING · 服务端碰撞重算，客户端 onClimbable
+entity/tier3/EntitySpider.java	135	EntitySpider	getBoolean	EasterEgg	EntitySpider	IMPLEMENTED	同名键存在读取与回写，见 EntitySpider
+entity/tier3/EntitySpider.java	143	EntitySpider	setBoolean	EasterEgg	EntitySpider	IMPLEMENTED	同名键存在读取与回写，见 EntitySpider
+entity/tier3/EntityVex.java	50	EntityVex	createKey	VEX_FLAGS	EntityVex	IMPLEMENTED	同步 → variant · 1 标记冲锋，停止和中断归零
+entity/tier3/EntityVex.java	199	EntityVex	hasKey	BoundX	EntityVex	IMPLEMENTED	同名键存在读取与回写，见 EntityVex
+entity/tier3/EntityVex.java	201	EntityVex	getInteger	BoundX	EntityVex	IMPLEMENTED	同名键存在读取与回写，见 EntityVex
+entity/tier3/EntityVex.java	201	EntityVex	getInteger	BoundY	EntityVex	IMPLEMENTED	同名键存在读取与回写，见 EntityVex
+entity/tier3/EntityVex.java	201	EntityVex	getInteger	BoundZ	EntityVex	IMPLEMENTED	同名键存在读取与回写，见 EntityVex
+entity/tier3/EntityVex.java	214	EntityVex	setInteger	BoundX	EntityVex	IMPLEMENTED	同名键存在读取与回写，见 EntityVex
+entity/tier3/EntityVex.java	215	EntityVex	setInteger	BoundY	EntityVex	IMPLEMENTED	同名键存在读取与回写，见 EntityVex
+entity/tier3/EntityVex.java	216	EntityVex	setInteger	BoundZ	EntityVex	IMPLEMENTED	同名键存在读取与回写，见 EntityVex
+entity/tier3/EntityZombie.java	82	EntityZombie	createKey	ZOMBIE_VARIANT	EntityZombie	IMPLEMENTED	同步 → variant
+entity/tier3/EntityZombie.java	83	EntityZombie	createKey	VILLAGER_TYPE	EntityZombie	IMPLEMENTED	同步 → PROFESSION
+entity/tier3/EntityZombie.java	84	EntityZombie	createKey	CONVERTING	EntityZombie	IMPLEMENTED	同步 → CONVERTING · ConversionTime 留在服务端，客户端按布尔判交互
+entity/tier3/EntityZombie.java	620	EntityZombie	setInteger	ZombieType	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	623	EntityZombie	setBoolean	IsVillager	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	624	EntityZombie	setInteger	VillagerProfession	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	626	EntityZombie	setInteger	ConversionTime	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	627	EntityZombie	setInteger	Helmets	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	632	EntityZombie	getInteger	ZombieType	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	633	EntityZombie	getBoolean	IsVillager	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	635	EntityZombie	hasKey	VillagerProfession	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	637	EntityZombie	getInteger	VillagerProfession	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	644	EntityZombie	getInteger	ConversionTime	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	644	EntityZombie	hasKey	ConversionTime	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	646	EntityZombie	getInteger	ConversionTime	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	648	EntityZombie	hasKey	Helmets	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier3/EntityZombie.java	650	EntityZombie	getInteger	Helmets	EntityZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityZombie
+entity/tier4/EntityBlaze.java	66	EntityBlaze	createKey	ON_FIRE	EntityBlaze	IMPLEMENTED	同步 → action · 0/1 标记蓄力
+entity/tier4/EntityCreeder.java	50	EntityCreeder	createKey	STATE	EntityCreeder FriendlyFuse	IMPLEMENTED	同步 → action / 引信进度
+entity/tier4/EntityCreeder.java	51	EntityCreeder	createKey	POWERED	EntityCreeder FriendlyFuse	IMPLEMENTED	同步 → variant
+entity/tier4/EntityCreeder.java	52	EntityCreeder	createKey	IGNITED	EntityCreeder FriendlyFuse	IMPLEMENTED	同步 → IGNITED · 每个宿主分别定义，FriendlyFuse 读写 ignited
+entity/tier4/EntityCreeder.java	164	EntityCreeder	setBoolean	powered	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	166	EntityCreeder	setShort	Fuse	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	167	EntityCreeder	setByte	ExplosionRadius	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	168	EntityCreeder	setBoolean	ignited	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	173	EntityCreeder	getBoolean	powered	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	174	EntityCreeder	hasKey	Fuse	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	176	EntityCreeder	getShort	Fuse	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	178	EntityCreeder	hasKey	ExplosionRadius	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	180	EntityCreeder	getByte	ExplosionRadius	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityCreeder.java	182	EntityCreeder	getBoolean	ignited	EntityCreeder FriendlyFuse	IMPLEMENTED	同名键存在读取与回写，见 FriendlyFuse
+entity/tier4/EntityEnderman.java	78	EntityEnderman	createKey	CARRIED_BLOCK	EntityEnderman	IMPLEMENTED	同步 → CARRIED
+entity/tier4/EntityEnderman.java	81	EntityEnderman	createKey	OMNI_DODGE	EntityEnderman	IMPLEMENTED	同步 → OMNI
+entity/tier4/EntityEnderman.java	208	EntityEnderman	setBoolean	Andrea	EntityEnderman	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderman
+entity/tier4/EntityEnderman.java	209	EntityEnderman	setBoolean	OmniDodge	EntityEnderman	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderman
+entity/tier4/EntityEnderman.java	212	EntityEnderman	setShort	carried	EntityEnderman LegacyCarriedBlock	PARTIAL	47 个旧原版编号及已知变体转 CarriedState，未知编号或组合原样保留
+entity/tier4/EntityEnderman.java	213	EntityEnderman	setShort	carriedData	EntityEnderman LegacyCarriedBlock	PARTIAL	47 个旧原版编号及已知变体转 CarriedState，未知编号或组合原样保留
+entity/tier4/EntityEnderman.java	220	EntityEnderman	getBoolean	OmniDodge	EntityEnderman	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderman
+entity/tier4/EntityEnderman.java	221	EntityEnderman	getBoolean	Andrea	EntityEnderman	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderman
+entity/tier4/EntityEnderman.java	222	EntityEnderman	hasKey	carried	EntityEnderman LegacyCarriedBlock	PARTIAL	47 个旧原版编号及已知变体转 CarriedState，未知编号或组合原样保留
+entity/tier4/EntityEnderman.java	224	EntityEnderman	getShort	carriedData	EntityEnderman LegacyCarriedBlock	PARTIAL	47 个旧原版编号及已知变体转 CarriedState，未知编号或组合原样保留
+entity/tier4/EntityEnderman.java	224	EntityEnderman	getString	carried	EntityEnderman LegacyCarriedBlock	PARTIAL	47 个旧原版编号及已知变体转 CarriedState，未知编号或组合原样保留
+entity/tier4/EntityEnderman.java	228	EntityEnderman	getShort	carried	EntityEnderman LegacyCarriedBlock	PARTIAL	47 个旧原版编号及已知变体转 CarriedState，未知编号或组合原样保留
+entity/tier4/EntityEnderman.java	228	EntityEnderman	getShort	carriedData	EntityEnderman LegacyCarriedBlock	PARTIAL	47 个旧原版编号及已知变体转 CarriedState，未知编号或组合原样保留
+entity/tier4/EntityGhast.java	56	EntityGhast	createKey	SHOULD_FLY	EntityGhast	IMPLEMENTED	5972042 每 tick 固定 true，FriendlyFlyer 常驻飞行控制，不发常量
+entity/tier4/EntityGhast.java	57	EntityGhast	createKey	ATTACKING	EntityGhast	IMPLEMENTED	同步 → variant · 蓄力外观 0/1
+entity/tier4/EntityGhast.java	384	EntityGhast	setInteger	ExplosionPower	EntityGhast	IMPLEMENTED	同名键存在读取与回写，见 EntityGhast
+entity/tier4/EntityGhast.java	387	EntityGhast	setBoolean	Eleanor	EntityGhast	IMPLEMENTED	同名键存在读取与回写，见 EntityGhast
+entity/tier4/EntityGhast.java	393	EntityGhast	hasKey	ExplosionPower	EntityGhast	IMPLEMENTED	同名键存在读取与回写，见 EntityGhast
+entity/tier4/EntityGhast.java	395	EntityGhast	getInteger	ExplosionPower	EntityGhast	IMPLEMENTED	同名键存在读取与回写，见 EntityGhast
+entity/tier4/EntityGhast.java	397	EntityGhast	hasKey	Eleanor	EntityGhast	IMPLEMENTED	同名键存在读取与回写，见 EntityGhast
+entity/tier4/EntityGhast.java	399	EntityGhast	getBoolean	Eleanor	EntityGhast	IMPLEMENTED	同名键存在读取与回写，见 EntityGhast
+entity/tier4/EntityGuardian.java	50	EntityGuardian	createKey	STATUS	EntityGuardian	PARTIAL	action 蓄力
+entity/tier4/EntityGuardian.java	51	EntityGuardian	createKey	TARGET_ENTITY	EntityGuardian	IMPLEMENTED	同步 → focusId
+entity/tier4/EntityPigZombie.java	41	EntityPigZombie	createKey	OLDPEPIGMAN	EntityPigZombie	IMPLEMENTED	同步 → OLD_SKIN · OldPEPigman，旧皮肤美术另计
+entity/tier4/EntityPigZombie.java	164	EntityPigZombie	setShort	Anger	EntityPigZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityPigZombie
+entity/tier4/EntityPigZombie.java	165	EntityPigZombie	setBoolean	OldPEPigman	EntityPigZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityPigZombie
+entity/tier4/EntityPigZombie.java	170	EntityPigZombie	getShort	Anger	EntityPigZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityPigZombie
+entity/tier4/EntityPigZombie.java	171	EntityPigZombie	getBoolean	OldPEPigman	EntityPigZombie	IMPLEMENTED	同名键存在读取与回写，见 EntityPigZombie
+entity/tier4/EntityPotionOther.java	210	EntityPotionOther	hasKey	CustomPotionColor	VanillaImpacts FriendlyCloud	IMPLEMENTED	来自药水物品，优先 POTION_CONTENTS.customColor，兼容 CUSTOM_DATA.CustomPotionColor → Color 和粒子
+entity/tier4/EntityPotionOther.java	212	EntityPotionOther	getInteger	CustomPotionColor	VanillaImpacts FriendlyCloud	IMPLEMENTED	来自药水物品，优先 POTION_CONTENTS.customColor，兼容 CUSTOM_DATA.CustomPotionColor → Color 和粒子
+entity/tier4/EntityShulker.java	68	EntityShulker	createKey	ATTACHED_FACE	EntityShulker	IMPLEMENTED	同步 → FACE
+entity/tier4/EntityShulker.java	69	EntityShulker	createKey	ATTACHED_BLOCK_POS	EntityShulker	IMPLEMENTED	同步 → ANCHOR · APX/APY/APZ 齐全才恢复
+entity/tier4/EntityShulker.java	70	EntityShulker	createKey	PEEK_TICK	EntityShulker	IMPLEMENTED	同步 → action
+entity/tier4/EntityShulker.java	71	EntityShulker	createKey	COLOR	EntityShulker	IMPLEMENTED	同步 → variant
+entity/tier4/EntityShulker.java	215	EntityShulker	getByte	AttachFace	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	216	EntityShulker	getByte	Peek	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	217	EntityShulker	getByte	Color	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	219	EntityShulker	hasKey	APX	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	221	EntityShulker	getInteger	APX	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	222	EntityShulker	getInteger	APY	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	223	EntityShulker	getInteger	APZ	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	234	EntityShulker	setByte	AttachFace	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	235	EntityShulker	setByte	Peek	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	236	EntityShulker	setByte	Color	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	241	EntityShulker	setInteger	APX	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	242	EntityShulker	setInteger	APY	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityShulker.java	243	EntityShulker	setInteger	APZ	EntityShulker	IMPLEMENTED	同名键存在读取与回写，见 EntityShulker
+entity/tier4/EntityVindicator.java	45	EntityVindicator	createKey	DATA_FLAGS_ID	EntityVindicator	IMPLEMENTED	同步 → action
+entity/tier4/EntityVindicator.java	188	EntityVindicator	setBoolean	Johnny	EntityVindicator	IMPLEMENTED	同名键存在读取与回写，见 EntityVindicator
+entity/tier4/EntityVindicator.java	199	EntityVindicator	hasKey	Johnny	EntityVindicator	IMPLEMENTED	同名键存在读取与回写，见 EntityVindicator
+entity/tier4/EntityVindicator.java	201	EntityVindicator	getBoolean	Johnny	EntityVindicator	IMPLEMENTED	同名键存在读取与回写，见 EntityVindicator
+entity/tier4/EntityWitch.java	60	EntityWitch	createKey	IS_AGGRESSIVE	EntityWitch	PARTIAL	action 和使用物品状态
+entity/tier5/EntityEnderDragon.java	81	EntityEnderDragon	createKey	CARRIES_CRYSTAL	EntityEnderDragon	IMPLEMENTED	同步 → CRYSTAL · CarryingCrystal，交互和治疗同源
+entity/tier5/EntityEnderDragon.java	82	EntityEnderDragon	createKey	PHASE	EntityEnderDragon	IMPLEMENTED	同步 → variant
+entity/tier5/EntityEnderDragon.java	83	EntityEnderDragon	createKey	ID	EntityEnderDragon	IMPLEMENTED	同步 → DRAGON_ID · 原 ID，不作网络运行时实体 ID
+entity/tier5/EntityEnderDragon.java	1808	EntityEnderDragon	setInteger	DragonPhase	EntityEnderDragon	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderDragon
+entity/tier5/EntityEnderDragon.java	1809	EntityEnderDragon	setBoolean	CarryingCrystal	EntityEnderDragon	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderDragon
+entity/tier5/EntityEnderDragon.java	1811	EntityEnderDragon	setInteger	ID	EntityEnderDragon	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderDragon
+entity/tier5/EntityEnderDragon.java	1816	EntityEnderDragon	getInteger	ID	EntityEnderDragon	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderDragon
+entity/tier5/EntityEnderDragon.java	1817	EntityEnderDragon	hasKey	DragonPhase	EntityEnderDragon	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderDragon
+entity/tier5/EntityEnderDragon.java	1819	EntityEnderDragon	getInteger	DragonPhase	EntityEnderDragon	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderDragon
+entity/tier5/EntityEnderDragon.java	1821	EntityEnderDragon	getBoolean	CarryingCrystal	EntityEnderDragon	IMPLEMENTED	同名键存在读取与回写，见 EntityEnderDragon
+entity/tier5/EntityEversource.java	251	EntityEversource	getBoolean	IsChickenJockey	EntityEversource EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityEversource / EntityChicken
+entity/tier5/EntityEversource.java	252	EntityEversource	hasKey	EggLayTime	EntityEversource EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityEversource / EntityChicken
+entity/tier5/EntityEversource.java	254	EntityEversource	getInteger	EggLayTime	EntityEversource EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityEversource / EntityChicken
+entity/tier5/EntityEversource.java	264	EntityEversource	setBoolean	IsChickenJockey	EntityEversource EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityEversource / EntityChicken
+entity/tier5/EntityEversource.java	265	EntityEversource	setInteger	EggLayTime	EntityEversource EntityChicken	IMPLEMENTED	同名键存在读取与回写，见 EntityEversource / EntityChicken
+entity/tier5/EntityEvokerFangOther.java	76	EntityEvokerFangOther	getInteger	Warmup	EvokerFangs	BLOCKED	现代生成路径由原版实体承接，缺少旧实体在世界加载层转换为原版 ID 的可靠入口
+entity/tier5/EntityEvokerFangOther.java	77	EntityEvokerFangOther	getUniqueId	OwnerUUID	EvokerFangs	BLOCKED	现代生成路径由原版实体承接，缺少旧实体在世界加载层转换为原版 ID 的可靠入口
+entity/tier5/EntityEvokerFangOther.java	85	EntityEvokerFangOther	setInteger	Warmup	EvokerFangs	BLOCKED	现代生成路径由原版实体承接，缺少旧实体在世界加载层转换为原版 ID 的可靠入口
+entity/tier5/EntityEvokerFangOther.java	89	EntityEvokerFangOther	setUniqueId	OwnerUUID	EvokerFangs	BLOCKED	现代生成路径由原版实体承接，缺少旧实体在世界加载层转换为原版 ID 的可靠入口
+entity/tier5/EntityGhasther.java	63	EntityGhasther	createKey	ATTACKING	EntityGhasther	IMPLEMENTED	同步 → variant · 蓄力外观 0/1
+entity/tier5/EntityGhasther.java	393	EntityGhasther	setInteger	ExplosionPower	EntityGhasther	IMPLEMENTED	同名键存在读取与回写，见 EntityGhasther
+entity/tier5/EntityGhasther.java	398	EntityGhasther	hasKey	ExplosionPower	EntityGhasther	IMPLEMENTED	同名键存在读取与回写，见 EntityGhasther
+entity/tier5/EntityGhasther.java	400	EntityGhasther	getInteger	ExplosionPower	EntityGhasther	IMPLEMENTED	同名键存在读取与回写，见 EntityGhasther
+entity/tier5/EntityIllusioner.java	63	EntityIllusioner	createKey	DISGUISE_ID	EntityIllusioner	IMPLEMENTED	同步 → variant
+entity/tier5/EntityIllusioner.java	64	EntityIllusioner	createKey	DISGUSE_TIMER	EntityIllusioner	IMPLEMENTED	同步 → DISGUISE_TIME · 保留旧拼写 DiguiseTime
+entity/tier5/EntityIllusioner.java	133	EntityIllusioner	setInteger	DiguiseID	EntityIllusioner	IMPLEMENTED	同名键存在读取与回写，见 EntityIllusioner
+entity/tier5/EntityIllusioner.java	134	EntityIllusioner	setInteger	DiguiseTime	EntityIllusioner	IMPLEMENTED	同名键存在读取与回写，见 EntityIllusioner
+entity/tier5/EntityIllusioner.java	140	EntityIllusioner	getInteger	DiguiseID	EntityIllusioner	IMPLEMENTED	同名键存在读取与回写，见 EntityIllusioner
+entity/tier5/EntityIllusioner.java	141	EntityIllusioner	getInteger	DiguiseTime	EntityIllusioner	IMPLEMENTED	同名键存在读取与回写，见 EntityIllusioner
+entity/tier5/EntityPrisonGolem.java	62	EntityPrisonGolem	createKey	ALTERNATE_SKIN	EntityPrisonGolem	IMPLEMENTED	同步 → variant
+entity/tier5/EntityPrisonGolem.java	110	EntityPrisonGolem	getBoolean	AltSkin	EntityPrisonGolem	IMPLEMENTED	同名键存在读取与回写，见 EntityPrisonGolem
+entity/tier5/EntityPrisonGolem.java	118	EntityPrisonGolem	setBoolean	AltSkin	EntityPrisonGolem	IMPLEMENTED	同名键存在读取与回写，见 EntityPrisonGolem
+entity/tier5/EntityWither.java	76	EntityWither	createKey	FIRST_HEAD_TARGET	EntityWither	IMPLEMENTED	同步 → focusId
+entity/tier5/EntityWither.java	77	EntityWither	createKey	SECOND_HEAD_TARGET	EntityWither	IMPLEMENTED	同步 → RIGHT
+entity/tier5/EntityWither.java	78	EntityWither	createKey	THIRD_HEAD_TARGET	EntityWither	IMPLEMENTED	同步 → LEFT
+entity/tier5/EntityWither.java	80	EntityWither	createKey	INVULNERABILITY_TIME	EntityWither	IMPLEMENTED	同步 → variant
+entity/tier5/EntityWither.java	88	EntityWither	createKey	HOVERTIMER	EntityWither	IMPLEMENTED	同步 → HOVER · Hover，旧档缺坐标时以当前位置过渡
+entity/tier5/EntityWither.java	89	EntityWither	createKey	RAMTIMER	EntityWither	IMPLEMENTED	同步 → action
+entity/tier5/EntityWither.java	90	EntityWither	createKey	SPAWNEDSKELETONS	EntityWither	IMPLEMENTED	同步 → SPAWNED_SKELETONS · SpawnSkeletons，门控召唤
+entity/tier5/EntityWither.java	262	EntityWither	setBoolean	SpawnSkeletons	EntityWither	IMPLEMENTED	同名键存在读取与回写，见 EntityWither
+entity/tier5/EntityWither.java	263	EntityWither	setInteger	Invul	EntityWither	IMPLEMENTED	同名键存在读取与回写，见 EntityWither
+entity/tier5/EntityWither.java	264	EntityWither	setInteger	Hover	EntityWither	IMPLEMENTED	保留旧 Hover 计时，缺少 HoverX/Z 用当前位置过渡
+entity/tier5/EntityWither.java	265	EntityWither	setInteger	Ram	EntityWither	IMPLEMENTED	同名键存在读取与回写，见 EntityWither
+entity/tier5/EntityWither.java	270	EntityWither	getBoolean	SpawnSkeletons	EntityWither	IMPLEMENTED	同名键存在读取与回写，见 EntityWither
+entity/tier5/EntityWither.java	271	EntityWither	getInteger	Invul	EntityWither	IMPLEMENTED	同名键存在读取与回写，见 EntityWither
+entity/tier5/EntityWither.java	272	EntityWither	getInteger	Hover	EntityWither	IMPLEMENTED	保留旧 Hover 计时，缺少 HoverX/Z 用当前位置过渡
+entity/tier5/EntityWither.java	273	EntityWither	getInteger	Ram	EntityWither	IMPLEMENTED	同名键存在读取与回写，见 EntityWither
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	45	EntityAreaEffectCloudOther	createKey	RADIUS	FriendlyCloud	IMPLEMENTED	同步 → RADIUS
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	46	EntityAreaEffectCloudOther	createKey	COLOR	FriendlyCloud	IMPLEMENTED	同步 → COLOR · 可选 24 位 RGB，-1 表示无覆盖色
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	47	EntityAreaEffectCloudOther	createKey	IGNORE_RADIUS	FriendlyCloud	IMPLEMENTED	同步 → WAITING · 由 Age 与 WaitTime 恢复
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	48	EntityAreaEffectCloudOther	createKey	PARTICLE	FriendlyCloud	IMPLEMENTED	旧 mobSpell、smoke、slime、dragonbreath 对应 STYLE，保留源名
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	49	EntityAreaEffectCloudOther	createKey	PARTICLE_PARAM_1	FriendlyCloud	PARTIAL	服务端保留原参数，四种已用粒子无需参数，其他粒子未同步
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	50	EntityAreaEffectCloudOther	createKey	PARTICLE_PARAM_2	FriendlyCloud	PARTIAL	服务端保留原参数，四种已用粒子无需参数，其他粒子未同步
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	514	EntityAreaEffectCloudOther	getInteger	Age	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	515	EntityAreaEffectCloudOther	getInteger	Duration	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	516	EntityAreaEffectCloudOther	getInteger	WaitTime	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	517	EntityAreaEffectCloudOther	getInteger	ReapplicationDelay	FriendlyCloud	IMPLEMENTED	保留默认 5 与 20 tick 扫描，超过扫描间隔按目标 UUID 和 Age 到期值限频并持久化
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	518	EntityAreaEffectCloudOther	getInteger	DurationOnUse	FriendlyCloud	IMPLEMENTED	每个有效目标结算后调整 Duration，非正时移除，原键回写
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	519	EntityAreaEffectCloudOther	getFloat	RadiusOnUse	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	520	EntityAreaEffectCloudOther	getFloat	RadiusPerTick	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	521	EntityAreaEffectCloudOther	getFloat	Radius	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	522	EntityAreaEffectCloudOther	getUniqueId	OwnerUUID	FriendlyCloud	IMPLEMENTED	LegacyUuid 支持 OwnerUUIDMost/Least，服务端按实体 UUID 解析，写回 UUID 数组
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	524	EntityAreaEffectCloudOther	hasKey	Particle	FriendlyCloud	IMPLEMENTED	旧 mobSpell、smoke、slime、dragonbreath 对应 STYLE，保留源名
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	526	EntityAreaEffectCloudOther	getString	Particle	FriendlyCloud	IMPLEMENTED	旧 mobSpell、smoke、slime、dragonbreath 对应 STYLE，保留源名
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	531	EntityAreaEffectCloudOther	getInteger	ParticleParam1	FriendlyCloud	PARTIAL	服务端保留原参数，四种已用粒子无需参数，其他粒子未同步
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	532	EntityAreaEffectCloudOther	getInteger	ParticleParam2	FriendlyCloud	PARTIAL	服务端保留原参数，四种已用粒子无需参数，其他粒子未同步
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	536	EntityAreaEffectCloudOther	hasKey	Color	FriendlyCloud	IMPLEMENTED	Color → COLOR，药水粒子按 RGB 生成
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	538	EntityAreaEffectCloudOther	getInteger	Color	FriendlyCloud	IMPLEMENTED	Color → COLOR，药水粒子按 RGB 生成
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	541	EntityAreaEffectCloudOther	hasKey	Potion	FriendlyCloud LegacyEffects	PARTIAL	普通药水时长按旧逻辑取四分之一，旧原版效果编号 1–27 转换，未知条目原样回写
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	546	EntityAreaEffectCloudOther	hasKey	Effects	FriendlyCloud LegacyEffects	PARTIAL	普通药水时长按旧逻辑取四分之一，旧原版效果编号 1–27 转换，未知条目原样回写
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	548	EntityAreaEffectCloudOther	getTagList	Effects	FriendlyCloud LegacyEffects	PARTIAL	普通药水时长按旧逻辑取四分之一，旧原版效果编号 1–27 转换，未知条目原样回写
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	568	EntityAreaEffectCloudOther	setInteger	Age	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	569	EntityAreaEffectCloudOther	setInteger	Duration	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	570	EntityAreaEffectCloudOther	setInteger	WaitTime	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	571	EntityAreaEffectCloudOther	setInteger	ReapplicationDelay	FriendlyCloud	IMPLEMENTED	保留默认 5 与 20 tick 扫描，超过扫描间隔按目标 UUID 和 Age 到期值限频并持久化
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	572	EntityAreaEffectCloudOther	setInteger	DurationOnUse	FriendlyCloud	IMPLEMENTED	每个有效目标结算后调整 Duration，非正时移除，原键回写
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	573	EntityAreaEffectCloudOther	setFloat	RadiusOnUse	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	574	EntityAreaEffectCloudOther	setFloat	RadiusPerTick	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	575	EntityAreaEffectCloudOther	setFloat	Radius	FriendlyCloud	IMPLEMENTED	同名键存在读取与回写，见 FriendlyCloud
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	576	EntityAreaEffectCloudOther	setString	Particle	FriendlyCloud	IMPLEMENTED	旧 mobSpell、smoke、slime、dragonbreath 对应 STYLE，保留源名
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	577	EntityAreaEffectCloudOther	setInteger	ParticleParam1	FriendlyCloud	PARTIAL	服务端保留原参数，四种已用粒子无需参数，其他粒子未同步
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	578	EntityAreaEffectCloudOther	setInteger	ParticleParam2	FriendlyCloud	PARTIAL	服务端保留原参数，四种已用粒子无需参数，其他粒子未同步
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	582	EntityAreaEffectCloudOther	setUniqueId	OwnerUUID	FriendlyCloud	IMPLEMENTED	LegacyUuid 支持 OwnerUUIDMost/Least，服务端按实体 UUID 解析，写回 UUID 数组
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	587	EntityAreaEffectCloudOther	setInteger	Color	FriendlyCloud	IMPLEMENTED	Color → COLOR，药水粒子按 RGB 生成
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	592	EntityAreaEffectCloudOther	setString	Potion	FriendlyCloud LegacyEffects	PARTIAL	普通药水时长按旧逻辑取四分之一，旧原版效果编号 1–27 转换，未知条目原样回写
+entity/tier5/dragonphases/EntityAreaEffectCloudOther.java	604	EntityAreaEffectCloudOther	setTag	Effects	FriendlyCloud LegacyEffects	PARTIAL	普通药水时长按旧逻辑取四分之一，旧原版效果编号 1–27 转换，未知条目原样回写
+entity/tier6/EntityCommandBlockWither.java	68	EntityCommandBlockWither	createKey	INVULNERABILITY_TIME	EntityCommandBlockWither StormBoss	IMPLEMENTED	同步 → Invul
+entity/tier6/EntityCommandBlockWither.java	69	EntityCommandBlockWither	createKey	SIZE	EntityCommandBlockWither StormBoss	IMPLEMENTED	同步 → growth / variant
+entity/tier6/EntityCommandBlockWither.java	189	EntityCommandBlockWither	setInteger	Invul	EntityCommandBlockWither StormBoss	IMPLEMENTED	同名键存在读取与回写，见 EntityCommandBlockWither
+entity/tier6/EntityCommandBlockWither.java	190	EntityCommandBlockWither	setInteger	Growth	EntityCommandBlockWither StormBoss	IMPLEMENTED	同名键存在读取与回写，见 EntityCommandBlockWither / StormBoss
+entity/tier6/EntityCommandBlockWither.java	195	EntityCommandBlockWither	getInteger	Invul	EntityCommandBlockWither StormBoss	IMPLEMENTED	同名键存在读取与回写，见 EntityCommandBlockWither
+entity/tier6/EntityCommandBlockWither.java	196	EntityCommandBlockWither	getInteger	Growth	EntityCommandBlockWither StormBoss	IMPLEMENTED	同名键存在读取与回写，见 EntityCommandBlockWither / StormBoss
+entity/tier6/EntityWitherStorm.java	65	EntityWitherStorm	createKey	DOESNT_HAVE_COMMAND_BLOCK	EntityWitherStorm StormBoss	IMPLEMENTED	同步 → severed / action
+entity/tier6/EntityWitherStorm.java	66	EntityWitherStorm	createKey	SIZE	EntityWitherStorm StormBoss	IMPLEMENTED	同步 → growth / variant
+entity/tier6/EntityWitherStorm.java	312	EntityWitherStorm	setInteger	Growth	EntityWitherStorm StormBoss	IMPLEMENTED	StormBoss 读写 Growth，显示值与生命上限分离
+entity/tier6/EntityWitherStorm.java	313	EntityWitherStorm	setBoolean	NoCommandBlock	EntityWitherStorm StormBoss	IMPLEMENTED	同名键存在读取与回写，见 EntityWitherStorm
+entity/tier6/EntityWitherStorm.java	318	EntityWitherStorm	getInteger	Growth	EntityWitherStorm StormBoss	IMPLEMENTED	StormBoss 读写 Growth，显示值与生命上限分离
+entity/tier6/EntityWitherStorm.java	319	EntityWitherStorm	getBoolean	NoCommandBlock	EntityWitherStorm StormBoss	IMPLEMENTED	同名键存在读取与回写，见 EntityWitherStorm
+entity/tier6/EntityWitherStormSkull.java	34	EntityWitherStormSkull	createKey	INVULNERABLE	StormSkull	PARTIAL	继承 WitherSkull，旧无敌位待核
+items/ItemCarrier.java	58	ItemCarrier	hasKey	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	60	ItemCarrier	hasKey	WitherStorm	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	65	ItemCarrier	hasKey	IsHero	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	67	ItemCarrier	hasKey	IsBoss	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	74	ItemCarrier	hasKey	IsBoss	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	120	ItemCarrier	hasKey	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	130	ItemCarrier	setTag	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	131	ItemCarrier	setString	EntityName	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	133	ItemCarrier	setBoolean	IsBoss	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	135	ItemCarrier	setBoolean	IsHero	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	138	ItemCarrier	setBoolean	WitherStorm	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	161	ItemCarrier	hasKey	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	166	ItemCarrier	getCompoundTag	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	171	ItemCarrier	getCompoundTag	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	183	ItemCarrier	removeTag	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	184	ItemCarrier	removeTag	EntityName	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	185	ItemCarrier	hasKey	IsBoss	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	186	ItemCarrier	removeTag	IsBoss	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	187	ItemCarrier	hasKey	IsHero	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	188	ItemCarrier	removeTag	IsHero	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	189	ItemCarrier	hasKey	WitherStorm	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	190	ItemCarrier	removeTag	WitherStorm	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	206	ItemCarrier	getCompoundTag	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	208	ItemCarrier	getCompoundTag	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	213	ItemCarrier	getCompoundTag	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	222	ItemCarrier	removeTag	Entity	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	223	ItemCarrier	removeTag	EntityName	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	239	ItemCarrier	hasKey	EntityName	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemCarrier.java	240	ItemCarrier	getString	EntityName	CarrierItem ClientItemProperties LegacyUuid	PARTIAL	captured 优先，兼容 CUSTOM_DATA.Entity，实际主人及 UUID 校验，成功释放才清旧显示键，未覆盖任意旧物品栈
+items/ItemManaCollector.java	154	ItemManaCollector	setInteger	mana	ManaCollector LegacyStacks	PARTIAL	旧 tag 余额和 Damage → CUSTOM_DATA 与 Rank，仅覆盖已进入模组解码器的栈
+items/ItemManaCollector.java	161	ItemManaCollector	setInteger	entropy	ManaCollector LegacyStacks	PARTIAL	旧 tag 余额和 Damage → CUSTOM_DATA 与 Rank，仅覆盖已进入模组解码器的栈
+items/ItemManaCollector.java	166	ItemManaCollector	getInteger	mana	ManaCollector LegacyStacks	PARTIAL	旧 tag 余额和 Damage → CUSTOM_DATA 与 Rank，仅覆盖已进入模组解码器的栈
+items/ItemManaCollector.java	166	ItemManaCollector	hasKey	mana	ManaCollector LegacyStacks	PARTIAL	旧 tag 余额和 Damage → CUSTOM_DATA 与 Rank，仅覆盖已进入模组解码器的栈
+items/ItemManaCollector.java	171	ItemManaCollector	getInteger	entropy	ManaCollector LegacyStacks	PARTIAL	旧 tag 余额和 Damage → CUSTOM_DATA 与 Rank，仅覆盖已进入模组解码器的栈
+items/ItemManaCollector.java	171	ItemManaCollector	hasKey	entropy	ManaCollector LegacyStacks	PARTIAL	旧 tag 余额和 Damage → CUSTOM_DATA 与 Rank，仅覆盖已进入模组解码器的栈
+items/ItemManaCollector.java	179	ItemManaCollector	setInteger	mana	ManaCollector LegacyStacks	PARTIAL	旧 tag 余额和 Damage → CUSTOM_DATA 与 Rank，仅覆盖已进入模组解码器的栈
+items/ItemManaCollector.java	180	ItemManaCollector	setInteger	entropy	ManaCollector LegacyStacks	PARTIAL	旧 tag 余额和 Damage → CUSTOM_DATA 与 Rank，仅覆盖已进入模组解码器的栈
+nexudium/EngenderTeam.java	34	EngenderTeam	getUniqueId	leader	EngenderTeam	IMPLEMENTED	leader 支持 UUID、Most/Least 双 long，保留强化布尔值
+nexudium/EngenderTeam.java	34	EngenderTeam	hasUniqueId	leader	EngenderTeam	IMPLEMENTED	leader 支持 UUID、Most/Least 双 long，保留强化布尔值
+nexudium/EngenderTeam.java	35	EngenderTeam	getBoolean	hasHealthBoostI	EngenderTeam	IMPLEMENTED	leader 支持 UUID、Most/Least 双 long，保留强化布尔值
+nexudium/EngenderTeam.java	41	EngenderTeam	setUniqueId	leader	EngenderTeam	IMPLEMENTED	leader 支持 UUID、Most/Least 双 long，保留强化布尔值
+nexudium/EngenderTeam.java	42	EngenderTeam	setBoolean	hasHealthBoostI	EngenderTeam	IMPLEMENTED	leader 支持 UUID、Most/Least 双 long，保留强化布尔值
+nexudium/Nexudium.java	26	Nexudium	getCompoundTag	dynamic	Nexudium EngenderTeam	IMPLEMENTED	动态 UUID 字符串作队伍根键，leader 由 EngenderTeam 解码
+nexudium/Nexudium.java	29	Nexudium	getUniqueId	leader	Nexudium EngenderTeam	IMPLEMENTED	动态 UUID 字符串作队伍根键，leader 由 EngenderTeam 解码
+nexudium/Nexudium.java	29	Nexudium	hasUniqueId	leader	Nexudium EngenderTeam	IMPLEMENTED	动态 UUID 字符串作队伍根键，leader 由 EngenderTeam 解码
+nexudium/Nexudium.java	43	Nexudium	setTag	dynamic	Nexudium EngenderTeam	IMPLEMENTED	动态 UUID 字符串作队伍根键，leader 由 EngenderTeam 解码
+renders/LayerCustomHeadEngender.java	127	LayerCustomHeadEngender	hasKey	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/LayerCustomHeadEngender.java	129	LayerCustomHeadEngender	getCompoundTag	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/LayerCustomHeadEngender.java	131	LayerCustomHeadEngender	hasKey	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/LayerCustomHeadEngender.java	133	LayerCustomHeadEngender	getString	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/LayerCustomHeadEngender.java	138	LayerCustomHeadEngender	setTag	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/RenderBlaze.java	206	RenderBlaze.LayerHead	hasKey	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/RenderBlaze.java	208	RenderBlaze.LayerHead	getCompoundTag	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/RenderBlaze.java	210	RenderBlaze.LayerHead	hasKey	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/RenderBlaze.java	212	RenderBlaze.LayerHead	getString	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本
+renders/RenderBlaze.java	217	RenderBlaze.LayerHead	setTag	SkullOwner	FriendlyAttachments	PARTIAL	改用头槽，旧 SkullOwner 复合标签转 profile 需样本

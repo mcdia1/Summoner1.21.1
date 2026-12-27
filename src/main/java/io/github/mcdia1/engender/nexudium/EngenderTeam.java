@@ -1,11 +1,11 @@
 package io.github.mcdia1.engender.nexudium;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import java.util.Objects;
 import java.util.UUID;
 import javax.annotation.Nullable;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 
 /** A null leader denotes an unowned team. The boost flag is historical save data. */
 public record EngenderTeam(UUID id, @Nullable UUID leader, boolean hasHealthBoostI) {
@@ -14,13 +14,8 @@ public record EngenderTeam(UUID id, @Nullable UUID leader, boolean hasHealthBoos
     }
 
     public static EngenderTeam load(UUID id, CompoundTag tag) {
-        UUID leader = null;
-        if (tag.hasUUID("leader")) {
-            leader = tag.getUUID("leader");
-        } else if (tag.contains("leaderMost", Tag.TAG_LONG) && tag.contains("leaderLeast", Tag.TAG_LONG)) {
-            // Forge 1.12.2 wrote UUIDs as two longs.
-            leader = new UUID(tag.getLong("leaderMost"), tag.getLong("leaderLeast"));
-        } else if (tag.contains("leader") || tag.contains("leaderMost") || tag.contains("leaderLeast")) {
+        UUID leader = LegacyUuid.read(tag, "leader");
+        if (leader == null && LegacyUuid.present(tag, "leader")) {
             throw new IllegalArgumentException("Invalid leader UUID in team " + id);
         }
         return new EngenderTeam(id, leader, tag.getBoolean("hasHealthBoostI"));

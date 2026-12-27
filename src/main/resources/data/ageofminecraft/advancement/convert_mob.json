@@ -1,0 +1,335 @@
+{
+  "display": {
+    "icon": {
+      "id": "ageofminecraft:convertingstaff"
+    },
+    "title": {
+      "translate": "advancements.engender.vanilla.convert_mob.title"
+    },
+    "description": {
+      "translate": "advancements.engender.vanilla.convert_mob.desc"
+    }
+  },
+  "parent": "ageofminecraft:root",
+  "criteria": {
+    "bat": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:bathelpful"
+        }
+      }
+    },
+    "chicken": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:chickenhelpful"
+        }
+      }
+    },
+    "cow": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:cowhelpful"
+        }
+      }
+    },
+    "mooshroom": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:mushroomcowhelpful"
+        }
+      }
+    },
+    "pig": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:pighelpful"
+        }
+      }
+    },
+    "rabbit": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:rabbithelpful"
+        }
+      }
+    },
+    "sheep": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:sheephelpful"
+        }
+      }
+    },
+    "ocelot": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:ozelothelpful"
+        }
+      }
+    },
+    "squid": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:squidhelpful"
+        }
+      }
+    },
+    "llama": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:llamahelpful"
+        }
+      }
+    },
+    "villager": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:villagerhelpful"
+        }
+      }
+    },
+    "snow_golem": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:snowmanhelpful"
+        }
+      }
+    },
+    "silverfish": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:silverfishhelpful"
+        }
+      }
+    },
+    "endermite": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:endermitehelpful"
+        }
+      }
+    },
+    "wolf": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:wolfhelpful"
+        }
+      }
+    },
+    "spider": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:spiderhelpful"
+        }
+      }
+    },
+    "zombie": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:zombiehelpful"
+        }
+      }
+    },
+    "skeleton": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:skeletonhelpful"
+        }
+      }
+    },
+    "creeper": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:creeperhelpful"
+        }
+      }
+    },
+    "polar_bear": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:polarbearhelpful"
+        }
+      }
+    },
+    "slime": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:slimehelpful"
+        }
+      }
+    },
+    "magma_cube": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:lavaslimehelpful"
+        }
+      }
+    },
+    "vex": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:vexhelpful"
+        }
+      }
+    },
+    "blaze": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:blazehelpful"
+        }
+      }
+    },
+    "cave_spider": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:cavespiderhelpful"
+        }
+      }
+    },
+    "enderman": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:endermanhelpful"
+        }
+      }
+    },
+    "ghast": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:ghasthelpful"
+        }
+      }
+    },
+    "guardian": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:guardianhelpful"
+        }
+      }
+    },
+    "zombie_pigman": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:pigzombiehelpful"
+        }
+      }
+    },
+    "shulker": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:shulkerhelpful"
+        }
+      }
+    },
+    "vindicator": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:vindicatorhelpful"
+        }
+      }
+    },
+    "witch": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:witchhelpful"
+        }
+      }
+    },
+    "evoker": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:evokerhelpful"
+        }
+      }
+    },
+    "giant": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:gianthelpful"
+        }
+      }
+    },
+    "iron_golem": {
+      "trigger": "ageofminecraft:convert_mob",
+      "conditions": {
+        "entity": {
+          "type": "ageofminecraft:villagergolemhelpful"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bat",
+      "chicken",
+      "cow",
+      "mooshroom",
+      "ocelot",
+      "pig",
+      "rabbit",
+      "sheep",
+      "endermite",
+      "llama",
+      "silverfish",
+      "snow_golem",
+      "squid",
+      "villager",
+      "wolf",
+      "creeper",
+      "magma_cube",
+      "polar_bear",
+      "skeleton",
+      "slime",
+      "spider",
+      "vex",
+      "zombie",
+      "blaze",
+      "cave_spider",
+      "enderman",
+      "ghast",
+      "guardian",
+      "zombie_pigman",
+      "shulker",
+      "vindicator",
+      "witch",
+      "evoker",
+      "giant",
+      "iron_golem"
+    ]
+  ]
+}

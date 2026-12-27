@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "iri",
+    "rer",
+    "grg"
+  ],
+  "key": {
+    "i": {
+      "item": "minecraft:tnt"
+    },
+    "r": {
+      "item": "minecraft:emerald_block"
+    },
+    "e": {
+      "item": "minecraft:nether_star"
+    },
+    "g": {
+      "item": "minecraft:ghast_tear"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:fusionghasther",
+    "count": 1
+  }
+}

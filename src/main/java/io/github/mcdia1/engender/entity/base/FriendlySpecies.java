@@ -78,7 +78,7 @@ public abstract class FriendlySpecies extends EntityFriendlyCreature {
 
     @Override
     protected ResourceKey<LootTable> getDefaultLootTable() {
-        return vanillaFamily().getDefaultLootTable();
+        return FriendlyLoot.forMob(this);
     }
 
     @Nullable

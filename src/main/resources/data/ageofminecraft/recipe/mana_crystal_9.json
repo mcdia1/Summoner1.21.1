@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lel",
+    "qdq",
+    "lel"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:diamond_block"
+    },
+    "q": {
+      "item": "minecraft:dragon_breath"
+    },
+    "e": {
+      "item": "minecraft:beacon"
+    },
+    "d": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:mana_collector",
+      "rank": 7
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:mana_collector",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 8
+      }
+    }
+  }
+}

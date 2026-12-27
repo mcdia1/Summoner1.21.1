@@ -365,7 +365,7 @@ public final class EntityCommandBlockWither extends StormBoss {
         if (droppedBlock || !shouldDropLoot()) return;
         droppedBlock = true;
         super.dropCustomDeathLoot(world, source, recentlyHit);
-        spawnAtLocation(Blocks.COMMAND_BLOCK);
+        // entities/command_block_wither supplies the block through the normal loot pass.
     }
 
     @Override protected void tickDeath() {

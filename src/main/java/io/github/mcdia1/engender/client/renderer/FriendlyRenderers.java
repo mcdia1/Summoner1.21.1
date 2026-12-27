@@ -1,6 +1,5 @@
 package io.github.mcdia1.engender.client.renderer;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.projectile.FriendlyArrow;
 import io.github.mcdia1.engender.entity.tier1.EntityChicken;
@@ -8,13 +7,14 @@ import io.github.mcdia1.engender.entity.tier1.EntityCow;
 import io.github.mcdia1.engender.entity.tier1.EntityMooshroom;
 import io.github.mcdia1.engender.entity.tier1.EntityPig;
 import io.github.mcdia1.engender.entity.tier1.EntitySheep;
-import io.github.mcdia1.engender.entity.tier6.EntityWitherStorm;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
+import io.github.mcdia1.engender.registry.EngenderRegistries;
 import io.github.mcdia1.engender.registry.FriendlyEntities;
 import net.minecraft.client.model.ChickenModel;
 import net.minecraft.client.model.CowModel;
 import net.minecraft.client.model.PigModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.particle.PortalParticle;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -24,31 +24,32 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = EngenderMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(value = Dist.CLIENT, modid = EngenderMod.MOD_ID)
 public final class FriendlyRenderers {
     private FriendlyRenderers() {}
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         FriendlyLayers.register(event);
+        StormMeshes.register(event);
+    }
+
+    @SubscribeEvent
+    public static void particles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(EngenderRegistries.POWER_UP.get(), PortalParticle.Provider::new);
     }
 
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
         SpeciesRenderers.register(event);
         event.registerEntityRenderer(FriendlyEntities.DARKNESS.get(), FriendlyDragonRenderer::new);
-        event.registerEntityRenderer(EngenderProjectiles.DARK_BALL.get(), ctx -> new ThrownItemRenderer<>(ctx, 4, true));
-        event.registerEntityRenderer(FriendlyEntities.STORM_HEAD.get(), StormPartRenderer::new);
-        event.registerEntityRenderer(FriendlyEntities.STORM_ARM.get(), StormPartRenderer::new);
-        event.registerEntityRenderer(FriendlyEntities.STORM_MAW.get(), StormPartRenderer::new);
-        event.registerEntityRenderer(FriendlyEntities.STORM.get(), context -> new FriendlyRenderer<EntityWitherStorm, FriendlyWitherModel<EntityWitherStorm>>(
-                context, ModelLayers.WITHER, FriendlyWitherModel::new, "wither/wither", 5) {
-            @Override protected void scale(EntityWitherStorm storm, PoseStack pose, float partial) {
-                super.scale(storm, pose, partial);
-                pose.scale(7, storm.severed() ? 7 : 18, 7);
-            }
-        });
+        event.registerEntityRenderer(EngenderProjectiles.DARK_BALL.get(), DarkProjectileRenderer::new);
+        event.registerEntityRenderer(FriendlyEntities.STORM_HEAD.get(), ctx -> new StormPartRenderer(ctx, StormMeshes.HEAD));
+        event.registerEntityRenderer(FriendlyEntities.STORM_ARM.get(), ctx -> new StormPartRenderer(ctx, StormMeshes.ARM));
+        event.registerEntityRenderer(FriendlyEntities.STORM_MAW.get(), ctx -> new StormPartRenderer(ctx, StormMeshes.MAW));
+        event.registerEntityRenderer(FriendlyEntities.STORM.get(), StormRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.COMMAND_WITHER.get(), CommandWitherRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.DRAGON.get(), FriendlyDragonRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.WITHER.get(), FriendlyWitherModel::renderer);
@@ -56,7 +57,7 @@ public final class FriendlyRenderers {
         event.registerEntityRenderer(EngenderProjectiles.FROST.get(), NoopRenderer::new);
         event.registerEntityRenderer(EngenderProjectiles.DISINTEGRATE.get(), NoopRenderer::new);
         event.registerEntityRenderer(EngenderProjectiles.CLOUD.get(), NoopRenderer::new);
-        event.registerEntityRenderer(EngenderProjectiles.ORB.get(), context -> new ThrownItemRenderer<>(context, .5F, true));
+        event.registerEntityRenderer(EngenderProjectiles.ORB.get(), ManaOrbRenderer::new);
         event.registerEntityRenderer(EngenderProjectiles.SNOWBALL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(EngenderProjectiles.ARROW.get(), context ->
                 new ArrowRenderer<FriendlyArrow>(context) {
@@ -65,7 +66,11 @@ public final class FriendlyRenderers {
                                 ? "textures/entity/projectiles/arrow.png" : "textures/entity/projectiles/tipped_arrow.png");
                     }
                 });
-        event.registerEntityRenderer(EngenderProjectiles.SKULL.get(), WitherSkullRenderer::new);
+        event.registerEntityRenderer(EngenderProjectiles.SKULL.get(), context -> new WitherSkullRenderer(context) {
+            @Override public ResourceLocation getTextureLocation(net.minecraft.world.entity.projectile.WitherSkull skull) {
+                return FriendlyRenderer.skin("ageofminecraft:wither_storm_skull");
+            }
+        });
         event.registerEntityRenderer(EngenderProjectiles.MISSILE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(EngenderProjectiles.FANGS.get(), NoopRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.PORTAL.get(), PortalRenderer::new);

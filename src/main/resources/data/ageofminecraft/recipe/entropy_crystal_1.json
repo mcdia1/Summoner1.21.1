@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "rer",
+    "gmg",
+    "rer"
+  ],
+  "key": {
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "g": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "e": {
+      "item": "minecraft:ender_pearl"
+    },
+    "m": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:mana_collector",
+      "rank": 0
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:entropy_collector",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 0
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ package io.github.mcdia1.engender.entity.base;
 
 import io.github.mcdia1.engender.registry.EngenderAttributes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -21,13 +22,16 @@ public final class FriendlyFuse {
     private final boolean hybrid;
     private int duration = 30;
     private int radius = 3;
-    private boolean ignited;
+    private final EntityDataAccessor<Boolean> ignition;
     private boolean powered;
 
-    public FriendlyFuse(FriendlySpecies mob, boolean hybrid) {
+    public FriendlyFuse(FriendlySpecies mob, EntityDataAccessor<Boolean> ignition, boolean hybrid) {
+        this.ignition = ignition;
         this.mob = mob;
         this.hybrid = hybrid;
     }
+
+    private boolean isIgnited() { return mob.getEntityData().get(ignition); }
 
     public void charge() {
         powered = true;
@@ -37,7 +41,7 @@ public final class FriendlyFuse {
 
     public void save(CompoundTag tag) {
         tag.putBoolean("powered", powered);
-        tag.putBoolean("ignited", ignited);
+        tag.putBoolean("ignited", isIgnited());
         tag.putShort("Fuse", (short) duration);
         tag.putByte("ExplosionRadius", (byte) radius);
         tag.putInt("FuseProgress", mob.action());
@@ -47,16 +51,16 @@ public final class FriendlyFuse {
         powered = tag.getBoolean("powered");
         if (powered) charge();
         else mob.variant(0);
-        ignited = tag.getBoolean("ignited");
+        mob.getEntityData().set(ignition, tag.getBoolean("ignited"));
         if (tag.contains("Fuse")) duration = Math.clamp(tag.getInt("Fuse"), 1, 32767);
         if (tag.contains("ExplosionRadius")) radius = Math.clamp(tag.getInt("ExplosionRadius"), 0, 127);
         mob.action(Math.clamp(tag.getInt("FuseProgress"), 0, duration - 1));
     }
 
     public InteractionResult light(Player player, InteractionHand hand) {
-        if (mob.level() instanceof ServerLevel world && !ignited) {
+        if (mob.level() instanceof ServerLevel world && !isIgnited()) {
             if (mob.isOwner(player)) {
-                ignited = player.isCrouching();
+                mob.getEntityData().set(ignition, player.isCrouching());
                 if (powered) mob.heal(1);
                 else if (world.canSeeSky(mob.blockPosition())) {
                     LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(world);
@@ -65,7 +69,7 @@ public final class FriendlyFuse {
                         world.addFreshEntity(bolt);
                     }
                 } else mob.spawnAnim();
-            } else ignited = true;
+            } else mob.getEntityData().set(ignition, true);
             player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         }
         return InteractionResult.sidedSuccess(mob.level().isClientSide());
@@ -76,10 +80,10 @@ public final class FriendlyFuse {
         LivingEntity target = mob.enemy();
         double d = target == null ? Double.MAX_VALUE : mob.distanceToSqr(target);
         boolean special = (!hybrid || target != null) && mob.isHero() && mob.getSpecialAttackTimer() == 0;
-        if (special && d < 128) ignited = true;
+        if (special && d < 128) mob.getEntityData().set(ignition, true);
         boolean automatic = mob.getHealth() <= mob.getMaxHealth() / 2 && (d < 9 || mob.action() > 0)
                 && d <= 49 && target != null && mob.hasLineOfSight(target);
-        if (!ignited && !automatic) {
+        if (!isIgnited() && !automatic) {
             mob.action(Math.max(0, mob.action() - 1));
             return;
         }
@@ -88,7 +92,7 @@ public final class FriendlyFuse {
         mob.action(mob.action() + 1);
         if (mob.action() < duration) return;
         mob.action(0);
-        ignited = false;
+        mob.getEntityData().set(ignition, false);
         if (!hybrid && !special && !mob.isWild() && mob.getHealth() <= mob.getMaxHealth()
                 * mob.getAttributeValue(EngenderAttributes.INTELLIGENCE) * .01) return;
         float power = (special ? 20 : radius) * (powered ? 2 : 1);

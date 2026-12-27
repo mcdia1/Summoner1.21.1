@@ -48,6 +48,9 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.Vec3;
 
 public class EntityZombie extends FriendlyMount {
+    private static final EntityDataAccessor<Boolean> CONVERTING =
+            SynchedEntityData.defineId(EntityZombie.class, EntityDataSerializers.BOOLEAN);
+
     public EntityZombie(EntityType<? extends EntityZombie> type, Level level) {
         super(type, level);
         xpReward = 5;
@@ -72,16 +75,27 @@ public class EntityZombie extends FriendlyMount {
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
+        builder.define(CONVERTING, false);
         builder.define(PROFESSION, -1);
     }
 
     public void configureVariant(int kind) {
         variant(Math.clamp(kind, 0, 3));
-        if (variant() != 0) entityData.set(PROFESSION, -1);
+        if (variant() != 0) {
+            entityData.set(PROFESSION, -1);
+            setConversion(-1);
+        }
     }
 
     public int villagerProfession() { return entityData.get(PROFESSION); }
     private int conversion = -1;
+
+    public boolean isConverting() { return entityData.get(CONVERTING); }
+
+    private void setConversion(int ticks) {
+        conversion = Math.max(-1, ticks);
+        entityData.set(CONVERTING, conversion >= 0);
+    }
     private int helmets = 1;
     private double reinforcement = random.nextDouble() * 0.1;
 
@@ -101,7 +115,7 @@ public class EntityZombie extends FriendlyMount {
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
         if (isAlliedTo(player) && item.is(Items.GOLDEN_APPLE) && getOffhandItem().isEmpty()
-                && !isUsingItem() && villagerProfession() >= 0 && conversion < 0 && hasEffect(MobEffects.WEAKNESS)) {
+                && !isUsingItem() && villagerProfession() >= 0 && !isConverting() && hasEffect(MobEffects.WEAKNESS)) {
             if (!level().isClientSide()) {
                 setItemSlot(EquipmentSlot.OFFHAND, item.copyWithCount(1));
                 item.consume(1, player);
@@ -121,11 +135,11 @@ public class EntityZombie extends FriendlyMount {
 
     @Override
     protected void completeUsingItem() {
-        boolean cure = !level().isClientSide() && villagerProfession() >= 0 && conversion < 0 && hasEffect(MobEffects.WEAKNESS)
+        boolean cure = !level().isClientSide() && villagerProfession() >= 0 && !isConverting() && hasEffect(MobEffects.WEAKNESS)
                 && (getUseItem().is(Items.GOLDEN_APPLE) || getUseItem().is(Items.ENCHANTED_GOLDEN_APPLE));
         super.completeUsingItem();
         if (cure) {
-            conversion = 200;
+            setConversion(200);
             removeEffect(MobEffects.WEAKNESS);
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, conversion));
             playSound(SoundEvents.ZOMBIE_VILLAGER_CURE, 1, 1);
@@ -206,22 +220,25 @@ public class EntityZombie extends FriendlyMount {
                 new AttributeModifier(WOUNDED, boost, AttributeModifier.Operation.ADD_VALUE));
         rally(world, enemy());
         if (getClass() != EntityZombie.class) return;
-        if (!isBaby() && !isHero() && variant() != 1 && isSunBurnTick() && getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
+        if (!isBaby() && !isHero() && variant() != 1 && !isAntiMob() && isSunBurnTick() && getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
             if (helmets > 0) {
                 helmets--;
                 setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
             } else igniteForSeconds(8);
         }
-        if (conversion >= 0 && villagerProfession() >= 0 && --conversion <= 0) {
+        if (isConverting() && villagerProfession() >= 0 && --conversion <= 0) {
             EntityVillager cured = FriendlyEntities.VILLAGER.get().create(world);
-            if (cured == null) return;
+            if (cured == null) {
+                setConversion(20);
+                return;
+            }
             cured.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
             cured.setCustomName(getCustomName());
             cured.setProfession(villagerProfession());
             cured.setNoAi(isNoAi());
             cured.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200));
             if (addAlly(world, cured)) discard();
-            else conversion = 20;
+            else setConversion(20);
         }
     }
 
@@ -263,7 +280,7 @@ public class EntityZombie extends FriendlyMount {
         super.readAdditionalSaveData(tag);
         variant(tag.getInt("ZombieType"));
         entityData.set(PROFESSION, tag.getBoolean("IsVillager") ? tag.getInt("VillagerProfession") : -1);
-        conversion = tag.contains("ConversionTime") ? tag.getInt("ConversionTime") : -1;
+        setConversion(villagerProfession() >= 0 && tag.contains("ConversionTime") ? tag.getInt("ConversionTime") : -1);
         helmets = Math.max(0, tag.getInt("Helmets"));
         if (tag.contains("ReinforcementChance")) reinforcement = Math.clamp(tag.getDouble("ReinforcementChance"), 0, 1);
     }

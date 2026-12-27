@@ -6,11 +6,15 @@ import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
 import io.github.mcdia1.engender.entity.ai.IllusionFear;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.base.FriendlySpellcaster;
+import io.github.mcdia1.engender.entity.projectile.FriendlyArrow;
 import io.github.mcdia1.engender.registry.EngenderAttributes;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.EntityTypeTags;
@@ -28,7 +32,6 @@ import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
-import io.github.mcdia1.engender.entity.projectile.FriendlyArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -36,6 +39,14 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.neoforged.neoforge.common.Tags;
 
 public final class EntityIllusioner extends FriendlySpellcaster {
+    private static final EntityDataAccessor<Integer> DISGUISE_TIME =
+            SynchedEntityData.defineId(EntityIllusioner.class, EntityDataSerializers.INT);
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DISGUISE_TIME, 0);
+    }
+
     public EntityIllusioner(EntityType<? extends EntityIllusioner> type, Level level) {
         super(type, level);
         xpReward = 50;
@@ -55,7 +66,7 @@ public final class EntityIllusioner extends FriendlySpellcaster {
         });
     }
 
-    private int disguiseTime;
+    public int disguiseTicks() { return entityData.get(DISGUISE_TIME); }
     private UUID lastBlind;
 
     private void shoot(LivingEntity target, float power) {
@@ -76,7 +87,7 @@ public final class EntityIllusioner extends FriendlySpellcaster {
                             && prepare(Spell.ILLUSION, ally)) return;
                 }
             }
-            if (disguiseTime == 0) prepare(Spell.DISGUISE, this);
+            if (disguiseTicks() == 0) prepare(Spell.DISGUISE, this);
             return;
         }
         if (mirrorTicks() == 0 && prepare(Spell.MIRROR, target)) return;
@@ -102,7 +113,7 @@ public final class EntityIllusioner extends FriendlySpellcaster {
             case ILLUSION -> ((EntityFriendlyCreature)target).illusion(12000);
             case DISGUISE -> {
                 mirror(0);
-                disguiseTime = 12000;
+                entityData.set(DISGUISE_TIME, 12000);
                 variant(world.isDay() && world.canSeeSky(blockPosition()) ? 1 : getLevelIndex() < 50 ? 2 : 3);
             }
             case MIRROR -> mirror(1200);
@@ -125,8 +136,9 @@ public final class EntityIllusioner extends FriendlySpellcaster {
     public void aiStep() {
         super.aiStep();
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
-        if (disguiseTime > 0 && (--disguiseTime == 0 || invulnerableTime > 0)) {
-            disguiseTime = 0;
+        if (disguiseTicks() > 0) entityData.set(DISGUISE_TIME, disguiseTicks() - 1);
+        if (variant() != 0 && (disguiseTicks() == 0 || invulnerableTime > 0)) {
+            entityData.set(DISGUISE_TIME, 0);
             variant(0);
         }
     }
@@ -143,15 +155,15 @@ public final class EntityIllusioner extends FriendlySpellcaster {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("DiguiseID", variant());
-        tag.putInt("DiguiseTime", disguiseTime);
+        tag.putInt("DiguiseTime", disguiseTicks());
         if (lastBlind != null) tag.putUUID("LastBlind", lastBlind);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        disguiseTime = Math.max(0, tag.getInt("DiguiseTime"));
-        variant(disguiseTime == 0 ? 0 : Math.clamp(tag.getInt("DiguiseID"), 0, 3));
+        entityData.set(DISGUISE_TIME, Math.max(0, tag.getInt("DiguiseTime")));
+        variant(disguiseTicks() == 0 ? 0 : Math.clamp(tag.getInt("DiguiseID"), 0, 3));
         lastBlind = tag.hasUUID("LastBlind") ? tag.getUUID("LastBlind") : null;
     }
 }

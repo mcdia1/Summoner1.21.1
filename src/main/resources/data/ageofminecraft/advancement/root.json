@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "id": "ageofminecraft:convertingstaff"
+    },
+    "title": {
+      "translate": "advancements.engender.vanilla.root.title"
+    },
+    "description": {
+      "translate": "advancements.engender.vanilla.root.desc"
+    },
+    "background": "minecraft:textures/block/stone_bricks.png",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ageofminecraft:convertingstaff"
+          }
+        ]
+      }
+    },
+    "spawner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ageofminecraft:mob_spawner_spc"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "staff",
+      "spawner"
+    ]
+  ]
+}

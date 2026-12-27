@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lel",
+    "qdq",
+    "lel"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:obsidian"
+    },
+    "q": {
+      "item": "minecraft:ender_pearl"
+    },
+    "e": {
+      "item": "minecraft:diamond"
+    },
+    "d": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:entropy_collector",
+      "rank": 4
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:entropy_collector",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 5
+      }
+    }
+  }
+}

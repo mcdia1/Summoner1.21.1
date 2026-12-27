@@ -1,5 +1,7 @@
 package io.github.mcdia1.engender.entity.tier2;
 
+import io.github.mcdia1.engender.compat.LegacyOffers;
+import io.github.mcdia1.engender.compat.LegacyStacks;
 import io.github.mcdia1.engender.entity.ai.FarmGoal;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
@@ -12,6 +14,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -44,6 +49,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 public final class EntityVillager extends FriendlySpecies implements Merchant {
+    private static final EntityDataAccessor<Integer> CAREER =
+            SynchedEntityData.defineId(EntityVillager.class, EntityDataSerializers.INT);
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(CAREER, 0);
+    }
+
     public EntityVillager(EntityType<? extends EntityVillager> type, Level level) {
         super(type, level);
         xpReward = 5;
@@ -83,7 +96,7 @@ public final class EntityVillager extends FriendlySpecies implements Merchant {
     private MerchantOffers offers;
     private Tag unreadOffers, unreadInventory;
     private Player customer;
-    private int riches, career, careerLevel, reset, xp;
+    private int riches, careerLevel, reset, xp;
     private boolean willing;
 
     @Override
@@ -94,6 +107,7 @@ public final class EntityVillager extends FriendlySpecies implements Merchant {
         return result;
     }
 
+    public int career() { return entityData.get(CAREER); }
     public void setProfession(int profession) { variant(profession); }
 
     private boolean mayTrade(Player player) {
@@ -137,7 +151,7 @@ public final class EntityVillager extends FriendlySpecies implements Merchant {
         if (offers == null) {
             if (isClientSide() || unreadOffers != null) return new MerchantOffers();
             offers = new VillageOffers().create(level(), random);
-            career = 1;
+            entityData.set(CAREER, 1);
             careerLevel = 1;
         }
         return offers;
@@ -207,7 +221,7 @@ public final class EntityVillager extends FriendlySpecies implements Merchant {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Profession", variant());
-        tag.putInt("Career", career);
+        tag.putInt("Career", career());
         tag.putInt("CareerLevel", careerLevel);
         tag.putInt("Riches", riches);
         tag.putInt("TradeXp", xp);
@@ -223,24 +237,36 @@ public final class EntityVillager extends FriendlySpecies implements Merchant {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         variant(tag.getInt("Profession"));
-        career = tag.getInt("Career");
+        entityData.set(CAREER, tag.getInt("Career"));
         careerLevel = tag.getInt("CareerLevel");
         riches = tag.getInt("Riches");
         xp = tag.getInt("TradeXp");
         reset = Math.clamp(tag.getInt("Restock"), 0, 40);
         willing = tag.getBoolean("Willing");
         inventory.clearContent();
-        unreadInventory = tag.get("Inventory");
-        if (unreadInventory instanceof ListTag list && list.size() <= inventory.getContainerSize()
-                && list.stream().allMatch(entry -> entry instanceof CompoundTag stack && !stack.contains("Count")
-                        && ItemStack.parse(registryAccess(), entry).isPresent())) {
-            inventory.fromTag(list, registryAccess());
-            unreadInventory = null;
+        unreadInventory = tag.contains("Inventory") ? tag.get("Inventory").copy() : null;
+        if (unreadInventory instanceof ListTag list && list.size() <= inventory.getContainerSize()) {
+            var decoded = new java.util.ArrayList<ItemStack>();
+            for (Tag entry : list) {
+                if (!(entry instanceof CompoundTag stack)) break;
+                ItemStack item = LegacyStacks.read(registryAccess(), stack);
+                if (item.isEmpty()) break;
+                decoded.add(item);
+            }
+            if (decoded.size() == list.size()) {
+                for (int i = 0; i < decoded.size(); i++) inventory.setItem(i, decoded.get(i));
+                unreadInventory = null;
+            }
         }
         customer = null;
-        unreadOffers = tag.get("Offers");
-        offers = unreadOffers == null ? null : MerchantOffers.CODEC.parse(
-                registryAccess().createSerializationContext(NbtOps.INSTANCE), unreadOffers).result().orElse(null);
+        unreadOffers = tag.contains("Offers") ? tag.get("Offers").copy() : null;
+        if (unreadOffers == null) offers = null;
+        else if (unreadOffers instanceof CompoundTag original && LegacyOffers.matches(original)) {
+            offers = LegacyOffers.read(level(), original);
+        } else {
+            offers = MerchantOffers.CODEC.parse(registryAccess().createSerializationContext(NbtOps.INSTANCE),
+                    unreadOffers).result().orElse(null);
+        }
         if (offers != null) unreadOffers = null;
     }
 }

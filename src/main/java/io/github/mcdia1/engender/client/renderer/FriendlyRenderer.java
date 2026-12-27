@@ -21,10 +21,16 @@ import java.util.function.Predicate;
 class FriendlyRenderer<T extends EntityFriendlyCreature, M extends EntityModel<T>> extends MobRenderer<T, M> {
     private final ResourceLocation texture;
 
+    static ResourceLocation skin(String name) {
+        ResourceLocation id = ResourceLocation.parse(name);
+        String directory = id.getNamespace().equals("minecraft") ? "textures/entity/" : "textures/entities/";
+        return id.withPath(directory + id.getPath() + ".png");
+    }
+
     FriendlyRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer,
                      Function<ModelPart, M> model, String texture, float shadow) {
         super(context, model.apply(context.bakeLayer(layer)), shadow);
-        this.texture = ResourceLocation.withDefaultNamespace("textures/entity/" + texture + ".png");
+        this.texture = skin(texture);
         addLayer(new FriendlyAttachments<>(this, context, layer));
         if (layer == ModelLayers.ZOMBIE || layer == ModelLayers.ZOMBIFIED_PIGLIN || layer == ModelLayers.SKELETON)
             addLayer(new ElytraLayer<>(this, context.getModelSet()));

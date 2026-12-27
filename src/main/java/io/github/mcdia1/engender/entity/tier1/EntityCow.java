@@ -2,7 +2,6 @@ package io.github.mcdia1.engender.entity.tier1;
 
 import io.github.mcdia1.engender.entity.base.FriendlyMount;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -21,7 +20,6 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 
 public class EntityCow extends FriendlyMount {
@@ -89,9 +87,6 @@ public class EntityCow extends FriendlyMount {
 
     @Override
     protected double jumpStrength() { return 0.8 * getFittness(); }
-
-    @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() { return EntityType.COW.getDefaultLootTable(); }
 
     @Override
     protected float getSoundVolume() { return 0.4F; }

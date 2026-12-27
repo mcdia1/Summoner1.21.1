@@ -5,6 +5,9 @@ import io.github.mcdia1.engender.entity.tier3.EntityZombie;
 import io.github.mcdia1.engender.registry.EngenderSounds;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -28,13 +31,21 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 public final class EntityPigZombie extends EntityZombie {
+    private static final EntityDataAccessor<Boolean> OLD_SKIN =
+            SynchedEntityData.defineId(EntityPigZombie.class, EntityDataSerializers.BOOLEAN);
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(OLD_SKIN, false);
+    }
+
     public EntityPigZombie(EntityType<? extends EntityPigZombie> type, Level level) {
         super(type, level);
         xpReward = 5;
     }
 
     private int anger, soundDelay;
-    private boolean oldSkin;
+    public boolean hasOldSkin() { return entityData.get(OLD_SKIN); }
     private static final AttributeModifier RAGE = new AttributeModifier(
             ResourceLocation.fromNamespaceAndPath(EngenderMod.MOD_ID, "pigman_rage"), .075, AttributeModifier.Operation.ADD_VALUE);
 
@@ -103,13 +114,13 @@ public final class EntityPigZombie extends EntityZombie {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putShort("Anger", (short)anger);
-        tag.putBoolean("OldPEPigman", oldSkin);
+        tag.putBoolean("OldPEPigman", hasOldSkin());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         anger = Math.max(0, tag.getShort("Anger"));
-        oldSkin = tag.getBoolean("OldPEPigman");
+        entityData.set(OLD_SKIN, tag.getBoolean("OldPEPigman"));
     }
 }

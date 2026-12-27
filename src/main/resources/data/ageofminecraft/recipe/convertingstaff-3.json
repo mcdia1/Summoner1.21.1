@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xax",
+    "bob",
+    "xax"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:gold_block"
+    },
+    "a": {
+      "item": "minecraft:obsidian"
+    },
+    "b": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "o": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:convertingstaff",
+      "rank": 1
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:convertingstaff",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 2
+      }
+    }
+  }
+}

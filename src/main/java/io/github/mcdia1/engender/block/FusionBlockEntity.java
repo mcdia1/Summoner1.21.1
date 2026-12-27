@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.block;
 
+import io.github.mcdia1.engender.compat.LegacyStacks;
 import io.github.mcdia1.engender.entity.effect.ManaOrb;
 import io.github.mcdia1.engender.item.FusionItem;
 import io.github.mcdia1.engender.item.ManaCollector;
@@ -11,6 +12,8 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -38,6 +41,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     private int mana, entropy, progress, duration;
     private ResourceLocation activeInput;
     private Component customName;
+    private Tag unreadItems;
     private boolean dropped;
 
     public FusionBlockEntity(BlockPos pos, BlockState state) {
@@ -45,7 +49,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     }
 
     @Override public boolean stillValid(Player player) {
-        return !isRemoved() && !dropped && level == player.level() && level.getBlockEntity(worldPosition) == this
+        return player.isAlive() && !player.isSpectator() && !isRemoved() && !dropped && unreadItems == null && level == player.level() && level.getBlockEntity(worldPosition) == this
                 && player.distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 64;
     }
     @Override public int getContainerSize() { return stacks.size(); }
@@ -53,6 +57,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     @Override public ItemStack getItem(int slot) { return stacks.get(slot); }
     @Override public void clearContent() { stacks.clear(); setChanged(); }
     @Override public void setItem(int slot, ItemStack stack) {
+        if (unreadItems != null) return;
         stack.limitSize(getMaxStackSize(stack));
         stacks.set(slot, stack);
         setChanged();
@@ -64,6 +69,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     }
     @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(stacks, slot); }
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (unreadItems != null) return false;
         return slot == 0 && stack.getItem() instanceof FusionItem || slot == 1 && stack.getItem() instanceof ManaCollector;
     }
 
@@ -104,7 +110,8 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.saveAdditional(tag, lookup);
-        ContainerHelper.saveAllItems(tag, stacks, lookup);
+        if (unreadItems == null) ContainerHelper.saveAllItems(tag, stacks, lookup);
+        else tag.put("Items", unreadItems.copy());
         tag.putInt("Mana", mana);
         tag.putInt("Entropy", entropy);
         if (activeInput != null) tag.putString("RecipeInput", activeInput.toString());
@@ -114,20 +121,41 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     }
 
     private void readBalances(CompoundTag tag) {
-        mana = Math.clamp(tag.getInt("Mana"), 0, MAX_MANA);
+        // 1.12 narrowed a non-negative balance to a short. Only its low 16 bits survived.
+        mana = tag.contains("Mana", Tag.TAG_SHORT) ? Short.toUnsignedInt(tag.getShort("Mana"))
+                : Math.clamp(tag.getInt("Mana"), 0, MAX_MANA);
         entropy = Math.clamp(tag.getInt("Entropy"), 0, MAX_ENTROPY);
+    }
+
+    // Publish the inventory only after the entire list is decoded. Don't let a hopper overwrite a failed import.
+    private void loadStacks(Tag items, HolderLookup.Provider lookup) {
+        unreadItems = items == null ? null : items.copy();
+        if (!(items instanceof ListTag list) || list.size() > stacks.size()) return;
+        NonNullList<ItemStack> decoded = NonNullList.withSize(stacks.size(), ItemStack.EMPTY);
+        for (Tag entry : list) {
+            if (!(entry instanceof CompoundTag stack) || !stack.contains("Slot", Tag.TAG_ANY_NUMERIC)) return;
+            int slot = stack.getInt("Slot");
+            if (slot < 0 || slot >= stacks.size() || !decoded.get(slot).isEmpty()) return;
+            ItemStack value = LegacyStacks.read(lookup, stack);
+            if (value.isEmpty()) return;
+            decoded.set(slot, value);
+        }
+        for (int i = 0; i < decoded.size(); i++) stacks.set(i, decoded.get(i));
+        unreadItems = null;
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
         stacks.clear();
-        ContainerHelper.loadAllItems(tag, stacks, lookup);
+        loadStacks(tag.get("Items"), lookup);
         readBalances(tag);
         activeInput = tag.contains("RecipeInput") ? ResourceLocation.tryParse(tag.getString("RecipeInput"))
                 : stacks.get(0).isEmpty() ? null : BuiltInRegistries.ITEM.getKey(stacks.get(0).getItem());
         duration = Math.clamp(tag.getInt("CookTimeTotal"), 0, 24000);
         progress = Math.clamp(tag.getInt("CookTime"), 0, Math.max(0, duration - 1));
-        customName = tag.contains("CustomName") ? parseCustomNameSafe(tag.getString("CustomName"), lookup) : null;
+        String name = tag.getString("CustomName");
+        boolean plainName = tag.contains("CookTime", Tag.TAG_SHORT) || tag.contains("Mana", Tag.TAG_SHORT);
+        customName = name.isEmpty() ? null : plainName ? Component.literal(name) : parseCustomNameSafe(name, lookup);
     }
 
     @Override protected void collectImplicitComponents(DataComponentMap.Builder builder) {
@@ -142,7 +170,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     }
 
     void serverTick() {
-        if (dropped || isRemoved()) return;
+        if (dropped || isRemoved() || unreadItems != null) return;
         ItemStack source = stacks.get(1);
         if (source.getItem() instanceof ManaCollector collector) {
             int m = collector.drain(source, false, Math.min(MAX_MANA - mana, collector.balance(source, false) > 201 ? 200 : 1));

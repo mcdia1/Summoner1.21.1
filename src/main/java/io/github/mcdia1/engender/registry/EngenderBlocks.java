@@ -4,6 +4,7 @@ import io.github.mcdia1.engender.block.FusionBlock;
 import io.github.mcdia1.engender.block.FusionBlockEntity;
 import io.github.mcdia1.engender.block.FusionMenu;
 import io.github.mcdia1.engender.block.GuardBlock;
+import io.github.mcdia1.engender.menu.StatusMenu;
 import java.util.function.Supplier;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -20,6 +21,9 @@ public final class EngenderBlocks {
 
     public static final Supplier<MenuType<FusionMenu>> MENU = EngenderRegistries.MENUS.register("mob_spawner_spc",
             () -> new MenuType<>(FusionMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final Supplier<MenuType<StatusMenu>> STATUS = EngenderRegistries.MENUS.register("status",
+            () -> new MenuType<>(StatusMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     private EngenderBlocks() {}
 

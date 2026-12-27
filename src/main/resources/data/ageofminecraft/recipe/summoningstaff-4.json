@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xax",
+    "bob",
+    "xax"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:emerald_block"
+    },
+    "a": {
+      "item": "minecraft:beacon"
+    },
+    "b": {
+      "item": "minecraft:ender_eye"
+    },
+    "o": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:summoningstaff",
+      "rank": 2
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:summoningstaff",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 3
+      }
+    }
+  }
+}

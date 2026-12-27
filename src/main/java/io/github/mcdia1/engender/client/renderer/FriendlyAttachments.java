@@ -8,7 +8,10 @@ import io.github.mcdia1.engender.entity.tier2.EntitySnowman;
 import io.github.mcdia1.engender.entity.tier3.EntitySkeleton;
 import io.github.mcdia1.engender.entity.tier3.EntitySpider;
 import io.github.mcdia1.engender.entity.tier3.EntityZombie;
+import io.github.mcdia1.engender.entity.tier4.EntityCreeder;
 import io.github.mcdia1.engender.entity.tier4.EntityEnderman;
+import io.github.mcdia1.engender.entity.tier4.EntityIceSpider;
+import io.github.mcdia1.engender.entity.tier4.EntityPrisonSpider;
 import io.github.mcdia1.engender.entity.tier4.EntityWitch;
 import io.github.mcdia1.engender.entity.tier5.EntityEversource;
 import io.github.mcdia1.engender.entity.tier5.EntityIronGolem;
@@ -120,7 +123,7 @@ final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends Enti
         }
         if (gel != null && root != null) {
             gel.copyFrom(root);
-            gel.render(pose, buffers.getBuffer(RenderType.entityTranslucent(texture("slime/slime"))),
+            gel.render(pose, buffers.getBuffer(RenderType.entityTranslucent(getTextureLocation(mob))),
                     light, OverlayTexture.NO_OVERLAY);
         }
         if (!disguised) glow(pose, buffers, mob, age);
@@ -161,21 +164,9 @@ final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends Enti
             if (mob instanceof EntitySnowman snow && snow.variant() == 0)
                 headItem(pose, buffers, light, mob, root, new ItemStack(Items.CARVED_PUMPKIN));
             if (mob instanceof EntityEversource) {
-                pose.pushPose();
-                try {
-                    anchor(pose, root, "head");
-                    pose.translate(-.15, -.44, -.2);
-                    pose.scale(.3F, .1F, .3F);
-                    context.getBlockRenderDispatcher().renderSingleBlock(Blocks.GOLD_BLOCK.defaultBlockState(), pose, buffers,
-                            light, OverlayTexture.NO_OVERLAY);
-                } finally { pose.popPose(); }
-                pose.pushPose();
-                try {
-                    pose.translate(-.065, .86, -.33);
-                    pose.scale(.13F, .13F, .05F);
-                    context.getBlockRenderDispatcher().renderSingleBlock(Blocks.GOLD_BLOCK.defaultBlockState(), pose, buffers,
-                            light, OverlayTexture.NO_OVERLAY);
-                } finally { pose.popPose(); }
+                ResourceLocation overlay = FriendlyRenderer.skin("ageofminecraft:eversource_overlay");
+                getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(overlay)),
+                        light, OverlayTexture.NO_OVERLAY);
             }
         }
     }
@@ -212,7 +203,10 @@ final class FriendlyAttachments<T extends EntityFriendlyCreature, M extends Enti
 
     private void glow(PoseStack pose, MultiBufferSource buffers, T mob, float age) {
         if (mob instanceof EntitySpider || mob instanceof EntityEnderman) {
-            ResourceLocation skin = texture(mob instanceof EntityEnderman ? "enderman/enderman_eyes" : "spider_eyes");
+            ResourceLocation skin = FriendlyRenderer.skin(mob instanceof EntityEnderman ? "enderman/enderman_eyes"
+                    : mob instanceof EntityCreeder ? "ageofminecraft:creeder_eyes"
+                    : mob instanceof EntityIceSpider ? "ageofminecraft:ice_spider_eyes"
+                    : mob instanceof EntityPrisonSpider ? "ageofminecraft:prison_spider_eyes" : "spider_eyes");
             getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(skin)), 15728880, OverlayTexture.NO_OVERLAY);
         }
         boolean aura = mob instanceof EntityWither wither && wither.armored() && mob.isAlive();

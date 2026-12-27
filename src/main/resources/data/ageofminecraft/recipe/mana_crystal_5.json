@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lel",
+    "qdq",
+    "lel"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:obsidian"
+    },
+    "q": {
+      "item": "minecraft:magma_cream"
+    },
+    "e": {
+      "item": "minecraft:quartz_block"
+    },
+    "d": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:mana_collector",
+      "rank": 3
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:mana_collector",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 4
+      }
+    }
+  }
+}

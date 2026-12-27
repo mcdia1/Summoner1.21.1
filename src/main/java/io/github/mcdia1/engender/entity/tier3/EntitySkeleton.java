@@ -4,6 +4,7 @@ import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyBowGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
 import io.github.mcdia1.engender.entity.base.FriendlySpecies;
+import io.github.mcdia1.engender.entity.projectile.FriendlyArrow;
 import io.github.mcdia1.engender.registry.EngenderSounds;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
@@ -22,7 +23,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import io.github.mcdia1.engender.entity.projectile.FriendlyArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -82,7 +82,7 @@ public final class EntitySkeleton extends FriendlySpecies {
     public void aiStep() {
         super.aiStep();
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
-        if (variant() != 1 && !isHero() && !isBaby() && isSunBurnTick() && getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
+        if (variant() != 1 && !isHero() && !isBaby() && !isAntiMob() && isSunBurnTick() && getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
             if (helmets > 0) {
                 helmets--;
                 setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));

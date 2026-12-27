@@ -4,12 +4,10 @@ import io.github.mcdia1.engender.entity.base.FriendlyMount;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -35,7 +33,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.IShearable;
 
@@ -204,13 +201,6 @@ public final class EntitySheep extends FriendlyMount implements IShearable {
             Vec3 point = getEyePosition().lerp(end, i / 255.0);
             level().addParticle(ParticleTypes.END_ROD, point.x, point.y, point.z, 0, 0.01, 0);
         }
-    }
-
-    @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        if (isSheared()) return EntityType.SHEEP.getDefaultLootTable();
-        return ResourceKey.create(Registries.LOOT_TABLE,
-                ResourceLocation.withDefaultNamespace("entities/sheep/" + color().getName()));
     }
 
     @Override

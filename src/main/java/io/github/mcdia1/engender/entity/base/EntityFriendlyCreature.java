@@ -4,6 +4,9 @@ import com.mojang.logging.LogUtils;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.combat.EngenderCombat;
 import io.github.mcdia1.engender.combat.FriendlyDamage;
+import io.github.mcdia1.engender.compat.LegacyStacks;
+import io.github.mcdia1.engender.config.EngenderConfig;
+import io.github.mcdia1.engender.dialogue.Dialogue;
 import io.github.mcdia1.engender.entity.ai.FriendlyTargetGoal.Trigger;
 import io.github.mcdia1.engender.entity.ai.FriendlyTargetGoal;
 import io.github.mcdia1.engender.entity.ai.GuardGoal;
@@ -14,6 +17,7 @@ import io.github.mcdia1.engender.nexudium.EngenderTeam;
 import io.github.mcdia1.engender.nexudium.Nexudium;
 import io.github.mcdia1.engender.progression.FriendlyProgress;
 import io.github.mcdia1.engender.progression.FriendlyStat;
+import io.github.mcdia1.engender.progression.FriendlyTrigger;
 import io.github.mcdia1.engender.registry.EngenderAttributes;
 import io.github.mcdia1.engender.registry.EngenderBlocks;
 import io.github.mcdia1.engender.registry.EngenderGameRules;
@@ -24,7 +28,9 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -117,7 +123,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
     }
 
     protected final void startingLevel(int index) {
-        if (!level().isClientSide()) entityData.set(TOTAL_EXP, FriendlyProgress.threshold(Math.clamp(index, 0, FriendlyProgress.MAX_INDEX)));
+        if (!level().isClientSide()) entityData.set(TOTAL_EXP, FriendlyProgress.threshold(Math.clamp(index, 0, FriendlyProgress.maxIndex())));
     }
 
     public float getTotalEXP() {
@@ -159,8 +165,8 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
         removeAllEffects();
         addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200));
         setEnergy(100);
-        boolean maximum = next == FriendlyProgress.MAX_INDEX;
-        boolean challenge = next == FriendlyProgress.MAX_INDEX - 1;
+        boolean maximum = next == FriendlyProgress.maxIndex();
+        boolean challenge = next == FriendlyProgress.maxIndex() - 1;
         if (maximum || challenge) {
             ExperienceOrb.award(server, position(), 10 + random.nextInt(40));
         }
@@ -194,6 +200,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
         if (conversionSteps >= threshold) {
             conversionSteps = 0;
             setOwnerId(player.getUUID());
+            if (player instanceof ServerPlayer serverPlayer) FriendlyTrigger.converted(serverPlayer, this);
             playSound(EngenderSounds.CONVERTED.value(), 3, 1);
         } else {
             conversionSteps++;
@@ -203,9 +210,12 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
     }
 
     public final void copyFormTraits(EntityFriendlyCreature original) {
-        setOwnerId(original.getOwnerUUID());
+        if (original.pendingOwner != null) applyOwner(new OwnerData(null, original.pendingOwner.unresolved().copy()));
+        else setOwnerId(original.getOwnerUUID());
         setHero(original.isHero());
-        lastChance = original.lastChance;
+        entityData.set(LAST_CHANCE, original.hasLastChance());
+        entityData.set(ANTI, original.isAntiMob());
+        setSitResting(original.isSitResting());
         setGrowingAge(original.age);
         entityData.set(TOTAL_EXP, original.getTotalEXP());
         setCustomName(original.getCustomName());
@@ -224,6 +234,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
             conversionDelay = 40;
             conversionSteps--;
         }
+        if (getPolymorphTime() > 0) setPolymorphTime(getPolymorphTime() - 1);
         if (mirrorTicks() > 0) mirror(mirrorTicks() - 1);
         if (illusionTicks() > 0) illusion(illusionTicks() - 1);
         if (!hasLimitedLife() || --lifeTicks > 0) return;
@@ -239,11 +250,68 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
     }
     private int protection = 20;
     private int meleeDelay;
-    private boolean lastChance;
+    private static final EntityDataAccessor<Boolean> LAST_CHANCE =
+            SynchedEntityData.defineId(EntityFriendlyCreature.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> ANTI =
+            SynchedEntityData.defineId(EntityFriendlyCreature.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> RESTING =
+            SynchedEntityData.defineId(EntityFriendlyCreature.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> MORPH_TIME =
+            SynchedEntityData.defineId(EntityFriendlyCreature.class, EntityDataSerializers.INT);
+
+    // Full caster data stays server-side, even for unsupported legacy forms.
+    @Nullable private Tag morphOrigin;
+    @Nullable private CompoundTag unreadBook;
+
+    private void restoreReadingBook(CompoundTag tag) {
+        unreadBook = null;
+        Tag input = tag.get("CurrentBook");
+        if (tag.getInt("BookID") == 0 && tag.getInt("BookDurability") == 0) {
+            if (input == null) return;
+            if (input instanceof ListTag list && (list.isEmpty()
+                    || list.size() == 1 && list.get(0) instanceof CompoundTag item && item.isEmpty())) return;
+        }
+        // Reopening an unresolved save after the hand becomes empty must not mint another book.
+        ItemStack book = tag.getBoolean("EngenderUnresolvedBook") ? ItemStack.EMPTY : LegacyStacks.book(registryAccess(), tag);
+        if (!book.isEmpty() && getMainHandItem().isEmpty()) {
+            setItemSlot(EquipmentSlot.MAINHAND, book);
+            setGuaranteedDrop(EquipmentSlot.MAINHAND);
+            return;
+        }
+        // Keep conflicting legacy data separate from live equipment. Never replace a held item.
+        unreadBook = new CompoundTag();
+        unreadBook.putBoolean("EngenderUnresolvedBook", true);
+        for (String key : new String[]{"CurrentBook", "BookID", "BookDurability"}) {
+            if (tag.contains(key)) unreadBook.put(key, tag.get(key).copy());
+        }
+    }
+
+    public final boolean hasLastChance() { return entityData.get(LAST_CHANCE); }
+    public final boolean isAntiMob() { return entityData.get(ANTI); }
+    public final boolean isSitResting() { return entityData.get(RESTING); }
+    public final int getPolymorphTime() { return entityData.get(MORPH_TIME); }
+
+    protected final void setPolymorphTime(int ticks) {
+        if (!level().isClientSide()) entityData.set(MORPH_TIME, Math.max(0, ticks));
+    }
+
+    @Nullable protected final CompoundTag morphOrigin() {
+        return morphOrigin instanceof CompoundTag snapshot ? snapshot : null;
+    }
+
+    protected final void setMorphOrigin(CompoundTag snapshot) {
+        morphOrigin = snapshot.copy();
+    }
+
+    public final void setSitResting(boolean resting) {
+        if (level().isClientSide()) return;
+        entityData.set(RESTING, resting);
+        if (resting) getNavigation().stop();
+    }
 
     public final boolean grantLastChance() {
-        if (!isAlive() || lastChance || hasLimitedLife()) return false;
-        if (!level().isClientSide()) lastChance = true;
+        if (!isAlive() || hasLastChance() || hasLimitedLife()) return false;
+        if (!level().isClientSide()) entityData.set(LAST_CHANCE, true);
         return true;
     }
     private boolean experiencePending;
@@ -446,6 +514,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
             gainExperience(amount);
         }
         boolean taken = super.hurt(source, amount);
+        if (taken && isSitResting()) setSitResting(false);
         if (taken && illusionTicks() > 0) {
             illusion(0);
             spawnAnim();
@@ -467,8 +536,8 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
     @Override
     public void die(DamageSource source) {
         if (dead || isRemoved()) return;
-        if (lastChance && !level().isClientSide()) {
-            lastChance = false;
+        if (hasLastChance() && !level().isClientSide()) {
+            entityData.set(LAST_CHANCE, false);
             protection = 200;
             setHealth(1);
             removeAllEffects();
@@ -486,8 +555,21 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
             return;
         }
         super.die(source);
-        if (dead && !level().isClientSide()) stopGoals();
-        if (dead && getOwner() instanceof ServerPlayer player) {
+        if (dead && level() instanceof ServerLevel world) {
+            stopGoals();
+            if (EngenderConfig.MESSAGES.get() && (isHero() || isEngenderBoss())) {
+                Player owner = getOwner();
+                String name = getName().getString();
+                for (ServerPlayer viewer : world.getServer().getPlayerList().getPlayers()) {
+                    boolean own = isOwner(viewer);
+                    String text = own ? "Your " + name + " was slain!"
+                            : name + (owner == null ? "" : " of " + owner.getName().getString() + "'s forces") + " was slain";
+                    new Dialogue("", text, false, own ? Dialogue.TEXT_ENEMY : Dialogue.TEXT_ALLY,
+                            own ? Dialogue.BACKGROUND_ENEMY : Dialogue.BACKGROUND_ALLY).sendTo(viewer);
+                }
+            }
+        }
+        if (dead && EngenderConfig.MESSAGES.get() && getOwner() instanceof ServerPlayer player) {
             player.sendSystemMessage(getCombatTracker().getDeathMessage());
         }
     }
@@ -704,6 +786,14 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
         Player owner = getOwner();
         boolean unavailable = !isWild() && (owner == null || !owner.isAlive() || owner.isSpectator());
         if (unavailable && !ownerUnavailable) stopGoals();
+        if (tickCount > 0 && tickCount % 300 == 0 && guard == null && getTarget() == null
+                && !isPassenger() && !isVehicle() && onGround() && !getNavigation().isDone()
+                && getDeltaMovement().horizontalDistanceSqr() == 0) setSitResting(true);
+        if (isSitResting()) {
+            if (guard != null || getTarget() != null || isVehicle() || isPassenger()
+                    || owner != null && distanceToSqr(owner) > 100) setSitResting(false);
+            else getNavigation().stop();
+        }
         if (hasEffect(MobEffects.CONFUSION) && tickCount % 10 == 0) getNavigation().stop();
         ownerUnavailable = unavailable;
         LivingEntity target = getTarget();
@@ -736,6 +826,10 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
         builder.define(ENERGY, 100F);
         builder.define(OWNER_ID, Optional.empty());
         builder.define(OWNER_UNRESOLVED, false);
+        builder.define(LAST_CHANCE, false);
+        builder.define(ANTI, false);
+        builder.define(RESTING, false);
+        builder.define(MORPH_TIME, 0);
     }
 
     @Override
@@ -829,7 +923,12 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
         tag.putBoolean("IsBaby", isBaby());
         tag.putFloat("FakeHealth", getFakeHealth());
         tag.putBoolean("Hero", isHero());
-        tag.putBoolean("LastChance", lastChance);
+        tag.putBoolean("LastChance", hasLastChance());
+        tag.putBoolean("Anti", isAntiMob());
+        tag.putBoolean("SitResting", isSitResting());
+        tag.putInt("MorphTime", getPolymorphTime());
+        if (unreadBook != null) tag.merge(unreadBook);
+        if (morphOrigin != null) tag.put("PolymorpherData", morphOrigin.copy());
         tag.putInt("SAT", getSpecialAttackTimer());
         tag.putInt("MirrorTime", mirrorTicks());
         tag.putInt("IllusionTime", illusionTicks());
@@ -854,7 +953,13 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
                     ? new BlockPos(tag.getInt("GPX"), tag.getInt("GPY"), tag.getInt("GPZ")) : null);
             setHero(tag.getBoolean("Hero"));
             setFakeHealth(tag.getFloat("FakeHealth"));
-            lastChance = tag.getBoolean("LastChance");
+            entityData.set(LAST_CHANCE, tag.getBoolean("LastChance"));
+            entityData.set(ANTI, tag.getBoolean("Anti"));
+            setSitResting(tag.getBoolean("SitResting"));
+            setPolymorphTime(tag.getInt("MorphTime"));
+            restoreReadingBook(tag);
+            Tag snapshot = tag.get("PolymorpherData");
+            morphOrigin = snapshot == null ? null : snapshot.copy();
             setSpecialAttackTimer(tag.getInt("SAT"));
             mirror(tag.getInt("MirrorTime"));
             illusion(tag.getInt("IllusionTime"));
@@ -931,5 +1036,19 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
                 }
             }
         }
+    }
+
+    public static boolean isBossType(String id) {
+        return switch (id) {
+            case "ageofminecraft:abomniablesnowmanhelpful", "ageofminecraft:enderdragonhelpful",
+                    "ageofminecraft:ghastherhelpful", "ageofminecraft:witherbosshelpful",
+                    "ageofminecraft:witherbosscommandblockhelpful", "ageofminecraft:witherstormbosshelpful",
+                    "ageofminecraft:darkness" -> true;
+            default -> false;
+        };
+    }
+
+    public final boolean isEngenderBoss() {
+        return isBossType(BuiltInRegistries.ENTITY_TYPE.getKey(getType()).toString());
     }
 }

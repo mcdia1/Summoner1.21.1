@@ -17,6 +17,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.EntityTypeTags;
@@ -36,6 +37,7 @@ import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.entity.projectile.WitherSkull;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
@@ -180,14 +182,18 @@ public final class VanillaImpacts {
 
     private static void splash(ServerLevel world, ThrownPotion shot, EntityFriendlyCreature witch, Vec3 point) {
         PotionContents potion = shot.getItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-        world.levelEvent(2002, BlockPos.containing(point), potion.getColor());
+        CompoundTag legacy = shot.getItem().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        int color = potion.customColor().orElseGet(() -> legacy.contains("CustomPotionColor", Tag.TAG_ANY_NUMERIC)
+                ? legacy.getInt("CustomPotionColor") : potion.getColor()) & 0xffffff;
+        world.levelEvent(2002, BlockPos.containing(point), color);
         if (shot.getItem().is(Items.LINGERING_POTION)) {
             List<MobEffectInstance> effects = new ArrayList<>();
             for (MobEffectInstance effect : potion.getAllEffects()) {
                 effects.add(new MobEffectInstance(effect.getEffect(), Math.max(1, effect.getDuration() / 4), effect.getAmplifier()));
             }
-            FriendlyCloud.spawn(world, witch, point, FriendlyCloud.Kind.POTION, 3, 600, -.005F,
+            FriendlyCloud cloud = FriendlyCloud.spawn(world, witch, point, FriendlyCloud.Kind.POTION, 3, 600, -.005F,
                     effects.toArray(MobEffectInstance[]::new));
+            cloud.setPotionColor(color);
             return;
         }
         for (LivingEntity target : world.getEntitiesOfClass(LivingEntity.class, new AABB(point, point).inflate(4, 2, 4),

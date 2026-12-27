@@ -1,0 +1,434 @@
+{
+  "pegunfire": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.firework_rocket.blast"
+      }
+    ]
+  },
+  "pegunjam": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.dispenser.fail"
+      }
+    ]
+  },
+  "slashflesh": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.player.attack.sweep"
+      }
+    ]
+  },
+  "spawnmob": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.evoker.prepare_summon"
+      }
+    ]
+  },
+  "bossbirth": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.wither.spawn"
+      }
+    ]
+  },
+  "battlecry": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.ravager.roar"
+      }
+    ]
+  },
+  "horndragon": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.ender_dragon.growl"
+      }
+    ]
+  },
+  "hornmorallity": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:event.raid.horn"
+      }
+    ]
+  },
+  "converting": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.zombie_villager.cure"
+      }
+    ]
+  },
+  "converted": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.zombie_villager.converted"
+      }
+    ]
+  },
+  "herobirth": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:ui.toast.challenge_complete"
+      }
+    ]
+  },
+  "chaos": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.illusioner.cast_spell"
+      }
+    ]
+  },
+  "portalcreation": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.end_portal.spawn"
+      }
+    ]
+  },
+  "portalexist": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.portal.ambient"
+      }
+    ]
+  },
+  "portalambient": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.portal.trigger"
+      }
+    ]
+  },
+  "buildingdeath": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.generic.explode"
+      }
+    ]
+  },
+  "lightningshot": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.lightning_bolt.thunder"
+      }
+    ]
+  },
+  "heresjohnny": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.zombie.break_wooden_door"
+      }
+    ]
+  },
+  "magicmissilefire": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.shulker.shoot"
+      }
+    ]
+  },
+  "amalgamate": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.enchantment_table.use"
+      }
+    ]
+  },
+  "jzaharshout": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.warden.roar"
+      }
+    ]
+  },
+  "blast": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.generic.explode"
+      }
+    ]
+  },
+  "commandblockwitherspawn": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.wither.spawn"
+      }
+    ]
+  },
+  "commandblockwitheridle": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.wither.ambient"
+      }
+    ]
+  },
+  "commandblockwithergrow": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.sculk_catalyst.bloom"
+      }
+    ]
+  },
+  "commandblockwitherhum": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.beacon.ambient"
+      }
+    ]
+  },
+  "witherstormfirstroar": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.ender_dragon.growl"
+      }
+    ]
+  },
+  "witherstormfinish": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.wither.death"
+      }
+    ]
+  },
+  "witherstormambient": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.warden.ambient"
+      }
+    ]
+  },
+  "witherstormroar": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.warden.roar"
+      }
+    ]
+  },
+  "witherstormtentaclewhack": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.ravager.attack"
+      }
+    ]
+  },
+  "witherstormfall": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.generic.big_fall"
+      }
+    ]
+  },
+  "witherstormhurt": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.warden.hurt"
+      }
+    ]
+  },
+  "witherstormhurtcommandblock": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.wither.hurt"
+      }
+    ]
+  },
+  "witherstormdeath": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.ender_dragon.death"
+      }
+    ]
+  },
+  "sliceflesh": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.player.attack.sweep"
+      }
+    ]
+  },
+  "pierceflesh": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.arrow.hit_player"
+      }
+    ]
+  },
+  "crushflesh": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.player.attack.strong"
+      }
+    ]
+  },
+  "crushfleshheavy": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.iron_golem.attack"
+      }
+    ]
+  },
+  "slicewood": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.wood.hit"
+      }
+    ]
+  },
+  "piercewood": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.wood.place"
+      }
+    ]
+  },
+  "crushwood": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.wood.break"
+      }
+    ]
+  },
+  "slicemetal": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.metal.hit"
+      }
+    ]
+  },
+  "piercemetal": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.metal.place"
+      }
+    ]
+  },
+  "crushmetal": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.anvil.land"
+      }
+    ]
+  },
+  "zombiespecial": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.zombie.attack_wooden_door"
+      }
+    ]
+  },
+  "pigspecial": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.pig.ambient"
+      }
+    ]
+  },
+  "skeletonspecial": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.skeleton.shoot"
+      }
+    ]
+  },
+  "golemspecial": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.iron_golem.attack"
+      }
+    ]
+  },
+  "golemsmash": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.anvil.land"
+      }
+    ]
+  },
+  "bugspecial": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.spider.ambient"
+      }
+    ]
+  },
+  "pigmanspecial": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.zombified_piglin.angry"
+      }
+    ]
+  },
+  "witchspecial": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.witch.throw"
+      }
+    ]
+  },
+  "witherspecial": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.wither.shoot"
+      }
+    ]
+  }
+}

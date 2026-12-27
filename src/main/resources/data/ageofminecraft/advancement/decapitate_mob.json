@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "id": "ageofminecraft:iron_cleaver"
+    },
+    "title": {
+      "translate": "advancements.engender.vanilla.decapitate_mob.title"
+    },
+    "description": {
+      "translate": "advancements.engender.vanilla.decapitate_mob.desc"
+    }
+  },
+  "parent": "ageofminecraft:root",
+  "criteria": {
+    "skeleton_skull": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:skeleton_skull"
+          }
+        ]
+      }
+    },
+    "wither_skull": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wither_skeleton_skull"
+          }
+        ]
+      }
+    },
+    "zombie_head": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:zombie_head"
+          }
+        ]
+      }
+    },
+    "creeper_head": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:creeper_head"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "skeleton_skull",
+      "wither_skull",
+      "zombie_head",
+      "creeper_head"
+    ]
+  ]
+}

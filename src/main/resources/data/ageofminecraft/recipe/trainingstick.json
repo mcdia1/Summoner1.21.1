@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  h",
+    " b ",
+    "b  "
+  ],
+  "key": {
+    "h": {
+      "item": "minecraft:zombie_head"
+    },
+    "b": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:trainingstick",
+    "count": 1
+  }
+}

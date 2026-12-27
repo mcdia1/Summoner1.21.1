@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.base;
 
+import io.github.mcdia1.engender.compat.LegacyUuid;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import javax.annotation.Nullable;
@@ -15,41 +16,25 @@ record OwnerData(@Nullable UUID id, @Nullable CompoundTag unresolved) {
 
     static OwnerData read(CompoundTag tag) {
         // The original empty OwnerUUID explicitly meant wild, even if Owner was also present.
-        String key = tag.contains(UUID_KEY) ? UUID_KEY : NAME_KEY;
-        if (!tag.contains(key)) {
+        String key = LegacyUuid.present(tag, UUID_KEY) ? UUID_KEY : NAME_KEY;
+        if (!LegacyUuid.present(tag, key) || tag.contains(key, Tag.TAG_STRING) && tag.getString(key).isEmpty())
             return new OwnerData(null, null);
-        }
-        if (tag.hasUUID(key)) {
-            return new OwnerData(tag.getUUID(key), null);
-        }
-        if (tag.contains(key, Tag.TAG_STRING)) {
-            String value = tag.getString(key);
-            if (value.isEmpty()) {
-                return new OwnerData(null, null);
-            }
-            if (value.length() == 36) {
-                try {
-                    UUID id = UUID.fromString(value);
-                    if (id.toString().equalsIgnoreCase(value)) {
-                        return new OwnerData(id, null);
-                    }
-                } catch (IllegalArgumentException invalid) {
-                    // Keep the unrecognized value for recovery instead of silently releasing the mob.
-                }
-            }
-        }
+        UUID id = LegacyUuid.read(tag, key);
+        if (id != null) return new OwnerData(id, null);
 
         CompoundTag pending = new CompoundTag();
-        pending.put(key, tag.get(key).copy());
-        if (key.equals(UUID_KEY) && tag.contains(NAME_KEY)) {
-            pending.put(NAME_KEY, tag.get(NAME_KEY).copy());
+        for (String name : new String[]{UUID_KEY, NAME_KEY}) {
+            for (String suffix : new String[]{"", "Most", "Least"}) {
+                String field = name + suffix;
+                if (tag.contains(field)) pending.put(field, tag.get(field).copy());
+            }
         }
         return new OwnerData(null, pending);
     }
 
     @Nullable
     String legacyName() {
-        if (unresolved == null || unresolved.contains(UUID_KEY)) {
+        if (unresolved == null || LegacyUuid.present(unresolved, UUID_KEY)) {
             return null;
         }
         String name = unresolved.getString(NAME_KEY);
@@ -57,8 +42,11 @@ record OwnerData(@Nullable UUID id, @Nullable CompoundTag unresolved) {
     }
 
     void write(CompoundTag tag) {
-        tag.remove(UUID_KEY);
-        tag.remove(NAME_KEY);
+        for (String name : new String[]{UUID_KEY, NAME_KEY}) {
+            tag.remove(name);
+            tag.remove(name + "Most");
+            tag.remove(name + "Least");
+        }
         if (id != null) {
             tag.putUUID(UUID_KEY, id);
         } else if (unresolved != null) {

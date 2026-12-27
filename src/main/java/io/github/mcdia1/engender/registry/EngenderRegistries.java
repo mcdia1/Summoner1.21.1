@@ -1,9 +1,11 @@
 package io.github.mcdia1.engender.registry;
 
+import io.github.mcdia1.engender.item.RankedIngredient;
+import io.github.mcdia1.engender.progression.FriendlyTrigger;
 import java.util.function.Supplier;
-
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
@@ -16,10 +18,11 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import static io.github.mcdia1.engender.EngenderMod.MOD_ID;
 
 /** Common registries. Client renderers, particle providers and screens are bound separately. */
@@ -38,10 +41,16 @@ public final class EngenderRegistries {
             DeferredRegister.create(Registries.MENU, MOD_ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLES =
             DeferredRegister.create(Registries.PARTICLE_TYPE, MOD_ID);
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> POWER_UP =
+            PARTICLES.register("powerup_darkness", () -> new SimpleParticleType(false));
     public static final DeferredRegister<MobEffect> EFFECTS =
             DeferredRegister.create(Registries.MOB_EFFECT, MOD_ID);
     public static final DeferredRegister<Potion> POTIONS =
             DeferredRegister.create(Registries.POTION, MOD_ID);
+    public static final DeferredRegister<IngredientType<?>> INGREDIENTS =
+            DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, MOD_ID);
+    public static final Supplier<IngredientType<RankedIngredient>> RANKED =
+            INGREDIENTS.register("ranked", () -> new IngredientType<>(RankedIngredient.CODEC));
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =
             DeferredRegister.create(Registries.RECIPE_TYPE, MOD_ID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
@@ -53,6 +62,8 @@ public final class EngenderRegistries {
 
     public static void register(IEventBus modBus) {
         FriendlyEntities.register(modBus);
+        EngenderEffects.register(modBus);
+        FriendlyTrigger.register();
         EngenderProjectiles.register();
         EngenderBlocks.register();
         EngenderItems.register();
@@ -68,6 +79,7 @@ public final class EngenderRegistries {
         PARTICLES.register(modBus);
         EFFECTS.register(modBus);
         POTIONS.register(modBus);
+        INGREDIENTS.register(modBus);
         RECIPE_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
         TRIGGERS.register(modBus);

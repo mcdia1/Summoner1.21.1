@@ -5,6 +5,7 @@ import io.github.mcdia1.engender.dialogue.Translations;
 import io.github.mcdia1.engender.entity.BeamHitbox;
 import io.github.mcdia1.engender.entity.base.MultipartBoss;
 import io.github.mcdia1.engender.music.BossTheme;
+import io.github.mcdia1.engender.registry.EngenderRegistries;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
@@ -227,6 +228,21 @@ public final class EntityDarkness extends MultipartBoss implements BeamHitbox.Ha
         }
     }
 
+    public Iterable<EndCrystal> visibleCrystals() { return crystals; }
+
+    // The server alone heals and damages. Only tracked crystals can have a visible link.
+    private void clientEffects() {
+        if (tickCount % 10 == 0) {
+            crystals.clear();
+            crystals.addAll(level().getEntitiesOfClass(EndCrystal.class, getBoundingBox().inflate(256)));
+        }
+        if (phase() == 1) {
+            for (int i = 0; i < 4; i++) level().addParticle(EngenderRegistries.POWER_UP.get(),
+                    getX(), getY() + 3, getZ(), random.nextGaussian() * 8, random.nextGaussian() * 6,
+                    random.nextGaussian() * 8);
+        }
+    }
+
     private void crystals(ServerLevel world) {
         for (EndCrystal crystal : Set.copyOf(crystals)) {
             if (crystal.isRemoved()) {
@@ -244,6 +260,7 @@ public final class EntityDarkness extends MultipartBoss implements BeamHitbox.Ha
     @Override public void aiStep() {
         super.aiStep();
         locateParts();
+        if (level().isClientSide() && isAlive()) clientEffects();
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
         if ((said & (1 << 5)) == 0) speak(world, 5, phase() == 0 ? "phase1.spawn" : "phase2.spawn", true);
         phaseTick(world);

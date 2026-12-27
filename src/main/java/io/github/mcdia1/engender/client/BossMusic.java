@@ -1,8 +1,10 @@
 package io.github.mcdia1.engender.client;
 
+import io.github.mcdia1.engender.config.EngenderConfig;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.annotation.Nullable;
+import net.minecraft.client.multiplayer.ClientLevel;
 
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.music.BossMusicSource;
@@ -30,6 +32,7 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 @EventBusSubscriber(modid = EngenderMod.MOD_ID, value = Dist.CLIENT)
 public final class BossMusic {
     private static final Map<Entity, BossMusicSource> SOURCES = new LinkedHashMap<>();
+    private static ClientLevel activeLevel;
     private static Track current;
     private static Track fading;
 
@@ -56,6 +59,7 @@ public final class BossMusic {
 
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        activeLevel = null;
         SOURCES.clear();
         stop(Minecraft.getInstance().getSoundManager());
     }
@@ -64,7 +68,12 @@ public final class BossMusic {
     public static void onTick(ClientTickEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
         SoundManager sounds = client.getSoundManager();
-        if (client.level == null || client.player == null) {
+        if (activeLevel != client.level) {
+            stop(sounds);
+            SOURCES.keySet().removeIf(entity -> entity.level() != client.level);
+            activeLevel = client.level;
+        }
+        if (client.level == null || client.player == null || !EngenderConfig.MUSIC.get()) {
             stop(sounds);
             return;
         }
@@ -85,15 +94,13 @@ public final class BossMusic {
         BossTheme selected = null;
         for (var entry : SOURCES.entrySet()) {
             if (entry.getKey().level() == client.level && !entry.getKey().isRemoved()) {
-                selected = BossTheme.prefer(selected, entry.getValue().themeFor(client.player));
+                BossTheme candidate = entry.getValue().themeFor(client.player);
+                if (candidate == null) continue;
+                var definition = sounds.getSoundEvent(sound(candidate).getLocation());
+                if (definition != null && definition.getWeight() > 0) selected = BossTheme.prefer(selected, candidate);
             }
         }
-        SoundEvent next = selected == null ? null : sound(selected);
-        // Missing audio must not silence the rest of the soundtrack.
-        if (next != null && sounds.getSoundEvent(next.getLocation()) == null) {
-            next = null;
-        }
-        switchTrack(sounds, next);
+        switchTrack(sounds, selected == null ? null : sound(selected));
     }
 
     private static SoundEvent sound(BossTheme theme) {
@@ -134,7 +141,7 @@ public final class BossMusic {
         SoundInstance sound = event.getSound();
         Track active = current != null ? current : fading;
         if (active != null && sound != null && sound.getSource() == SoundSource.MUSIC
-                && !active.getLocation().equals(sound.getLocation())) {
+                && sound != current && sound != fading) {
             event.setSound(null);
         }
     }

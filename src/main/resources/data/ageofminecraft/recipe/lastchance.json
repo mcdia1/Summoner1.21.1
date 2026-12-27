@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " xa",
+    "xbx",
+    "cx "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:blaze_powder"
+    },
+    "a": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "b": {
+      "item": "minecraft:feather"
+    },
+    "c": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:last_chance",
+    "count": 1
+  }
+}

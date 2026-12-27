@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "epe",
+    "iii",
+    "eie"
+  ],
+  "key": {
+    "e": {
+      "item": "minecraft:emerald_block"
+    },
+    "p": {
+      "item": "minecraft:pumpkin"
+    },
+    "i": {
+      "item": "minecraft:magma_block"
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:fusionmagmagolem",
+    "count": 1
+  }
+}

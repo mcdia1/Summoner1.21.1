@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "ageofminecraft:crusher",
+    "ageofminecraft:conviction",
+    "ageofminecraft:disruption",
+    "ageofminecraft:disintigration",
+    "ageofminecraft:obliteration"
+  ]
+}

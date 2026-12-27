@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xax",
+    "boc",
+    "xdx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:end_crystal"
+    },
+    "o": {
+      "item": "minecraft:dragon_egg"
+    },
+    "a": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:convertingstaff",
+      "rank": 4
+    },
+    "b": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:summoningstaff",
+      "rank": 4
+    },
+    "c": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:commandingstaff",
+      "rank": 4
+    },
+    "d": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:portalstaff",
+      "rank": 4
+    }
+  },
+  "result": {
+    "id": "minecraft:command_block",
+    "count": 1
+  }
+}

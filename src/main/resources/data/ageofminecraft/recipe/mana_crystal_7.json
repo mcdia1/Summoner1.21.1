@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lel",
+    "qdq",
+    "lel"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:emerald_block"
+    },
+    "q": {
+      "item": "minecraft:ender_eye"
+    },
+    "e": {
+      "item": "minecraft:golden_apple"
+    },
+    "d": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:mana_collector",
+      "rank": 5
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:mana_collector",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 6
+      }
+    }
+  }
+}

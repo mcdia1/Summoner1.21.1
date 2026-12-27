@@ -6,6 +6,9 @@ import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.base.FriendlyMount;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -24,6 +27,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class EntitySpider extends FriendlyMount {
+    private static final EntityDataAccessor<Boolean> CLIMBING =
+            SynchedEntityData.defineId(EntitySpider.class, EntityDataSerializers.BOOLEAN);
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(CLIMBING, false);
+    }
+
     public EntitySpider(EntityType<? extends EntitySpider> type, Level level) {
         super(type, level);
         xpReward = 3;
@@ -44,7 +55,7 @@ public class EntitySpider extends FriendlyMount {
     protected double jumpStrength() { return 0.6; }
 
     @Override protected PathNavigation createNavigation(Level level) { return new WallClimberNavigation(this, level); }
-    @Override public boolean onClimbable() { return horizontalCollision || super.onClimbable(); }
+    @Override public boolean onClimbable() { return (level().isClientSide() ? entityData.get(CLIMBING) : horizontalCollision) || super.onClimbable(); }
     @Override public boolean canBeAffected(MobEffectInstance effect) {
         return !effect.is(MobEffects.POISON) && super.canBeAffected(effect);
     }
@@ -78,6 +89,7 @@ public class EntitySpider extends FriendlyMount {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!level().isClientSide()) entityData.set(CLIMBING, horizontalCollision);
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
         LivingEntity target = enemy();
         if (target == null || isVehicle()) return;

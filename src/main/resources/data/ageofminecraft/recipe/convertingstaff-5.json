@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xax",
+    "bob",
+    "xax"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:diamond_block"
+    },
+    "a": {
+      "item": "minecraft:end_crystal"
+    },
+    "b": {
+      "item": "ageofminecraft:heromaker"
+    },
+    "o": {
+      "type": "ageofminecraft:ranked",
+      "item": "ageofminecraft:convertingstaff",
+      "rank": 3
+    }
+  },
+  "result": {
+    "id": "ageofminecraft:convertingstaff",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Rank": 4
+      }
+    }
+  }
+}

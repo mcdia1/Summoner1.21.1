@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "ageofminecraft:witherbosscommandblockhelpful",
+    "ageofminecraft:witherstormbosshelpful",
+    "ageofminecraft:witherstormbossheadhelpful",
+    "ageofminecraft:witherstormbosstentaclehelpful",
+    "ageofminecraft:witherstormbosstentacledevourerhelpful"
+  ]
+}

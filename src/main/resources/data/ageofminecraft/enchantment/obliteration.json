@@ -1,0 +1,22 @@
+{
+  "description": {
+    "translate": "enchantment.ageofminecraft.obliteration"
+  },
+  "supported_items": "#minecraft:enchantable/weapon",
+  "weight": 2,
+  "max_level": 1,
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {},
+  "primary_items": "#minecraft:enchantable/sword",
+  "min_cost": {
+    "base": 20,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 41,
+    "per_level_above_first": 0
+  }
+}

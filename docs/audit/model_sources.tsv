@@ -1,0 +1,52 @@
+上游models文件	直接引用	现代层或处理	幼体引用行	潜行或坐姿行	运动入口行
+ICappedModel.java	LayerMobCape	接口，披风见 37	—	—	—
+ModelBat.java	RenderBat	BAT	—	—	60
+ModelBlaze.java	RenderBat,RenderBlaze	BLAZE	36,63,93	94	86
+ModelCommandBlockWither.java	LayerWitherTractorBeam,RenderCommandBlockWither	FriendlyLayers.COMMAND 64×64	—	135	113,156
+ModelCommandBlockWitherBody.java	LayerWitherBody,LayerWitherStormBody	FriendlyLayers.MATTER 64×32	—	—	—
+ModelCreeder.java	LayerCreederCharge,RenderCreeder	FriendlyLayers.CREEDER 64×32	71,101,171	172	142
+ModelCreeper.java	LayerCreeperCharge,RenderCreeper	CREEPER	57,86,141	142	111
+ModelDarkness.java	RenderDarkness	ENDER_DRAGON + MATTER.beam	—	172,174,175,176,177,183,185	107
+ModelEnderDragon.java	RenderEnderDragon	ENDER_DRAGON 逐部件	—	177,179,180,181,182,188,190	107
+ModelEnderman.java	RenderEnderman	ENDERMAN	52,80,230	97,231	113
+ModelEndermite.java	RenderEndermite	ENDERMITE	—	—	56
+ModelGhast.java	RenderGhast	GHAST	—	—	47
+ModelGhasther.java	RenderGhasther	FriendlyLayers.GHASTHER 64×32	—	—	70
+ModelGiant.java	RenderGiant	ZOMBIE	28	70	51
+ModelGiantMagmaGolem.java	—	未绑定，RenderMagmaGolem 使用 ModelIronGolem	—	—	151
+ModelGuardian.java	RenderGuardian	GUARDIAN	—	—	60
+ModelIceGolem.java	RenderAbomniableSnowman,RenderIceGolem	FriendlyLayers.ICE_GOLEM 128×128	—	102	80,98
+ModelIcyEnderCreeper.java	RenderIcyEnderCreeper	FriendlyLayers.ICY_ENDER 64×32	51,201	68,202	84
+ModelIllager.java	RenderEvoker,RenderIllusioner,RenderVindicator	EVOKER/ILLUSIONER	—	—	95
+ModelIronGolem.java	LayerIronGolemFlower,RenderIronGolem,RenderMagmaGolem,RenderPrisonGolem	IRON_GOLEM	—	106	85,101
+ModelLlama.java	RenderLlama	LLAMA	58	—	—
+ModelMagmaCube.java	RenderMagmaCube	MAGMA_CUBE	—	—	37
+ModelOcelot.java	RenderOcelot	OCELOT	63	143	95,127
+ModelParrot.java	RenderParrot	PARROT	—	105,177,191,214	91,152
+ModelPolarBear.java	RenderPolarBear	POLAR_BEAR	63	—	98
+ModelPortal.java	LayerPortalOverlay,RenderPortal	PortalRenderer 方块部件	—	—	85
+ModelPrisonSpider.java	—	未绑定，RenderPrisonSpider 继承 RenderSpider	—	131	82
+ModelRabbit.java	RenderRabbit	RABBIT	105	—	149,162
+ModelSans.java	—	无 EEntity 注册	—	—	—
+ModelSheep1.java	LayerSheepWool	SHEEP_FUR	—	—	37,43
+ModelSheep2.java	RenderSheep	SHEEP	—	—	24,30
+ModelShulker.java	RenderShulker	SHULKER	—	—	39
+ModelSilverfish.java	RenderSilverfish	SILVERFISH	—	82,83	77
+ModelSkeleton.java	LayerSkeletonType,RenderSkeleton	SKELETON	51,97,131	132	74,126
+ModelSlime.java	LayerSlimeGel,RenderPrisonSlime,RenderSlime	SLIME/SLIME_OUTER	—	—	—
+ModelSnowMan.java	RenderSnowMan	SNOW_MAN	—	—	53
+ModelSpider.java	RenderSpider	SPIDER	—	127	78
+ModelStormSkull.java	RenderStormSkull	WitherSkullRenderer	—	—	31
+ModelTractorBeam.java	LayerWitherStormTractorBeam,LayerWitherTractorBeam	38 命令方块凋灵，39 风暴	—	—	—
+ModelVex.java	RenderBlaze,RenderVex	VEX	49	69	93
+ModelVindicator.java	—	VINDICATOR	—	—	67
+ModelWitch.java	LayerHeldItemWitch,RenderWitch	WITCH	—	—	70
+ModelWither.java	LayerWitherAura,RenderWither	WITHER	—	112	82,139
+ModelWitherStorm.java	RenderWitherStorm	StormMeshes.CORE	—	—	—
+ModelWitherStormBody.java	LayerWitherStormBody	StormMeshes.BODY	—	—	—
+ModelWitherStormHead.java	LayerWitherStormTractorBeam,RenderWitherStormHead	StormMeshes.HEAD	—	—	206,217
+ModelWitherStormTentecle.java	LayerWitherBody,RenderWitherStormTentacle	StormMeshes.ARM	—	—	74
+ModelWitherStormTentecleDevourer.java	RenderWitherStormTentacleDevourer	StormMeshes.MAW	—	—	80
+ModelWolf.java	RenderWolf	WOLF	59	—	90,120
+ModelZombie.java	RenderPigZombie,RenderZombie	ZOMBIE	34,66,98	99	90
+ModelZombieVillager.java	LayerVillagerArmor,RenderZombie	ZOMBIE_VILLAGER	73,106,148	149	129
