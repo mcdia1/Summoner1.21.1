@@ -9,13 +9,17 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.CommonHooks;
 
 /** Independent of both island fights. The crystal link uses the tracked owner entity id. */
 public abstract class DragonCompanion extends MultipartBoss {
@@ -114,7 +118,36 @@ public abstract class DragonCompanion extends MultipartBoss {
         locateParts();
     }
 
+    protected final void checkDragonWalls(ServerLevel world, boolean guardian) {
+        boolean blocked = false;
+        for (int i = 0; i <= 2; i++) blocked |= breakBlocks(world, parts[i].getBoundingBox(), guardian);
+        obstructed(blocked);
+    }
+
+    private boolean breakBlocks(ServerLevel world, AABB box, boolean guardian) {
+        // Avoid unbounded iteration on malformed legacy fitness attributes.
+        if (box.getXsize() > 64 || box.getYsize() > 64 || box.getZsize() > 64) return true;
+        boolean blocked = false;
+        BlockPos effect = null;
+        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ),
+                BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
+            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || !world.getWorldBorder().isWithinBounds(pos)) continue;
+            var state = world.getBlockState(pos);
+            if (state.isAir() || state.is(BlockTags.DRAGON_TRANSPARENT) || guardian && state.is(BlockTags.FIRE)) continue;
+            // CommonHooks includes mobGriefing, block-specific immunity and the NeoForge veto.
+            BlockPos at = pos.immutable();
+            if (state.is(BlockTags.DRAGON_IMMUNE)
+                    || guardian && (state.is(Blocks.NETHER_BRICKS) || state.is(Blocks.NETHER_BRICK_SLAB))
+                    || !CommonHooks.canEntityDestroy(world, at, this)) blocked = true;
+            else if (world.removeBlock(at, false)) effect = at;
+        }
+        if (effect != null) world.levelEvent(2008, effect, 0);
+        return blocked;
+    }
+
     protected final boolean hasPose() { return cursor >= 0; }
+
+    protected boolean rigidSpine() { return false; }
 
     protected final void locateParts() {
         if (cursor < 0 || Math.abs(heightTrail[cursor] - getY()) > 32) {
@@ -126,10 +159,14 @@ public abstract class DragonCompanion extends MultipartBoss {
         heightTrail[cursor] = getY();
         int past = (cursor - 5) & 63;
         double pitch = Math.toRadians((heightTrail[past] - heightTrail[(cursor - 10) & 63]) * 10);
+        // A guardian can dive several blocks per tick. Feeding the unbounded height trail
+        // into sine/cosine can fold its head through the torso and stretch the tail vertically.
+        if (rigidSpine()) pitch = DragonFlight.guardianPitch(heightTrail[past] - getY());
         double slope = Math.sin(pitch), horizontal = Math.cos(pitch), scale = getFittness();
         Vec3 forward = Vec3.directionFromRotation(0, getYRot());
         Vec3 across = new Vec3(forward.z, 0, -forward.x);
         double offsetY = sitting() ? -1 : heightTrail[past] - getY();
+        if (rigidSpine()) offsetY = 1;
         for (int i = 0; i < 2; i++) {
             double reach = 6.5 - i;
             place(i, position().add(forward.scale(reach * horizontal * scale)).add(0, (offsetY + slope * reach) * scale, 0));
@@ -138,10 +175,13 @@ public abstract class DragonCompanion extends MultipartBoss {
         place(2, position().add(forward.scale(.5 * scale)));
         for (int i = 0; i < 3; i++) {
             int sample = (cursor - 12 - i * 2) & 63;
-            Vec3 trail = Vec3.directionFromRotation(0, getYRot() + Mth.wrapDegrees(yawTrail[sample] - yawTrail[past]));
+            float bend = Mth.wrapDegrees(yawTrail[sample] - yawTrail[past]);
+            if (rigidSpine()) bend = Mth.clamp(bend, -55, 55);
+            Vec3 trail = Vec3.directionFromRotation(0, getYRot() + bend);
             double length = 2 * (i + 1);
             Vec3 behind = forward.scale(-1.5).add(trail.scale(-length)).scale(horizontal);
             double height = heightTrail[sample] - heightTrail[past] - (length + 1.5) * slope + 1.5;
+            if (rigidSpine()) height = 1.5 - (length + 1.5) * slope;
             place(3 + i, position().add(behind.add(0, height, 0).scale(scale)));
         }
     }

@@ -50,6 +50,10 @@ public final class DragonFlight {
         return distanceSquared >= 0 && distanceSquared <= 20 * 20;
     }
 
+    static double guardianPitch(double heightChange) {
+        return Mth.clamp(Math.atan(-heightChange / 5), -Math.PI / 4, Math.PI / 4);
+    }
+
     public static float wingStep(Vec3 motion, boolean sitting, boolean obstructed) {
         if (sitting) return .1F;
         return (float) ((obstructed ? .1 : .2) * Math.pow(2, motion.y) / (motion.horizontalDistance() * 10 + 1));

@@ -2,9 +2,9 @@
 
 Minecraft 1.21.1、NeoForge 21.1.268、Java 21，模组 ID 为 `ageofminecraft`。当前版本已编译并打包，内置简体中文。
 
-**[下载开发版 0.8.5-indev.6](dist/Engender_Mod-0.8.5-indev.6.jar)** · [SHA-256](dist/Engender_Mod-0.8.5-indev.6.jar.sha256) · [可选简体中文资源包](dist/Engender-zh_CN-1.21.1-indev.3.zip)
+**[下载开发版 0.8.5-indev.7](dist/Engender_Mod-0.8.5-indev.7.jar)** · [SHA-256](dist/Engender_Mod-0.8.5-indev.7.jar.sha256) · [可选简体中文资源包](dist/Engender-zh_CN-1.21.1-indev.3.zip)
 
-本版修正友军末影龙的飞行、音效和冲撞判定，新增可选的混沌守卫联动。两种龙在主人 20 格内自动连接头顶水晶。**开启生物破坏时，末影龙会撞坏建筑。** 客户端和服务端需一起更新。未启动游戏，请先备份存档，参阅[本版合成、配置与手测说明](docs/CHAOS_GUARDIAN_BUILD.md)。此前的[骑乘和联动](docs/RIDING_AND_DRACONIC.md)、[凋灵与风暴修复](docs/WITHER_FIXES.md)均保留。后续进度见[检查点](docs/CHECKPOINT.md)。
+本版让友军混沌守卫围绕主人盘旋，对敌使用冲锋、轰炸、激光、地面攻势、空中齐射和掩护射击。**开启生物破坏时，末影龙和混沌守卫都可能撞坏建筑。** 客户端和服务端需一起更新。未启动游戏，请先备份存档，参阅[本版操作与手测说明](docs/GUARDIAN_FLIGHT.md)和[混沌守卫合成与护盾配置](docs/CHAOS_GUARDIAN_BUILD.md)。此前的[骑乘和联动](docs/RIDING_AND_DRACONIC.md)、[凋灵与风暴修复](docs/WITHER_FIXES.md)均保留。后续进度见[检查点](docs/CHECKPOINT.md)。
 
 * [基线与分支选择](docs/BASELINE.md)
 * [源码和注册清单](docs/SOURCE_INVENTORY.md)

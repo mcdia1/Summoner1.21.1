@@ -19,7 +19,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -44,7 +43,6 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.CommonHooks;
 
 /** This is a friendly mob. Its flight origin and death lifecycle never belong to a vanilla dragon fight. */
 public final class EntityEnderDragon extends DragonCompanion {
@@ -335,33 +333,12 @@ public final class EntityEnderDragon extends DragonCompanion {
                 }
             }
         }
-        boolean blocked = false;
-        for (int i = 0; i <= 2; i++) blocked |= breakBlocks(world, parts[i].getBoundingBox());
-        obstructed(blocked);
+        checkDragonWalls(world, false);
     }
 
     private void contact(ServerLevel world, LivingEntity hit, float damage) {
         DamageSource source = damageSources().mobAttack(this);
         if (hit.hurt(source, damage)) EnchantmentHelper.doPostAttackEffects(world, hit, source);
-    }
-
-    private boolean breakBlocks(ServerLevel world, AABB box) {
-        // Avoid unbounded iteration on malformed legacy fitness attributes.
-        if (box.getXsize() > 64 || box.getYsize() > 64 || box.getZsize() > 64) return true;
-        boolean blocked = false;
-        BlockPos effect = null;
-        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ),
-                BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
-            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || !world.getWorldBorder().isWithinBounds(pos)) continue;
-            var state = world.getBlockState(pos);
-            if (state.isAir() || state.is(BlockTags.DRAGON_TRANSPARENT)) continue;
-            // CommonHooks includes mobGriefing, block-specific immunity and the NeoForge veto.
-            BlockPos at = pos.immutable();
-            if (state.is(BlockTags.DRAGON_IMMUNE) || !CommonHooks.canEntityDestroy(world, at, this)) blocked = true;
-            else if (world.removeBlock(at, false)) effect = at;
-        }
-        if (effect != null) world.levelEvent(2008, effect, 0);
-        return blocked;
     }
 
     private void steer(Vec3 goal) {

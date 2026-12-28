@@ -5,6 +5,16 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DragonFlightTest {
+    @Test void guardianDiveKeepsTheHeadAheadOfTheTorso() {
+        for (int dy = -100; dy <= 100; dy++) {
+            double pitch = DragonFlight.guardianPitch(dy);
+            assertTrue(Math.cos(pitch) * 5.5 > 3.8);
+            assertTrue(Math.abs(Math.sin(pitch) * 7.5) < 5.31);
+        }
+        assertTrue(DragonFlight.guardianPitch(15) < 0);
+        assertTrue(DragonFlight.guardianPitch(-15) > 0);
+    }
+
     @Test void crystalUsesInclusiveThreeDimensionalDistance() {
         assertTrue(DragonFlight.inCrystalRange(0));
         assertTrue(DragonFlight.inCrystalRange(new Vec3(12, 16, 0).lengthSqr()));

@@ -6,9 +6,10 @@ import com.mojang.math.Axis;
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.base.DragonCompanion;
 import io.github.mcdia1.engender.entity.base.MultipartBoss;
-import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.cameos.darkness.EntityDarkness;
 import io.github.mcdia1.engender.entity.tier5.EntityEnderDragon;
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
+import io.github.mcdia1.engender.entity.tier6.GuardianPhase;
 import io.github.mcdia1.engender.item.LearningBook;
 import net.minecraft.client.model.BookModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -35,7 +36,6 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
     private static final int[][] CHAINS = {{1, 0}, {3, 4, 5}};
     private static final ResourceLocation RAY = ResourceLocation.withDefaultNamespace("textures/entity/beacon_beam.png");
     private static final ResourceLocation GUARDIAN = deTexture("chaos_guardian");
-    private static final ResourceLocation SHIELD = ResourceLocation.withDefaultNamespace("textures/entity/wither/wither_armor.png");
     private static final ResourceLocation CRYSTAL = ResourceLocation.withDefaultNamespace("textures/entity/end_crystal/end_crystal.png");
     private static final ResourceLocation CHAOS_CRYSTAL = deTexture("guardian_crystal");
     private static final ResourceLocation CHAOS_BEAM = deTexture("guardian_crystal_beam");
@@ -72,11 +72,8 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
         if (dragon instanceof EntityDarkness dark && dark.isAlive()) links(dark, partial, pose, buffers);
         if (dragon instanceof DragonCompanion companion && companion.isAlive()) {
             crystalLink(companion, partial, pose, buffers);
-            if (companion instanceof EntityChaosGuardian guardian && guardian.phase() == EntityChaosGuardian.Phase.CHARGE) {
-                float charge = Mth.clamp((guardian.phaseTicks() + partial) / 30F, 0, 1);
-                crystal(guardian.getParts()[0].center(partial).subtract(guardian.getPosition(partial)),
-                        guardian.tickCount + partial, .35F + charge * 1.5F, true, pose, buffers);
-            }
+            if (companion instanceof EntityChaosGuardian guardian && guardian.phase().needsApproach())
+                chargeEffect(guardian, partial, pose, buffers);
         }
         ResourceLocation texture = getTextureLocation(dragon);
         int tint = dragon instanceof EntityChaosGuardian && !DraconicCompat.loaded() ? 0xffc78eff : -1;
@@ -102,11 +99,13 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
                     pose.pushPose();
                     try {
                         pose.scale(1.015F, 1.015F, 1.015F);
-                        float scroll = (dragon.tickCount + partial) * .005F % 1;
-                        int strength = 32 + (int) (guardian.shieldRatio() * 48);
+                        // Use the same UVs and wing transparency as the base skin. Scrolling the
+                        // wither armour atlas across these bones creates detached, opaque bands.
+                        float pulse = 62 + 14 * Mth.sin((dragon.tickCount + partial) * .12F);
+                        int alpha = (int) (pulse * guardian.shieldRatio());
                         draw(dragon, partial, heading, scale, body, pose,
-                                buffers.getBuffer(RenderType.energySwirl(SHIELD, scroll, scroll)), 0xF000F0,
-                                OverlayTexture.NO_OVERLAY, 0xff000000 | strength << 16 | strength / 3 << 8 | strength);
+                                buffers.getBuffer(RenderType.entityTranslucentEmissive(texture)), 0xF000F0,
+                                OverlayTexture.NO_OVERLAY, alpha << 24 | 0xFF5060);
                     } finally { pose.popPose(); }
                 }
                 draw(dragon, partial, heading, scale, body, pose, buffers.getBuffer(RenderType.eyes(EYES)),
@@ -183,7 +182,7 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
                     ModelPart bone = root.getChild(head ? "head" : "neck");
                     if (head) {
                         boolean attack = dragon instanceof EntityEnderDragon boss && boss.jawsOpen()
-                                || dragon instanceof EntityChaosGuardian guardian && guardian.phase() == EntityChaosGuardian.Phase.DIVE
+                                || dragon instanceof EntityChaosGuardian guardian && guardian.phase() == GuardianPhase.CHARGE_PLAYER
                                 || dragon instanceof EntityDarkness dark && dark.moveSet() == 1;
                         bone.getChild("jaw").xRot = (attack ? .75F : .2F) + .18F * Mth.sin(pulse);
                     }
@@ -201,10 +200,29 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
     @Override public boolean shouldRender(T dragon, Frustum frustum, double x, double y, double z) {
         if (dragon instanceof EntityDarkness) return StormRenderer.visible(dragon, frustum, x, y, z, 300);
         double reach = dragon instanceof DragonCompanion companion && companion.beamOwnerId() >= 0 ? 25 : 0;
+        if (dragon instanceof EntityChaosGuardian guardian && guardian.phase() == GuardianPhase.LASER_BEAM) reach = 205;
         return StormRenderer.visible(dragon, frustum, x, y, z, Math.max(reach, 12 * dragon.getFittness()));
     }
 
     // A visual-only projection has no entity id, hitbox, explosion or connection to an island fight.
+    private void chargeEffect(EntityChaosGuardian guardian, float partial, PoseStack pose, MultiBufferSource buffers) {
+        int duration = guardian.chargeTicks();
+        if (duration <= 0) return;
+        Vec3 start = guardian.getParts()[0].center(partial);
+        Vec3 offset = start.subtract(guardian.getPosition(partial));
+        float age = guardian.phaseTicks() + partial;
+        if (age < duration) {
+            crystal(offset.add(0, 1.5, 0), guardian.tickCount + partial, .35F + age / duration * 1.5F, true, pose, buffers);
+            return;
+        }
+        if (guardian.phase() != GuardianPhase.LASER_BEAM || guardian.focusId() < 0) return;
+        if (!(guardian.level().getEntity(guardian.focusId()) instanceof net.minecraft.world.entity.LivingEntity target)
+                || !target.isAlive() || guardian.isOwner(target)) return;
+        Vec3 delta = target.getPosition(partial).add(0, target.getBbHeight() * .5, 0).subtract(start);
+        float width = .5F + GuardianPhase.beamPower((int) age - duration) * .09F;
+        drawLaser(offset, delta, width, guardian.tickCount + partial, 0xffff3940, pose, buffers);
+    }
+
     private void crystalLink(DragonCompanion dragon, float partial, PoseStack pose, MultiBufferSource buffers) {
         int id = dragon.beamOwnerId();
         if (id < 0 || !(dragon.level().getEntity(id) instanceof net.minecraft.world.entity.player.Player owner)
@@ -259,17 +277,20 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
         if (target == null || !target.isAlive()) return;
         Vec3 start = dark.getParts()[0].getPosition(partial);
         Vec3 delta = target.getPosition(partial).subtract(start);
+        drawLaser(start.subtract(origin), delta, 4, dark.tickCount + partial, 0xffff9b00, pose, buffers);
+    }
+
+    private void drawLaser(Vec3 offset, Vec3 delta, float width, float age, int color, PoseStack pose, MultiBufferSource buffers) {
         float length = (float) delta.length();
         if (length < .001F) return;
-        Vec3 offset = start.subtract(origin);
         pose.pushPose();
         try {
             pose.translate(offset.x, offset.y, offset.z);
             pose.mulPose(new Quaternionf().rotationTo(0, -1, 0, (float) delta.x, (float) delta.y, (float) delta.z));
-            pose.scale(4, length / 16, 4);
-            float scroll = -(dark.tickCount + partial) * .04F % 1;
+            pose.scale(width, length / 16, width);
+            float scroll = -age * .04F % 1;
             laser.render(pose, buffers.getBuffer(RenderType.energySwirl(RAY, 0, scroll)),
-                    0xF000F0, OverlayTexture.NO_OVERLAY, 0xffff9b00);
+                    0xF000F0, OverlayTexture.NO_OVERLAY, color);
         } finally {
             pose.popPose();
         }

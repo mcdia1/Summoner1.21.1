@@ -68,5 +68,6 @@ ageofminecraft:tippedarrowother	24	projectile	BOUND	0.5，速度乘基础伤害�
 ageofminecraft:invisiblefangsprojectile	24	projectile	BOUND	0.25，尖牙基础伤害 6	追踪 0.85，240 tick	第 3 tick 起每刻延迟 5 生成尖牙	Owner、Target、Flight，位置速度同步	-	-	NoopRenderer，尖牙原版	凋灵、龙已接，旧尖牙击飞待补
 ageofminecraft:manaorb	25	aux	BOUND	.25	漂浮、16 格吸引	法力/熵，剩余可再收	Age/Value/Entropy，后两项同步	-	-	ThrownItemRenderer，粒子	原图和饰品兼容待补
 ageofminecraft:darkball	34	projectile	BOUND	100/100/5	三型追踪	VOID/ERASURE 直扣与终爆	Type/Chase/Shooter/Target/FlightAge/Durability	-	-	DarkProjectileRenderer	原贴图、远裁与动态姿势待核
-ageofminecraft:chaosguardianhelpful	CG-02	mob	BOUND	1000/32/24+12	8 部件，跟随/驻守/接敌/蓄力/俯冲/恢复/待命	护盾、单目标能量弹、俯冲、主人水晶	ChaosShield/ChaosShieldDelay/ChaosCooldown/ChaosDataVersion，重载解除锁定	-	-	FriendlyDragonRenderer	双端与卸载回归待实测
-ageofminecraft:chaos_bolt	CG-04	projectile	BOUND	0.6×0.6，24/48	初速 2，最多 80 刻	锁定单一 UUID，碰撞前复核阵营、距离与视线	noSave，位置速度同步	-	-	ChaosBoltRenderer	部件命中与保护事件待实测
+ageofminecraft:chaosguardianhelpful	CG-02	mob	BOUND	1000/32/24+12	每 20 刻更新中心，24 点半径 70 盘旋，蓄力前中心上方 48 格	掩护、冲锋、轰炸、激光、地面攻势、空中齐射、冲撞破坏、主人水晶	ChaosShield/ChaosShieldDelay/ChaosCooldown/ChaosDataVersion，重载解除锁定	-	-	FriendlyDragonRenderer	双端与卸载回归待实测
+ageofminecraft:chaos_bolt	CG-04	projectile	BOUND	0.6×0.6，威力 15	初速 2，最近点引爆，最多 120 刻	命中部件归并，按距离和遮挡衰减，逐受害者复核阵营，召回失效	noSave，位置速度同步	-	-	ChaosBoltRenderer	部件命中与保护事件待实测
+ageofminecraft:guardian_wither	CG-04	mob	BOUND	100/8/4	地面攻势临时跟随目标	围攻及定时能量弹，限本次守卫锁定	noSave，随守卫结束攻势撤回	-	-	FriendlyWitherModel	联机回归待实测

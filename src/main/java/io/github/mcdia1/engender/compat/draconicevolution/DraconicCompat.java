@@ -2,7 +2,9 @@ package io.github.mcdia1.engender.compat.draconicevolution;
 
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.tier3.EntitySkeleton;
+import io.github.mcdia1.engender.entity.tier6.GuardianPhase;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -37,6 +39,10 @@ public final class DraconicCompat {
 
     public static float hostileShield(LivingEntity target) {
         return loaded ? DraconicIntegration.hostileShield(target) : 0;
+    }
+
+    public static GuardianPhase normalAttack(RandomSource random) {
+        return loaded ? DraconicIntegration.normalAttack(random) : GuardianPhase.fallback(random.nextInt(480));
     }
 
     public static int guardianShieldCapacity() {

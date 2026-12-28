@@ -1,5 +1,7 @@
 # 0.8.5-indev.6 末影龙与混沌守卫
 
+> 本页记录 0.8.5-indev.6。0.8.5-indev.7 保留获取方式与护盾配置，更新了飞行、攻击和召回行为，并开启受保护规则约束的冲撞破坏。请先看[新版说明](GUARDIAN_FLIGHT.md)。
+
 [下载 JAR](../dist/Engender_Mod-0.8.5-indev.6.jar) · [SHA-256](../dist/Engender_Mod-0.8.5-indev.6.jar.sha256) · [混沌守卫专项设计](CHAOS_GUARDIAN_INTEGRATION.md) · [依赖下载与旧版骑乘说明](RIDING_AND_DRACONIC.md)
 
 适用 Minecraft 1.21.1、NeoForge 21.1.268 和 Java 21，保留 `ageofminecraft`。替换旧 JAR 前先备份世界。客户端和服务端应一起更新。这个开发版已完成离线验证，未启动游戏。

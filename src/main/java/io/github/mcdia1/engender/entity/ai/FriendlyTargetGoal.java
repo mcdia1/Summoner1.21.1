@@ -1,13 +1,13 @@
 package io.github.mcdia1.engender.entity.ai;
 
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.Goal;
-
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.UUID;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
 
 /** Separate instances let the selector arbitrate retaliation, owner defence, assist and idle search. */
 public final class FriendlyTargetGoal extends Goal {
@@ -31,6 +31,10 @@ public final class FriendlyTargetGoal extends Goal {
         if (!mob.combatReady()) return false;
         if (trigger == Trigger.NEAREST) {
             if (mob.getTarget() != null) return false;
+            if (mob instanceof EntityChaosGuardian guardian) {
+                candidate = guardian.nearestHostile();
+                return candidate != null;
+            }
             double range = mob.getAttributeValue(Attributes.FOLLOW_RANGE);
             candidate = mob.level().getEntitiesOfClass(LivingEntity.class, mob.getBoundingBox().inflate(range),
                     target -> !target.isInvisible() && mob.validTarget(target)
