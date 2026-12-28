@@ -26,6 +26,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
@@ -274,7 +275,25 @@ public final class EntityEnderDragon extends MultipartBoss {
     @Override protected BossTheme music(Player listener) { return BossTheme.DRAGON; }
     @Override public boolean fireImmune() { return true; }
     @Override protected int bodySlot() { return 2; }
-    @Override protected boolean canRide(Player rider) { return !isWild() && isAlliedTo(rider) && !isBaby(); }
+    @Override protected boolean canRide(Player rider) { return getOwnerUUID() != null && isAlliedTo(rider) && !isBaby(); }
+    @Override protected float getRiddenSpeed(Player player) { return 1.5F; }
+
+    @Override protected boolean canAddPassenger(Entity rider) {
+        return rider instanceof Player player && canRide(player) && getPassengers().size() < 5;
+    }
+
+    @Override public Vec3 getPassengerRidingPosition(Entity rider) {
+        int seat = getPassengers().indexOf(rider);
+        if (cursor < 0 || seat < 0 || seat >= 5) return super.getPassengerRidingPosition(rider);
+        // Pilot on the neck, two seats along the spine, then one on each of the first two tail segments.
+        boolean spine = seat == 1 || seat == 2;
+        BossPart anchor = parts[spine ? 2 : seat == 0 ? 1 : seat];
+        // FriendlyDragonRenderer centres each bone on its hit volume. The dorsal scales of
+        // ModelLayers.ENDER_DRAGON reach 18px above the body centre and 9px above a neck/tail bone.
+        Vec3 top = anchor.getBoundingBox().getCenter().add(0, (spine ? 18 : 9) * getFittness() / 16, 0);
+        if (!spine) return top;
+        return top.add(Vec3.directionFromRotation(0, getYRot()).scale((seat == 1 ? 1 : -1) * getFittness()));
+    }
 
     @Override protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -381,11 +400,11 @@ public final class EntityEnderDragon extends MultipartBoss {
         if (roost == null) roost = position();
         if (dragonId() == 0 && tickCount % 20 == 0) heal(1);
         if (carriesCrystal() && tickCount % 5 == 0) heal(1);
-        if (getControllingPassenger() instanceof Player rider && canRide(rider)) {
-            enter(DragonPhase.CIRCLE);
-            setYRot(rider.getYRot());
-            yBodyRot = yHeadRot = getYRot();
-            setDeltaMovement(rider.getLookAngle().scale(rider.zza * 1.5));
+        for (Entity passenger : getPassengers()) {
+            if (passenger instanceof Player player && !canRide(player)) player.stopRiding();
+        }
+        if (getControllingPassenger() instanceof Player) {
+            if (phase() != DragonPhase.CIRCLE) enter(DragonPhase.CIRCLE);
         } else if (combatReady()) {
             if (resumeTarget != null) {
                 if (world.getEntity(resumeTarget) instanceof LivingEntity saved && validTarget(saved)) setTarget(saved);

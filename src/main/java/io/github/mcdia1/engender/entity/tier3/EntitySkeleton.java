@@ -1,7 +1,9 @@
 package io.github.mcdia1.engender.entity.tier3;
 
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.ai.FriendlyBowGoal;
+import io.github.mcdia1.engender.entity.ai.FriendlyRangedGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
 import io.github.mcdia1.engender.entity.base.FriendlySpecies;
 import io.github.mcdia1.engender.entity.projectile.FriendlyArrow;
@@ -42,8 +44,12 @@ public final class EntitySkeleton extends FriendlySpecies {
         goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0, 80));
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         goalSelector.addGoal(4, new FriendlyBowGoal(this, 1, 5, 15, this::arrow));
+        // Don't invoke the player-only bow release / auto-fire path for a mob.
+        goalSelector.addGoal(4, new FriendlyRangedGoal(this, 1, 25, 25, 15, (target, ratio) -> arrow(target, 1)) {
+            @Override public boolean canUse() { return super.canUse() && DraconicCompat.canShoot(EntitySkeleton.this); }
+        });
         goalSelector.addGoal(4, new FriendlyMeleeGoal(this, 1.2) {
-            @Override public boolean canUse() { return !getMainHandItem().is(Items.BOW) && super.canUse(); }
+            @Override public boolean canUse() { return super.canUse() && !usesBow(); }
         });
     }
 
@@ -58,10 +64,21 @@ public final class EntitySkeleton extends FriendlySpecies {
     @Override public boolean fireImmune() { return variant() == 1 || super.fireImmune(); }
     @Override public float modelScale() { return variant() == 1 ? 1.2F : 1; }
 
+    private boolean usesBow() {
+        return getMainHandItem().is(Items.BOW) || DraconicCompat.canShoot(this);
+    }
+
     private void arrow(LivingEntity target, float power) {
         ItemStack ammo = getOffhandItem().is(Items.TIPPED_ARROW) ? getOffhandItem().copyWithCount(1) : new ItemStack(Items.ARROW);
         FriendlyArrow arrow = new FriendlyArrow(this, ammo);
-        arrow.setBaseDamage(Math.max(0, power * (isPassenger() ? 3 : 1.5) + random.nextGaussian() * .25 + .5));
+        if (!getMainHandItem().is(Items.BOW)) {
+            float damage = DraconicCompat.fireBow(this);
+            if (damage <= 0) return;
+            // FriendlyArrow multiplies its base damage by velocity on impact.
+            arrow.setBaseDamage(power * damage / 1.4);
+        } else {
+            arrow.setBaseDamage(Math.max(0, power * (isPassenger() ? 3 : 1.5) + random.nextGaussian() * .25 + .5));
+        }
         if (variant() == 2) arrow.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600));
         launch(arrow, target, target.getEyeY(), distanceTo(target) * .013, 1.4F, isHero() ? 1 : 9);
         playSound(SoundEvents.SKELETON_SHOOT, 1, 1);
@@ -90,7 +107,7 @@ public final class EntitySkeleton extends FriendlySpecies {
         }
         LivingEntity target = enemy();
         if (!isHero() || target == null) return;
-        boolean bow = getMainHandItem().is(Items.BOW);
+        boolean bow = usesBow();
         if (getSpecialAttackTimer() == 0 && distanceToSqr(target) < (bow ? 512 : 32)) {
             setSpecialAttackTimer(500);
             playSound(EngenderSounds.SKELETON_SPECIAL.value(), 1, 1);

@@ -4,6 +4,7 @@ import io.github.mcdia1.engender.EngenderMod;
 import java.util.Random;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -261,30 +262,38 @@ final class StormMeshes {
         return LayerDefinition.create(mesh, 256, 256);
     }
 
+    private static CubeListBuilder armSegment(int width, int length) {
+        // Extend only the proximal end into its parent. A bend can otherwise expose
+        // daylight between the two end caps. Keep the UVs and all distal pivots fixed.
+        float halfOverlap = width * .1F;
+        return CubeListBuilder.create().texOffs(0, 0).addBox(-width * .5F, -length + halfOverlap,
+                -width * .5F, width, length, width, new CubeDeformation(0, halfOverlap, 0));
+    }
+
     private static LayerDefinition arm() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition TentecleBlock = root.addOrReplaceChild("TentecleBlock", CubeListBuilder.create().texOffs(0, 0).addBox(-32.0F, 0.0F, -32.0F, 64, 64, 64),
                 PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleBase1 = TentecleBlock.addOrReplaceChild("TentecleBase1", CubeListBuilder.create().texOffs(0, 0).addBox(-16.0F, -128.0F, -16.0F, 32, 128, 32),
+        PartDefinition TentecleBase1 = TentecleBlock.addOrReplaceChild("TentecleBase1", armSegment(32, 128),
                 PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleBase2 = TentecleBase1.addOrReplaceChild("TentecleBase2", CubeListBuilder.create().texOffs(0, 0).addBox(-24.0F, -64.0F, -24.0F, 48, 64, 48),
+        PartDefinition TentecleBase2 = TentecleBase1.addOrReplaceChild("TentecleBase2", armSegment(48, 64),
                 PartPose.offsetAndRotation(0.0F, -128.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleBase3 = TentecleBase2.addOrReplaceChild("TentecleBase3", CubeListBuilder.create().texOffs(0, 0).addBox(-22.0F, -64.0F, -22.0F, 44, 64, 44),
+        PartDefinition TentecleBase3 = TentecleBase2.addOrReplaceChild("TentecleBase3", armSegment(44, 64),
                 PartPose.offsetAndRotation(0.0F, -64.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleBase4 = TentecleBase3.addOrReplaceChild("TentecleBase4", CubeListBuilder.create().texOffs(0, 0).addBox(-20.0F, -96.0F, -20.0F, 40, 96, 40),
+        PartDefinition TentecleBase4 = TentecleBase3.addOrReplaceChild("TentecleBase4", armSegment(40, 96),
                 PartPose.offsetAndRotation(0.0F, -64.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleMiddle1 = TentecleBase4.addOrReplaceChild("TentecleMiddle1", CubeListBuilder.create().texOffs(0, 0).addBox(-18.0F, -64.0F, -18.0F, 36, 64, 36),
+        PartDefinition TentecleMiddle1 = TentecleBase4.addOrReplaceChild("TentecleMiddle1", armSegment(36, 64),
                 PartPose.offsetAndRotation(0.0F, -96.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleMiddle2 = TentecleMiddle1.addOrReplaceChild("TentecleMiddle2", CubeListBuilder.create().texOffs(0, 0).addBox(-16.0F, -128.0F, -16.0F, 32, 128, 32),
+        PartDefinition TentecleMiddle2 = TentecleMiddle1.addOrReplaceChild("TentecleMiddle2", armSegment(32, 128),
                 PartPose.offsetAndRotation(0.0F, -64.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleMiddle3 = TentecleMiddle2.addOrReplaceChild("TentecleMiddle3", CubeListBuilder.create().texOffs(0, 0).addBox(-14.0F, -148.0F, -14.0F, 28, 148, 28),
+        PartDefinition TentecleMiddle3 = TentecleMiddle2.addOrReplaceChild("TentecleMiddle3", armSegment(28, 148),
                 PartPose.offsetAndRotation(0.0F, -128.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleTip1 = TentecleMiddle3.addOrReplaceChild("TentecleTip1", CubeListBuilder.create().texOffs(0, 0).addBox(-10.0F, -164.0F, -10.0F, 20, 164, 20),
+        PartDefinition TentecleTip1 = TentecleMiddle3.addOrReplaceChild("TentecleTip1", armSegment(20, 164),
                 PartPose.offsetAndRotation(0.0F, -148.0F, 0.0F, 0, 0, 0));
-        PartDefinition TentecleTip2 = TentecleTip1.addOrReplaceChild("TentecleTip2", CubeListBuilder.create().texOffs(0, 0).addBox(-8.0F, -128.0F, -8.0F, 16, 128, 16),
+        PartDefinition TentecleTip2 = TentecleTip1.addOrReplaceChild("TentecleTip2", armSegment(16, 128),
                 PartPose.offsetAndRotation(0.0F, -164.0F, 0.0F, 0, 0, 0));
-        TentecleTip2.addOrReplaceChild("TentecleTip3", CubeListBuilder.create().texOffs(0, 0).addBox(-8.0F, -128.0F, -8.0F, 16, 128, 16),
+        TentecleTip2.addOrReplaceChild("TentecleTip3", armSegment(16, 128),
                 PartPose.offsetAndRotation(0.0F, -128.0F, 0.0F, 0, 0, 0));
         return LayerDefinition.create(mesh, 256, 256);
     }

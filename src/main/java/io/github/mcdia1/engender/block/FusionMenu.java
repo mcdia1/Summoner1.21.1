@@ -14,6 +14,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class FusionMenu extends AbstractContainerMenu {
+    static final int FIELD_COUNT = 7;
     private static final int FIRST_PLAYER = 3;
     private static final int HOTBAR = 30;
     private static final int END = 39;
@@ -21,13 +22,13 @@ public final class FusionMenu extends AbstractContainerMenu {
     private final ContainerData fields;
 
     public FusionMenu(int id, Inventory inventory) {
-        this(id, inventory, new SimpleContainer(3), new SimpleContainerData(5));
+        this(id, inventory, new SimpleContainer(3), new SimpleContainerData(FIELD_COUNT));
     }
 
     FusionMenu(int id, Inventory inventory, Container machine, ContainerData fields) {
         super(EngenderBlocks.MENU.get(), id);
         checkContainerSize(machine, FIRST_PLAYER);
-        checkContainerDataCount(fields, 5);
+        checkContainerDataCount(fields, FIELD_COUNT);
         this.machine = machine;
         this.fields = fields;
         addSlot(new Slot(machine, 0, 79, 17) {
@@ -53,6 +54,7 @@ public final class FusionMenu extends AbstractContainerMenu {
     public int progress() { return fields.get(0); }
     public int duration() { return fields.get(1); }
     public int mana() { return (fields.get(2) & 65535) | ((fields.get(3) & 65535) << 16); }
+    public int power() { return fields.get(6) < 0 ? -1 : (fields.get(5) & 65535) | (fields.get(6) << 16); }
     public int entropy() { return fields.get(4); }
 
     @Override

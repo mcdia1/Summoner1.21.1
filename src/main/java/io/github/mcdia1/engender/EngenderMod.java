@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.dialogue.Dialogue;
 import io.github.mcdia1.engender.event.MobTickets;
@@ -18,6 +19,7 @@ public final class EngenderMod {
     public EngenderMod(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, EngenderConfig.SPEC);
         EngenderRegistries.register(modBus);
+        DraconicCompat.initialize(modBus);
         modBus.addListener(EngenderGameRules::onCommonSetup);
         modBus.addListener(NexudiumSync::register);
         modBus.addListener(Dialogue::register);

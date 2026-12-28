@@ -22,6 +22,7 @@ final class FriendlyLayers {
 
     static final ModelLayerLocation GHASTHER = layer("ghasther");
     static final ModelLayerLocation COMMAND = layer("command_wither");
+    static final ModelLayerLocation COMMAND_BODY = layer("command_body");
     static final ModelLayerLocation MATTER = layer("command_matter");
     static final ModelLayerLocation BEAM = layer("tractor_beam");
 
@@ -35,6 +36,7 @@ final class FriendlyLayers {
         event.registerLayerDefinition(PORTAL, FriendlyLayers::portal);
         event.registerLayerDefinition(GHASTHER, FriendlyLayers::ghasther);
         event.registerLayerDefinition(COMMAND, FriendlyLayers::command);
+        event.registerLayerDefinition(COMMAND_BODY, FriendlyLayers::commandBody);
         event.registerLayerDefinition(MATTER, FriendlyLayers::matter);
         event.registerLayerDefinition(BEAM, FriendlyLayers::beam);
         event.registerLayerDefinition(CREEDER, FriendlyLayers::creeder);
@@ -124,12 +126,13 @@ final class FriendlyLayers {
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("shoulders", uv(0, 16).addBox(-10, 3.9F, -.5F, 20, 3, 3), PartPose.offset(0, 1, 0));
         root.addOrReplaceChild("center_head", uv(0, 0).addBox(-4, -4, -4, 8, 8, 8), PartPose.offset(0, 1, 0));
-        root.addOrReplaceChild("left_head", uv(32, 0).addBox(-3, -3, -3, 6, 6, 6), PartPose.offset(9, 4, 0));
+        root.addOrReplaceChild("left_head", uv(32, 0).mirror().addBox(-3, -3, -3, 6, 6, 6), PartPose.offset(9, 4, 0));
         root.addOrReplaceChild("right_head", uv(32, 0).addBox(-3, -3, -3, 6, 6, 6), PartPose.offset(-9, 4, 0));
         PartDefinition spine = root.addOrReplaceChild("ribcage", uv(0, 22).addBox(-1.5F, 0, 0, 3, 10, 3),
                 PartPose.offset(0, 7.9F, -.5F));
-        // Both command wither atlases include the original 8px core in their lower right corner.
-        spine.addOrReplaceChild("command_block", uv(32, 48).addBox(-4, -4, -4, 8, 8, 8), PartPose.offset(0, 5, -2));
+        // The core spans z=-7..1. Its face clears the rib tips at -6.5 and its back
+        // sits against the mantle. Both command wither atlases contain the six faces.
+        spine.addOrReplaceChild("command_block", uv(32, 48).addBox(-4, -4, -4, 8, 8, 8), PartPose.offset(0, 5, -3));
         for (int i = 0; i < 3; i++) {
             float y = 2.5F + i * 2.5F;
             spine.addOrReplaceChild("rib" + i, uv(24, 22).addBox(-5.5F, y - 1, .5F, 11, 2, 2), PartPose.ZERO);
@@ -141,15 +144,35 @@ final class FriendlyLayers {
         return LayerDefinition.create(mesh, 64, 64);
     }
 
-    private static LayerDefinition matter() {
+    // Local to the animated ribcage. The different UV grid needs a separate material pass.
+    private static LayerDefinition commandBody() {
         MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        CubeListBuilder cluster = matterCubes();
+        root.addOrReplaceChild("mantle", uv(16, 4).addBox(-4, 1, 1, 8, 8, 8), PartPose.ZERO);
+        root.addOrReplaceChild("upper", cluster, PartPose.offset(0, 9, 9.5F));
+        PartDefinition shoulder = root.addOrReplaceChild("shoulder", cluster, PartPose.offset(0, 13, 14));
+        // Embed the socket half a pixel inside the outer face of the first cube.
+        shoulder.addOrReplaceChild("arm_socket", CubeListBuilder.create(),
+                PartPose.offsetAndRotation(7.5F, 0, -4, -Mth.PI / 6, -Mth.HALF_PI, 0));
+        root.addOrReplaceChild("lower", cluster, PartPose.offsetAndRotation(0, 24, 13, Mth.PI / 6, 0, 0));
+        root.addOrReplaceChild("hull", cluster, PartPose.offsetAndRotation(0, 30, 35, 0, Mth.PI, 0));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static CubeListBuilder matterCubes() {
         Random random = new Random(1660);
         int[][] offsets = {{0,-4,-8},{4,2,0},{6,2,-4},{-4,-7,-2},{-4,8,-4},
                 {2,4,-4},{-10,4,-4},{-8,-2,0},{-2,0,-2},{-12,1,-4}};
         CubeListBuilder matter = CubeListBuilder.create();
         for (int[] box : offsets) matter.texOffs(random.nextInt(16), random.nextInt(16))
                 .addBox(box[0], box[1], box[2], 8, 8, 8);
-        mesh.getRoot().addOrReplaceChild("matter", matter, PartPose.offset(0, 16, 0));
+        return matter;
+    }
+
+    private static LayerDefinition matter() {
+        MeshDefinition mesh = new MeshDefinition();
+        mesh.getRoot().addOrReplaceChild("matter", matterCubes(), PartPose.offset(0, 16, 0));
         return LayerDefinition.create(mesh, 64, 32);
     }
 

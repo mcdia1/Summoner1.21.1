@@ -1,7 +1,6 @@
 package io.github.mcdia1.engender.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import io.github.mcdia1.engender.entity.tier6.EntityCommandBlockWither;
 import net.minecraft.client.model.geom.ModelPart;
@@ -14,13 +13,21 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 final class CommandWitherRenderer extends FriendlyRenderer<EntityCommandBlockWither, FriendlyWitherModel<EntityCommandBlockWither>> {
+    private static final float SHOULDER_SCALE = 1.51F;
+    private static final float ARM_SCALE = .05F / SHOULDER_SCALE;
     private static final ResourceLocation MATTER = FriendlyRenderer.skin("ageofminecraft:wither_storm_hue_small");
     private static final ResourceLocation ARM = StormRenderer.texture("wither_storm_hue");
     private static final ResourceLocation BEAM = FriendlyRenderer.skin("ageofminecraft:tractor_beam");
 
     CommandWitherRenderer(EntityRendererProvider.Context context) {
         super(context, FriendlyLayers.COMMAND, FriendlyWitherModel::new, "ageofminecraft:command_block_wither", 1);
-        ModelPart body = context.bakeLayer(FriendlyLayers.MATTER).getChild("matter");
+        ModelPart body = context.bakeLayer(FriendlyLayers.COMMAND_BODY);
+        ModelPart shoulder = body.getChild("shoulder");
+        ModelPart socket = shoulder.getChild("arm_socket");
+        ModelPart lower = body.getChild("lower");
+        ModelPart hull = body.getChild("hull");
+        shoulder.xScale = shoulder.yScale = shoulder.zScale = SHOULDER_SCALE;
+        hull.xScale = hull.yScale = hull.zScale = 4;
         ModelPart beam = context.bakeLayer(FriendlyLayers.BEAM).getChild("beam");
         ModelPart arm = context.bakeLayer(StormMeshes.ARM);
         ModelPart[] joints = StormPartRenderer.joints(arm, false);
@@ -31,22 +38,22 @@ final class CommandWitherRenderer extends FriendlyRenderer<EntityCommandBlockWit
                 int growth = mob.growth();
                 int overlay = OverlayTexture.pack(0, OverlayTexture.v(mob.hurtTime > 0));
                 if (growth < 1000) return;
-                VertexConsumer solid = buffers.getBuffer(RenderType.entityCutoutNoCull(MATTER));
-                cluster(body, pose, solid, light, overlay, 1, 0, .5F, 0);
-                if (growth >= 5000) cluster(body, pose, solid, light, overlay, 1.51F, 0, .45F, 0);
-                if (growth >= 5250) cluster(body, pose, solid, light, overlay, 1, 1.3F, -.5F, 30);
-                if (growth >= 12250) cluster(body, pose, solid, light, overlay, 4, -.5F, -.5F, 0);
-                if (growth >= 8000) {
-                    pose.pushPose();
-                    try {
-                        pose.translate(.4, .8, .75);
-                        pose.mulPose(Axis.YP.rotationDegrees(-90));
-                        pose.mulPose(Axis.XP.rotationDegrees(-30));
-                        pose.scale(.05F, .05F, .05F);
+                shoulder.visible = growth >= 5000;
+                lower.visible = growth >= 5250;
+                hull.visible = growth >= 12250;
+                pose.pushPose();
+                try {
+                    getParentModel().root().getChild("ribcage").translateAndRotate(pose);
+                    body.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(MATTER)), light, overlay);
+                    if (growth >= 8000) {
+                        // Reuse the shoulder transform, including its scale, across texture passes.
+                        shoulder.translateAndRotate(pose);
+                        socket.translateAndRotate(pose);
+                        pose.scale(ARM_SCALE, ARM_SCALE, ARM_SCALE);
                         StormPartRenderer.animate(joints, false, age);
                         arm.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(ARM)), light, overlay);
-                    } finally { pose.popPose(); }
-                }
+                    }
+                } finally { pose.popPose(); }
                 if (growth >= 6000 && mob.isAlive()) {
                     pose.pushPose();
                     try {
@@ -60,18 +67,6 @@ final class CommandWitherRenderer extends FriendlyRenderer<EntityCommandBlockWit
                 }
             }
         });
-    }
-
-    private static void cluster(ModelPart body, PoseStack pose, VertexConsumer vertices, int light, int overlay,
-                                float scale, float y, float z, float tilt) {
-        pose.pushPose();
-        try {
-            if (scale == 4) pose.mulPose(Axis.YP.rotationDegrees(180));
-            pose.scale(scale, scale, scale);
-            pose.translate(0, y, z);
-            pose.mulPose(Axis.XP.rotationDegrees(tilt));
-            body.render(pose, vertices, light, overlay);
-        } finally { pose.popPose(); }
     }
 
     @Override protected void scale(EntityCommandBlockWither mob, PoseStack pose, float partial) {

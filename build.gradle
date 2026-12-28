@@ -45,3 +45,39 @@ dependencies {
 tasks.named('test', Test) {
     useJUnitPlatform()
 }
+
+// Optional integration. The published jars contain their own APIs and have no transitive POM dependencies.
+repositories {
+    maven {
+        name = "Covers1624"
+        url = uri("https://maven.covers1624.net/")
+        content {
+            includeModule("com.brandon3055.draconicevolution", "Draconic-Evolution")
+            includeModule("com.brandon3055.brandonscore", "BrandonsCore")
+            includeModule("io.codechicken", "CodeChickenLib")
+        }
+    }
+}
+
+configurations {
+    draconicMods {
+        canBeConsumed = false
+        transitive = false
+    }
+    compileOnly.extendsFrom draconicMods
+}
+
+dependencies {
+    draconicMods "com.brandon3055.draconicevolution:Draconic-Evolution:1.21.1-3.1.4.633"
+    draconicMods "com.brandon3055.brandonscore:BrandonsCore:1.21.1-3.2.1.309"
+    draconicMods "io.codechicken:CodeChickenLib:1.21.1-4.6.1.537"
+}
+
+// Only opt-in development runs add these mods at runtime. The release jar never embeds them.
+if (providers.gradleProperty("withDraconic").map { it.toBoolean() }.getOrElse(false)) {
+    configurations.runtimeOnly.extendsFrom configurations.draconicMods
+    neoForge.runs {
+        draconicClient { client() }
+        draconicServer { server() }
+    }
+}

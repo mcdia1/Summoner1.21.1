@@ -30,17 +30,21 @@ final class FriendlyWitherModel<T extends FlyingBoss> extends HierarchicalModel<
         root.getAllParts().forEach(ModelPart::resetPose);
         float partial = Mth.clamp(age - mob.tickCount, 0, 1);
         float bodyYaw = Mth.rotLerp(partial, mob.yBodyRotO, mob.yBodyRot);
-        boolean crouch = mob.isShiftKeyDown() || mob instanceof EntityWither && mob.action() > 100 && mob.action() < 180;
-        float pulse = Mth.cos(age * (crouch ? .25F : .1F));
         ModelPart ribs = root.getChild("ribcage");
-        if (mob instanceof EntityCommandBlockWither command)
-            ribs.getChild("command_block").visible = command.growth() < 6000;
-        ribs.xRot = (crouch ? .35F + .025F * pulse : .065F + .05F * pulse) * Mth.PI;
         ModelPart tail = root.getChild("tail");
+        if (mob instanceof EntityWither wither) {
+            ribs.xRot = wither.ribPitch(age);
+            tail.xRot = wither.tailPitch(age);
+        } else {
+            // The command block is part of the textured ribcage throughout this form.
+            // Only the legacy extra item layer went away when the beam activated.
+            boolean crouch = mob.isShiftKeyDown();
+            float pulse = Mth.cos(age * (crouch ? .25F : .1F));
+            ribs.xRot = (crouch ? .35F + .025F * pulse : .065F + .05F * pulse) * Mth.PI;
+            tail.xRot = (crouch ? .7F : .365F) * Mth.PI + .1F * pulse * Mth.PI;
+        }
         tail.y = ribs.y + Mth.cos(ribs.xRot) * 10;
         tail.z = ribs.z + Mth.sin(ribs.xRot) * 10;
-        tail.xRot = (crouch ? .7F : mob instanceof EntityCommandBlockWither ? .365F : .265F) * Mth.PI
-                + .1F * pulse * Mth.PI;
         for (int i = 0; i < heads.length; i++) {
             ModelPart head = heads[i];
             // Hit volumes supply aim only. The baked pivots already include the skull offsets.
@@ -78,8 +82,7 @@ final class FriendlyWitherModel<T extends FlyingBoss> extends HierarchicalModel<
             }
 
             @Override protected void scale(EntityWither mob, PoseStack pose, float partial) {
-                super.scale(mob, pose, partial);
-                float s = mob.skullScale();
+                float s = mob.modelScale();
                 pose.scale(s, s, s);
             }
         };

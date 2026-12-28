@@ -46,6 +46,10 @@ public final class FusionScreen extends AbstractContainerScreen<FusionMenu> {
         graphics.drawString(font, Integer.toString(menu.mana()), 7, 38, 0x303030, false);
         graphics.drawString(font, Component.translatable("gui.ageofminecraft.entropy"), 7, 53, 0x8d1212, false);
         graphics.drawString(font, Integer.toString(menu.entropy()), 7, 64, 0x303030, false);
+        if (menu.power() >= 0) {
+            graphics.drawString(font, Component.translatable("gui.ageofminecraft.power"), 101, 54, 0x4c2673, false);
+            graphics.drawString(font, Integer.toString(menu.power()), 101, 65, 0x303030, false);
+        }
         graphics.drawString(font, menu.progress() + "/" + menu.duration(), 101, 40, 0x653900, false);
     }
 

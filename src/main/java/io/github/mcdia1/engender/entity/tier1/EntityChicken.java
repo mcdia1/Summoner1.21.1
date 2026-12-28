@@ -109,7 +109,7 @@ public final class EntityChicken extends FriendlyMount {
         if (!onGround() && getDeltaMovement().y < 0) setDeltaMovement(getDeltaMovement().multiply(1, 0.6, 1));
         if (level().isClientSide()) return;
         LivingEntity rider = getControllingPassenger();
-        if (rider != null && random.nextInt(100) == 0 && rider.getBbHeight() > getFittness() + 0.5F) {
+        if (rider != null && !(rider instanceof Player) && random.nextInt(100) == 0 && rider.getBbHeight() > getFittness() + 0.5F) {
             hurt(damageSources().inWall(), 1);
         }
         if (rider instanceof Mob zombie && JOCKEY_TYPE.equals(BuiltInRegistries.ENTITY_TYPE.getKey(zombie.getType()))) {
@@ -167,8 +167,7 @@ public final class EntityChicken extends FriendlyMount {
 
     @Override
     public Vec3 getPassengerRidingPosition(Entity rider) {
-        double angle = Math.toRadians(yBodyRot);
-        return position().add(Math.sin(angle) * 0.1, getBbHeight() * 0.65, -Math.cos(angle) * 0.1);
+        return groundSeat(rider, .1, .65);
     }
 
     @Override

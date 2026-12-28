@@ -1,6 +1,8 @@
 package io.github.mcdia1.engender.block;
 
 import io.github.mcdia1.engender.compat.LegacyStacks;
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
+import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.effect.ManaOrb;
 import io.github.mcdia1.engender.item.FusionItem;
 import io.github.mcdia1.engender.item.ManaCollector;
@@ -38,6 +40,9 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     public static final int MAX_MANA = 2000000;
     public static final int MAX_ENTROPY = 20000;
     private final NonNullList<ItemStack> stacks = NonNullList.withSize(3, ItemStack.EMPTY);
+    public static final int POWER_CAPACITY = FusionPower.CAPACITY;
+    public static final int POWER_INPUT_LIMIT = FusionPower.INPUT_LIMIT;
+    private final FusionPower power = new FusionPower();
     private int mana, entropy, progress, duration;
     private ResourceLocation activeInput;
     private Component customName;
@@ -46,6 +51,24 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
 
     public FusionBlockEntity(BlockPos pos, BlockState state) {
         super(EngenderBlocks.MACHINE.get(), pos, state);
+    }
+
+    private int powerCost() {
+        return DraconicCompat.loaded() ? EngenderConfig.FUSION_POWER_COST.get() : 0;
+    }
+
+    public int storedPower() { return power.stored(); }
+
+    public boolean canAcceptPower() {
+        return level instanceof ServerLevel world && !dropped && !isRemoved() && unreadItems == null
+                && world.hasChunkAt(worldPosition) && world.getBlockEntity(worldPosition) == this && powerCost() > 0;
+    }
+
+    public long receivePower(long offered, boolean simulate) {
+        if (!canAcceptPower()) return 0;
+        long accepted = power.receive(offered, simulate, level.getGameTime());
+        if (!simulate && accepted > 0) setChanged();
+        return accepted;
     }
 
     @Override public boolean stillValid(Player player) {
@@ -76,6 +99,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     void dropInventory(Level level, BlockPos pos) {
         if (dropped) return;
         dropped = true;
+        power.load(0);
         if (level instanceof ServerLevel world) {
             int storedMana = mana, storedEntropy = entropy;
             mana = entropy = 0;
@@ -89,7 +113,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     @Override public FusionMenu createMenu(int id, Inventory inventory, Player player) {
         if (!stillValid(player)) return null;
         // Each observer has its own change tracker. Only the block entity owns the balances.
-        ContainerData data = new SimpleContainerData(5) {
+        ContainerData data = new SimpleContainerData(FusionMenu.FIELD_COUNT) {
             @Override public int get(int field) {
                 return switch (field) {
                     case 0 -> progress;
@@ -97,6 +121,8 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
                     case 2 -> mana & 65535;
                     case 3 -> mana >>> 16;
                     case 4 -> entropy;
+                    case 5 -> power.stored() & 65535;
+                    case 6 -> powerCost() == 0 ? -1 : power.stored() >>> 16;
                     default -> throw new IndexOutOfBoundsException(field);
                 };
             }
@@ -114,6 +140,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
         else tag.put("Items", unreadItems.copy());
         tag.putInt("Mana", mana);
         tag.putInt("Entropy", entropy);
+        if (power.stored() > 0) tag.putInt("DraconicPower", power.stored());
         if (activeInput != null) tag.putString("RecipeInput", activeInput.toString());
         tag.putInt("CookTime", progress);
         tag.putInt("CookTimeTotal", duration);
@@ -149,6 +176,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
         stacks.clear();
         loadStacks(tag.get("Items"), lookup);
         readBalances(tag);
+        power.load(tag.getInt("DraconicPower"));
         activeInput = tag.contains("RecipeInput") ? ResourceLocation.tryParse(tag.getString("RecipeInput"))
                 : stacks.get(0).isEmpty() ? null : BuiltInRegistries.ITEM.getKey(stacks.get(0).getItem());
         duration = Math.clamp(tag.getInt("CookTimeTotal"), 0, 24000);
@@ -198,7 +226,8 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
             return;
         }
         // Server-only commit. No second affordability check after deducting the exact cost.
-        if (++progress >= duration) {
+        progress += power.advance(duration - progress, powerCost());
+        if (progress >= duration) {
             progress = 0;
             input.shrink(1);
             mana -= recipe.input().mana;

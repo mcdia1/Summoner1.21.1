@@ -21,6 +21,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -124,10 +125,17 @@ public abstract class FriendlyMount extends FriendlySpecies implements PlayerRid
         return !isBaby() && getOwnerUUID() != null && isAlliedTo(player);
     }
 
+    // These mounts also accept a saddle as a reusable interaction tool. Pigs keep their own saddle state.
+    private boolean acceptsSaddle() {
+        return getType() == FriendlyEntities.WITHER.get() || getType() == FriendlyEntities.DRAGON.get()
+                || getType() == FriendlyEntities.CHICKEN.get() || getType() == FriendlyEntities.SPIDER.get();
+    }
+
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (player.getItemInHand(hand).isEmpty() && !isPassenger() && !isVehicle()
-                && !player.isCrouching() && canRide(player)) {
+        var held = player.getItemInHand(hand);
+        if ((held.isEmpty() || held.is(Items.SADDLE) && acceptsSaddle()) && isAlive() && !isPassenger()
+                && !player.isCrouching() && canRide(player) && canAddPassenger(player)) {
             if (!level().isClientSide() && !player.startRiding(this)) return InteractionResult.PASS;
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
@@ -138,6 +146,12 @@ public abstract class FriendlyMount extends FriendlySpecies implements PlayerRid
     @Nullable
     public LivingEntity getControllingPassenger() {
         return getFirstPassenger() instanceof LivingEntity living ? living : null;
+    }
+
+    protected final Vec3 groundSeat(Entity rider, double back, double height) {
+        // Entity.positionRider subtracts the rider's VEHICLE attachment (0.6 blocks for players).
+        double minimum = rider instanceof Player ? rider.getVehicleAttachmentPoint(this).y : 0;
+        return position().add(RidingMotion.groundSeat(yBodyRot, back * getFittness(), height * getBbHeight(), minimum));
     }
 
     @Override
@@ -193,7 +207,9 @@ public abstract class FriendlyMount extends FriendlySpecies implements PlayerRid
         }
         setXRot(rider.getXRot());
         setYHeadRot(rider.getYHeadRot());
-        if (rider.zza != 0) {
+        boolean steer = acceptsSaddle();
+        if (steer && !level().isClientSide()) getNavigation().stop();
+        if (steer || rider.zza != 0) {
             setYRot(rider.getYRot());
             yBodyRot = getYRot();
         }

@@ -2,9 +2,9 @@
 
 Minecraft 1.21.1、NeoForge 21.1.268、Java 21，模组 ID 为 `ageofminecraft`。当前版本已编译并打包，内置简体中文。
 
-**[下载开发版 0.8.5-indev.3](dist/Engender_Mod-0.8.5-indev.3.jar)** · [SHA-256](dist/Engender_Mod-0.8.5-indev.3.jar.sha256) · [可选简体中文资源包](dist/Engender-zh_CN-1.21.1-indev.3.zip)
+**[下载开发版 0.8.5-indev.5](dist/Engender_Mod-0.8.5-indev.5.jar)** · [SHA-256](dist/Engender_Mod-0.8.5-indev.5.jar.sha256) · [可选简体中文资源包](dist/Engender-zh_CN-1.21.1-indev.3.zip)
 
-本版调整凋灵、凋灵风暴和末影龙的模型、贴图与部件同步，凋灵风暴会在离地 35–65 格间随机选择目标高度。联机需同时更新客户端和服务端。未启动游戏验证，请备份旧存档并参阅[本版说明](docs/BOSS_FIXES.md)。后续进度见[检查点](docs/CHECKPOINT.md)。
+本版修正友军凋灵、末影龙、鸡和蜘蛛的骑乘，增加龙之进化可选联动，保留[上一版凋灵与风暴修复](docs/WITHER_FIXES.md)。仅使用召唤师时无需安装龙之进化。联机需同时更新客户端和服务端。未启动游戏，请备份旧存档并参阅[安装版本、操作与手测说明](docs/RIDING_AND_DRACONIC.md)。后续进度见[检查点](docs/CHECKPOINT.md)。
 
 * [基线与分支选择](docs/BASELINE.md)
 * [源码和注册清单](docs/SOURCE_INVENTORY.md)

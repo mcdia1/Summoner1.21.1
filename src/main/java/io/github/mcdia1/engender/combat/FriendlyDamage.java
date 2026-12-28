@@ -68,6 +68,8 @@ public final class FriendlyDamage {
                 amount *= 0.01F;
             }
         }
+        // Very large special attacks may overflow during baby/difficulty multipliers.
+        if (amount == Float.POSITIVE_INFINITY) amount = Float.MAX_VALUE;
         if (amount != event.getAmount()) event.setAmount(amount);
     }
 

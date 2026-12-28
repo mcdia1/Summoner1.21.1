@@ -7,7 +7,7 @@ public final class EngenderConfig {
     public static final ModConfigSpec.BooleanValue MESSAGES, MUSIC, BLEEDING;
     public static final ModConfigSpec.BooleanValue MANA, NATURAL, HIT_SOUNDS, DRAGON_EGG, CHUNKS, HEROES;
     public static final ModConfigSpec.DoubleValue MANA_RANGE, LEVEL_FACTOR;
-    public static final ModConfigSpec.IntValue MAX_LEVEL;
+    public static final ModConfigSpec.IntValue MAX_LEVEL, FUSION_POWER_COST;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -23,6 +23,8 @@ public final class EngenderConfig {
         CHUNKS = builder.define("mobs.chunkLoading", true);
         LEVEL_FACTOR = builder.defineInRange("mobs.levelFactor", 0.045, 0.000001, 100.0);
         MAX_LEVEL = builder.defineInRange("mobs.maxLevel", 300, 2, 1000000);
+        FUSION_POWER_COST = builder.comment("FE or OP for one extra fusion tick. Set to 0 to disable assistance.")
+                .defineInRange("draconic.fusionPowerCost", 256, 0, 1000000);
         SPEC = builder.build();
     }
 

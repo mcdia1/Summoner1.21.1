@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.base;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import com.mojang.logging.LogUtils;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.combat.EngenderCombat;
@@ -477,14 +478,21 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
             damage *= 10;
             playSound(SoundEvents.GENERIC_EXPLODE.value(), 5, 1);
         }
+        boolean protectedTarget = DraconicCompat.protectedEquipment(victim) || DraconicCompat.isDraconicEntity(victim);
+        float before = victim.getHealth() + victim.getAbsorptionAmount();
         boolean hit = victim.hurt(damageSources().mobAttack(this), damage);
+        if (protectedTarget) {
+            float lost = before - (victim.getHealth() + victim.getAbsorptionAmount());
+            if (!hit || lost <= 0) return false;
+            damage = Math.min(damage, lost);
+        }
         if (hit) {
             setLastHurtMob(victim);
             victim.knockback(isCrouching() ? 2.3 : 0.3, getX() - victim.getX(), getZ() - victim.getZ());
         }
         setEnergy(getEnergy() - 0.25F);
         gainExperience(damage);
-        if (EngenderCombat.isInactiveBeforeDeathFlag(victim) && getOwner() instanceof ServerPlayer player) {
+        if ((protectedTarget ? victim.dead : EngenderCombat.isInactiveBeforeDeathFlag(victim)) && getOwner() instanceof ServerPlayer player) {
             player.sendSystemMessage(Component.translatable("message.ageofminecraft.kill",
                     victim.getDisplayName(), getDisplayName()));
         }
@@ -511,12 +519,18 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
                 && (attacker instanceof EntityFriendlyCreature || !FriendlyDamage.friendlyFire(this))) return false;
         if (protection > 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         if (isInvulnerableTo(source)) return false;
+        boolean protectedTarget = !trainingWith(attacker) && DraconicCompat.protectedEquipment(this);
+        float before = getHealth() + getAbsorptionAmount();
         if (!trainingWith(attacker)) {
             if (getTarget() == null && attacker instanceof LivingEntity enemy
                     && !source.is(DamageTypeTags.IS_EXPLOSION) && validTarget(enemy)) setTarget(enemy);
-            gainExperience(amount);
+            if (!protectedTarget) gainExperience(amount);
         }
         boolean taken = super.hurt(source, amount);
+        if (protectedTarget && taken) {
+            float lost = before - (getHealth() + getAbsorptionAmount());
+            if (lost > 0) gainExperience(Math.min(amount, lost));
+        }
         if (taken && isSitResting()) setSitResting(false);
         if (taken && illusionTicks() > 0) {
             illusion(0);
@@ -709,8 +723,15 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
     }
 
     @Override
+    protected float getEquipmentDropChance(EquipmentSlot slot) {
+        return DraconicCompat.equipped(this, slot) ? 2F : super.getEquipmentDropChance(slot);
+    }
+
+    @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive()) return InteractionResult.PASS;
+        InteractionResult equipment = DraconicCompat.interact(this, player, hand);
+        if (equipment != InteractionResult.PASS) return equipment;
         if (isBaby() || isPassenger()) {
             if (!isOwner(player)) return InteractionResult.PASS;
             if (!level().isClientSide()) {

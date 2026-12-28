@@ -15,6 +15,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -62,7 +63,7 @@ public class EntitySpider extends FriendlyMount {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (isOwner(player) && player.isCrouching() && player.getItemInHand(hand).isEmpty() && !isVehicle()) {
+        if (isOwner(player) && !isBaby() && !isPassenger() && player.isCrouching() && player.getItemInHand(hand).isEmpty() && !isVehicle()) {
             if (!level().isClientSide()) {
                 for (EntityFriendlyCreature rider : level().getEntitiesOfClass(EntityFriendlyCreature.class,
                         getBoundingBox().inflate(16), e -> e.isAlive() && !e.isPassenger() && isAlliedTo(e)
@@ -73,6 +74,10 @@ public class EntitySpider extends FriendlyMount {
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
         return super.mobInteract(player, hand);
+    }
+
+    @Override public Vec3 getPassengerRidingPosition(Entity rider) {
+        return groundSeat(rider, .2, .725);
     }
 
     protected boolean usesPounce() { return true; }

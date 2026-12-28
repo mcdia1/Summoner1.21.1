@@ -1,11 +1,16 @@
 package io.github.mcdia1.engender.dialogue;
 
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
+import net.minecraft.SharedConstants;
+import net.minecraft.server.Bootstrap;
+import net.neoforged.fml.loading.LoadingModList;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,6 +21,11 @@ class DialogueTest {
 
     @Test
     void roundTripsUtf8AndDisplayFlags() {
+        // ComponentSerialization also resolves item hover events. The standalone JUnit worker
+        // has no FML discovery phase, so give the registry bootstrap an empty mod file list.
+        if (LoadingModList.get() == null) LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
         ByteBuf buffer = Unpooled.buffer();
         try {
             Dialogue.CODEC.encode(buffer, FIRST);

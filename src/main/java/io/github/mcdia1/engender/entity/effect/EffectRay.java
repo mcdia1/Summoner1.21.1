@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.effect;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
@@ -72,7 +73,8 @@ public final class EffectRay extends Entity {
         }
         entityData.set(TARGET, target.getId());
         if (age < (lightning ? 6 : 5)) return;
-        boolean boss = target.getType().is(Tags.EntityTypes.BOSSES);
+        boolean draconic = DraconicCompat.isDraconicEntity(target);
+        boolean boss = target.getType().is(Tags.EntityTypes.BOSSES) || draconic;
         if (lightning) {
             playSound(EngenderSounds.LIGHTNING_SHOT.value(), 5, .8F + random.nextFloat() * .2F);
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(world);
@@ -83,7 +85,8 @@ public final class EffectRay extends Entity {
                 target.thunderHit(world, bolt);
             }
         }
-        target.invulnerableTime = 0;
+        boolean protectedTarget = DraconicCompat.protectedEquipment(target);
+        if (!protectedTarget && !draconic) target.invulnerableTime = 0;
         target.hurt(damageSources().indirectMagic(this, shooter), lightning ? 10 : frost && !boss ? 80 : 20);
         if (lightning && shooter.validTarget(target)) {
             shooter.doHurtTarget(target);
@@ -91,7 +94,7 @@ public final class EffectRay extends Entity {
             if (!(target instanceof EntityFriendlyCreature)) target.igniteForSeconds(100);
         } else if (frost) {
             target.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1), shooter);
-        } else if (!lightning && !boss && target instanceof Mob && !(target instanceof EntityFriendlyCreature)
+        } else if (!lightning && !boss && !protectedTarget && target instanceof Mob && !(target instanceof EntityFriendlyCreature)
                 && target.isAlive() && target.getHealth() <= 80) {
             target.playSound(SoundEvents.LAVA_EXTINGUISH, 2, 2);
             world.sendParticles(ParticleTypes.POOF, target.getX(), target.getY(), target.getZ(), 20, .5, .5, .5, .02);

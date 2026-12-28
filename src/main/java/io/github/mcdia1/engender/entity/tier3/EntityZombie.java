@@ -1,6 +1,7 @@
 package io.github.mcdia1.engender.entity.tier3;
 
 import io.github.mcdia1.engender.EngenderMod;
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -237,8 +238,16 @@ public class EntityZombie extends FriendlyMount {
             cured.setProfession(villagerProfession());
             cured.setNoAi(isNoAi());
             cured.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200));
-            if (addAlly(world, cured)) discard();
-            else setConversion(20);
+            if (addAlly(world, cured)) {
+                // Conversion removes the zombie without running vanilla death drops.
+                for (EquipmentSlot slot : EquipmentSlot.values()) {
+                    if (DraconicCompat.equipped(this, slot)) {
+                        spawnAtLocation(getItemBySlot(slot));
+                        setItemSlot(slot, ItemStack.EMPTY);
+                    }
+                }
+                discard();
+            } else setConversion(20);
         }
     }
 

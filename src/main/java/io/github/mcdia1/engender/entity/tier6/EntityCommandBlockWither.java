@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier6;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -184,7 +185,7 @@ public final class EntityCommandBlockWither extends StormBoss {
     }
 
     private boolean excluded(LivingEntity mob) {
-        return mob.getType().is(Tags.EntityTypes.BOSSES) || mob.getType() == EntityType.ENDERMAN
+        return DraconicCompat.isDraconicEntity(mob) || mob.getType().is(Tags.EntityTypes.BOSSES) || mob.getType() == EntityType.ENDERMAN
                 || mob instanceof EntityEnderman || mob instanceof FlyingBoss;
     }
 
@@ -203,8 +204,14 @@ public final class EntityCommandBlockWither extends StormBoss {
             int height = (int)victim.getBbHeight(), width = (int)victim.getBbWidth();
             int value = 1 + height * height + width * width;
             float health = value + victim.getMaxHealth();
-            world.broadcastEntityEvent(victim, (byte)3);
-            victim.discard();
+            if (DraconicCompat.protectedEquipment(victim)) {
+                // A shield, a totem or a canceled LivingDeathEvent must not feed growth.
+                if (!victim.hurt(damageSources().mobAttack(this), victim.getMaxHealth())
+                        || !victim.dead || victim.isAlive()) continue;
+            } else {
+                world.broadcastEntityEvent(victim, (byte)3);
+                victim.discard();
+            }
             absorb(value, health);
         }
     }

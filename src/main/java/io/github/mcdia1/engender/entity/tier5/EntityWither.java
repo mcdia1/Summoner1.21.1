@@ -2,6 +2,7 @@ package io.github.mcdia1.engender.entity.tier5;
 
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.base.MultipartBoss;
 import io.github.mcdia1.engender.entity.effect.FriendlyCloud;
 import io.github.mcdia1.engender.entity.projectile.GuidedShot;
@@ -18,12 +19,14 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,6 +64,16 @@ public final class EntityWither extends MultipartBoss {
     @Override protected void registerGoals() {
         super.registerGoals();
         goalSelector.addGoal(1, new FollowLeaderGoal(this, 4, 100, 16));
+    }
+
+    @Override protected boolean canRide(Player player) {
+        return variant() == 0 && !isBaby() && getOwnerUUID() != null && isAlliedTo(player);
+    }
+
+    @Override protected float getRiddenSpeed(Player player) { return .9F; }
+
+    @Override public Vec3 getPassengerRidingPosition(Entity rider) {
+        return modelPoint(0, -4, 0);
     }
 
     @Override protected BossTheme music(Player listener) { return BossTheme.wither(isAlliedTo(listener)); }
@@ -101,24 +114,66 @@ public final class EntityWither extends MultipartBoss {
 
     public float skullScale() { return 2 - Math.clamp(variant(), 0, 220) / 440F; }
 
+    public float modelScale() {
+        return skullScale() * getFittness() * (isHero() ? 1.05F : 1);
+    }
+
+    public boolean compactPose() {
+        return isShiftKeyDown() || action() < 180 && action() > 100;
+    }
+
+    public float ribPitch(float age) {
+        return compactPose() ? (.35F + .025F * Mth.cos(age * .25F)) * Mth.PI
+                : (.065F + .05F * Mth.cos(age * .1F)) * Mth.PI;
+    }
+
+    public float tailPitch(float age) {
+        return compactPose() ? (.7F + .1F * Mth.cos(age * .25F)) * Mth.PI
+                : (.265F + .1F * Mth.cos(age * .1F)) * Mth.PI;
+    }
+
+    // Convert ModelLayers.WITHER pixels to world space around the same pivot as the renderer.
+    private Vec3 modelPoint(double x, double y, double z) {
+        return position().add(new Vec3(x, 24 - y, -z).scale(modelScale() / 16).yRot(-yBodyRot * Mth.DEG_TO_RAD));
+    }
+
+    private Vec3 skullCenter(int slot) {
+        return slot == 0 ? modelPoint(0, 0, 0) : modelPoint(slot == 1 ? -9 : 9, 3, -1);
+    }
+
     private void positionParts() {
-        double a = Math.toRadians(yBodyRot);
-        Vec3 right = new Vec3(Math.cos(a), 0, Math.sin(a));
-        Vec3 back = new Vec3(right.z, 0, -right.x);
-        double bob = onGround() || isInvisible() ? 0 : Math.cos(tickCount * .2) * .2;
-        // Part positions are bottom centres. ModelLayers.WITHER centres the three skulls at
-        // (0,0,0), (-9,3,-1) and (9,3,-1) relative to the model origin at y=24.
-        double pixel = skullScale() * getFittness() * (isHero() ? 1.05 : 1) / 16;
-        Vec3 eye = position().add(0, 24 * pixel, 0);
-        place(0, eye.add(0, -.5 * getFittness(), 0));
-        Vec3 spine = position().add(0, .75 + bob, 0).add(back.scale(.25 + Math.cos(tickCount * .1) * .1));
-        place(3, spine);
-        place(4, position().add(0, .25 + bob, 0).add(back.scale(.75 + Math.cos(tickCount * .1 - 1) * .2)));
+        for (int i = 0; i < 3; i++) placeCentered(i, skullCenter(i));
+        // The 10px spine and 6px tail rotate around their top edges. Include the
+        // half-depth of each bone when converting its local centre to a hit volume.
+        float rib = ribPitch(tickCount), tail = tailPitch(tickCount);
+        double y = 6.9 + 5 * Mth.cos(rib) - 1.5 * Mth.sin(rib);
+        double z = -.5 + 5 * Mth.sin(rib) + 1.5 * Mth.cos(rib);
+        placeCentered(3, modelPoint(-.5, y, z));
+        placeCentered(4, modelPoint(-.5, 6.9 + 10 * Mth.cos(rib) + 3 * Mth.cos(tail) - 1.5 * Mth.sin(tail),
+                -.5 + 10 * Mth.sin(rib) + 3 * Mth.sin(tail) + 1.5 * Mth.cos(tail)));
         for (int i = 0; i < 2; i++) {
-            Vec3 axis = right.scale(i == 0 ? -1 : 1);
-            place(1 + i, eye.add(axis.scale(9 * pixel)).add(back.scale(-pixel)).add(0, -3 * pixel - .375 * getFittness(), 0));
-            place(5 + i, spine.add(axis.scale(.375)).add(0, .2, 0));
-            place(7 + i, eye.add(axis.scale(.5)).add(0, -.8, 0));
+            int side = i == 0 ? -1 : 1;
+            placeCentered(5 + i, modelPoint(-.5 + 3.5 * side, y, z));
+            placeCentered(7 + i, modelPoint(4 * side, 5.4, 1));
+        }
+    }
+
+    @Override public void onAddedToLevel() {
+        super.onAddedToLevel();
+        positionParts();
+    }
+
+    @Override public void tick() {
+        super.tick();
+        if (isRemoved()) return;
+        // LivingEntity finishes turning the torso after aiStep.
+        positionParts();
+        if (isAlive() && level().isClientSide()) {
+            for (int i = 0; i < 3; i++) {
+                Vec3 p = parts[i].getBoundingBox().getCenter();
+                level().addParticle(variant() > 0 || armored() ? ParticleTypes.SOUL_FIRE_FLAME
+                        : ParticleTypes.SMOKE, p.x, p.y, p.z, 0, .04, 0);
+            }
         }
     }
 
@@ -151,12 +206,12 @@ public final class EntityWither extends MultipartBoss {
 
     private void shoot(ServerLevel world, int slot, LivingEntity victim) {
         if (!visible(victim)) return;
-        if (isPolymorphed() && random.nextBoolean()) GuidedShot.cast(world, this, victim, true, parts[slot].getBoundingBox().getCenter());
+        if (isPolymorphed() && random.nextBoolean()) GuidedShot.cast(world, this, victim, true, skullCenter(slot));
         else skull(world, slot, victim.getBoundingBox().getCenter(), slot == 0 && !victim.hasLineOfSight(this));
     }
 
     private void skull(ServerLevel world, int slot, Vec3 point, boolean dangerous) {
-        Vec3 start = parts[slot].getBoundingBox().getCenter();
+        Vec3 start = skullCenter(slot);
         Vec3 direction = point.subtract(start);
         if (direction.lengthSqr() < 1e-6) return;
         WitherSkull skull = new WitherSkull(world, this, direction.normalize());
@@ -182,21 +237,12 @@ public final class EntityWither extends MultipartBoss {
 
     @Override public void aiStep() {
         super.aiStep();
-        boolean crouch = isShiftKeyDown() || action() < 180 && action() > 100;
+        boolean crouch = compactPose();
         if (crouch != compact) {
             compact = crouch;
             refreshDimensions();
         }
-        positionParts();
-        if (!isAlive()) return;
-        if (!(level() instanceof ServerLevel world)) {
-            for (int i = 0; i < 3; i++) {
-                Vec3 p = parts[i].getBoundingBox().getCenter();
-                level().addParticle(variant() > 0 || armored() ? ParticleTypes.SOUL_FIRE_FLAME
-                        : ParticleTypes.SMOKE, p.x, p.y, p.z, 0, .04, 0);
-            }
-            return;
-        }
+        if (!isAlive() || !(level() instanceof ServerLevel world)) return;
         if (variant() > 0) {
             clearHeads();
             getNavigation().stop();
@@ -223,9 +269,20 @@ public final class EntityWither extends MultipartBoss {
         if (isHero() && getSpecialAttackTimer() == 1400) {
             blast(7, false);
             for (LivingEntity hit : enemies(128)) {
-                if (!(hit instanceof EntityFriendlyCreature) && !hit.getType().is(Tags.EntityTypes.BOSSES))
+                if (!(hit instanceof EntityFriendlyCreature) && !hit.getType().is(Tags.EntityTypes.BOSSES)
+                        && !DraconicCompat.isDraconicEntity(hit))
                     hit.hurt(damageSources().mobAttack(this), Float.MAX_VALUE);
             }
+        }
+        // Keep head attacks active, but don't override the pilot with a dive, ram or hover target.
+        if (getControllingPassenger() instanceof Player) {
+            action(0);
+            entityData.set(HOVER, 0);
+            if (visible(target) && distanceToSqr(target) <= 400 && delay[0] == 0) {
+                shoot(world, 0, target);
+                delay[0] = 50;
+            }
+            return;
         }
         if (armored() && !hasSpawnedSkeletons() && getFakeHealth() <= 0) {
             if (!onGround()) setDeltaMovement(0, -.7, 0);

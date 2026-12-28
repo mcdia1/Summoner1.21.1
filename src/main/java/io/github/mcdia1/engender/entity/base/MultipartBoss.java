@@ -33,6 +33,22 @@ public abstract class MultipartBoss extends FlyingBoss {
         setId(ENTITY_COUNTER.getAndAdd(parts.length + 1) + 1);
     }
 
+    // Only the wither and the dragon opt in via canRide. Their vertical axis follows the view.
+    @Override public boolean canJump() { return false; }
+
+    @Override protected Vec3 getRiddenInput(Player rider, Vec3 input) {
+        // Vanilla travel still handles collisions. Supply velocity once, without ground acceleration.
+        return Vec3.ZERO;
+    }
+
+    @Override protected void tickRidden(Player rider, Vec3 input) {
+        super.tickRidden(rider, input);
+        if (rider.getVehicle() != this || !isControlledByLocalInstance()) return;
+        setDeltaMovement(RidingMotion.flight(rider.getLookAngle(), rider.getYRot(), rider.zza, rider.xxa,
+                getRiddenSpeed(rider)));
+        fallDistance = 0;
+    }
+
     // Both old multipart creatures explicitly disallow child forms.
     @Override public void setGrowingAge(int ticks) { super.setGrowingAge(Math.max(0, ticks)); }
     @Override public boolean isPickable() { return false; }
@@ -44,13 +60,27 @@ public abstract class MultipartBoss extends FlyingBoss {
         if (parts != null) for (int i = 0; i < parts.length; i++) parts[i].setId(id + i + 1);
     }
 
+    protected final void placeCentered(int slot, Vec3 center) {
+        place(slot, center.add(0, -.5 * parts[slot].size.height() * getFittness(), 0));
+    }
+
     protected final void place(int slot, Vec3 point) {
         BossPart part = parts[slot];
-        boolean snap = !part.placed || part.position().distanceToSqr(point) > 32 * 32;
-        part.xo = snap ? point.x : part.getX();
-        part.yo = snap ? point.y : part.getY();
-        part.zo = snap ? point.z : part.getZ();
-        part.placed = true;
+        Vec3 offset = point.subtract(position());
+        // PartEntity has no level tick. Entity.getPosition reads xo/yo/zo, while
+        // EntityRenderDispatcher draws F3+B from xOld/yOld/zOld. Anchor both histories
+        // to the parent's corresponding sample, even when it snaps or lerps a teleport.
+        if (part.offset == null || part.placementTick != tickCount) {
+            Vec3 previous = part.offset == null ? offset : part.offset;
+            part.xo = xo + previous.x;
+            part.yo = yo + previous.y;
+            part.zo = zo + previous.z;
+            part.xOld = xOld + previous.x;
+            part.yOld = yOld + previous.y;
+            part.zOld = zOld + previous.z;
+            part.placementTick = tickCount;
+        }
+        part.offset = offset;
         part.setPos(point);
         float scale = getFittness();
         part.setBoundingBox(EntityDimensions.fixed(part.size.width() * scale, part.size.height() * scale).makeBoundingBox(point));
@@ -84,11 +114,12 @@ public abstract class MultipartBoss extends FlyingBoss {
     protected abstract float partDamage(int slot, DamageSource source, float amount);
 
     public static final class BossPart extends PartEntity<MultipartBoss> {
-        private boolean placed;
+        private Vec3 offset;
+        private int placementTick;
         private final int slot;
 
         public Vec3 center(float partial) {
-            if (!placed) return getParent().getPosition(partial).add(0, getParent().getBbHeight() * .5, 0);
+            if (offset == null) return getParent().getPosition(partial).add(0, getParent().getBbHeight() * .5, 0);
             return getPosition(partial).add(0, getBoundingBox().getYsize() * .5, 0);
         }
         private final EntityDimensions size;
