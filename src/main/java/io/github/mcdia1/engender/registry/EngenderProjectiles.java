@@ -1,21 +1,23 @@
 package io.github.mcdia1.engender.registry;
 
-import io.github.mcdia1.engender.entity.projectile.ChaosBolt;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.cameos.darkness.EntityDarkProjectile;
 import io.github.mcdia1.engender.entity.effect.EffectRay;
 import io.github.mcdia1.engender.entity.effect.FriendlyCloud;
 import io.github.mcdia1.engender.entity.effect.ManaOrb;
+import io.github.mcdia1.engender.entity.projectile.ChaosBolt;
 import io.github.mcdia1.engender.entity.projectile.FriendlyArrow;
 import io.github.mcdia1.engender.entity.projectile.GuidedShot;
 import io.github.mcdia1.engender.entity.projectile.HarmfulSnowball;
 import io.github.mcdia1.engender.entity.projectile.StormSkull;
+import io.github.mcdia1.engender.entity.tier6.GuardianShieldCrystal;
 import java.util.function.Supplier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
 public final class EngenderProjectiles {
+    public static Supplier<EntityType<GuardianShieldCrystal>> GUARDIAN_CRYSTAL;
     public static Supplier<EntityType<ChaosBolt>> CHAOS_BOLT;
     public static Supplier<EntityType<GuidedShot>> MISSILE;
     public static Supplier<EntityType<StormSkull>> SKULL;
@@ -39,6 +41,10 @@ public final class EngenderProjectiles {
     public static Supplier<EntityType<EntityDarkProjectile>> DARK_BALL;
 
     static void register() {
+        GUARDIAN_CRYSTAL = EngenderRegistries.ENTITIES.register("guardian_shield_crystal", () ->
+                EntityType.Builder.of(GuardianShieldCrystal::new, MobCategory.MISC).sized(2, 2).noSave().noSummon()
+                        .fireImmune().clientTrackingRange(16).updateInterval(1)
+                        .build(EngenderMod.MOD_ID + ":guardian_shield_crystal"));
         CHAOS_BOLT = EngenderRegistries.ENTITIES.register("chaos_bolt", () ->
                 EntityType.Builder.of(ChaosBolt::new, MobCategory.MISC).sized(.6F, .6F).noSave().noSummon()
                         .clientTrackingRange(8).updateInterval(1).build(EngenderMod.MOD_ID + ":chaos_bolt"));

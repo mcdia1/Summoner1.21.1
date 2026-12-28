@@ -1,9 +1,10 @@
 package io.github.mcdia1.engender.combat;
 
-import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.tier1.EntityCow;
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
+import io.github.mcdia1.engender.entity.tier6.GuardianWither;
 import io.github.mcdia1.engender.registry.EngenderGameRules;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
@@ -36,6 +38,18 @@ public final class FriendlyDamage {
         }
     }
 
+    // Evaluate live phase state before armour or shield events. No persistent ability flag to undo.
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void guardianCharge(EntityInvulnerabilityCheckEvent event) {
+        Entity victim = event.getEntity();
+        if (event.isInvulnerable() || !(victim.level() instanceof ServerLevel world)
+                || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        if (victim instanceof EntityChaosGuardian guardian && guardian.isCharging()) event.setInvulnerable(true);
+        if (victim instanceof Player player && !world.getEntitiesOfClass(EntityChaosGuardian.class,
+                player.getBoundingBox().inflate(96), g -> g.isOwner(player) && g.isCharging()).isEmpty())
+            event.setInvulnerable(true);
+    }
+
     @SubscribeEvent
     public static void incoming(LivingIncomingDamageEvent event) {
         LivingEntity victim = event.getEntity();
@@ -50,7 +64,8 @@ public final class FriendlyDamage {
             }
             // EngenderEventHandler:322 deliberately targets the attacker. The nested source is a player.
             Player owner = attacker.getOwner();
-            if (owner != null && attacker != victim && attacker.isAlive()) {
+            if (owner != null && attacker != victim && attacker.isAlive()
+                    && !(attacker instanceof EntityChaosGuardian) && !(attacker instanceof GuardianWither)) {
                 EngenderCombat.markRecentlyHit(attacker);
                 attacker.hurt(attacker.damageSources().playerAttack(owner), 1);
             }

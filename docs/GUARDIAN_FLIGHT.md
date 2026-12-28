@@ -1,5 +1,7 @@
 # 0.8.5-indev.7 混沌守卫的盘旋和战斗
 
+> 本页保留旧版记录。[0.8.5-indev.8](GUARDIAN_BOSS.md) 已接入原 Boss 的渲染和碰撞，激光可以穿透并破坏普通方块，水晶破碎后需要成功召回。
+
 [下载 JAR](../dist/Engender_Mod-0.8.5-indev.7.jar) · [SHA-256](../dist/Engender_Mod-0.8.5-indev.7.jar.sha256) · [获取方式与护盾配置](CHAOS_GUARDIAN_BUILD.md) · [可选依赖版本](RIDING_AND_DRACONIC.md)
 
 适用于 Minecraft 1.21.1、NeoForge 21.1.268、Java 21，模组 ID 保持 `ageofminecraft`。请在世界备份上试用，移走旧 JAR 后客户端与服务端一起更新。联动仍使用 Draconic Evolution 3.1.4.633、Brandon's Core 3.2.1.309 和 CodeChickenLib 4.6.1.537。

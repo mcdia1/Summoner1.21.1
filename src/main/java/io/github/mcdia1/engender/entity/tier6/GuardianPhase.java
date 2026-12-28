@@ -15,6 +15,18 @@ public enum GuardianPhase {
         return this == LASER_BEAM || this == GROUND_EFFECTS || this == ARIAL_BOMBARD;
     }
 
+    GuardianPhase withCrystal(boolean active) {
+        return needsApproach() && !active ? BOMBARD_PLAYER : this;
+    }
+
+    boolean charging(int tick, int duration, boolean intact) {
+        return needsApproach() && intact && tick >= 0 && tick < duration;
+    }
+
+    static int proximity(int previous, GuardianPhase phase, boolean close) {
+        return close && (phase == START || phase == BOMBARD_PLAYER || phase == CHARGE_PLAYER) ? previous + 1 : 0;
+    }
+
     public static boolean cover(double distanceSquared, float roll) {
         return distanceSquared < 30 * 30 && roll < .25F;
     }
@@ -29,8 +41,23 @@ public enum GuardianPhase {
         return ARIAL_BOMBARD;
     }
 
+    static double ringRadius(int stage, double roll) {
+        return switch (stage) {
+            case 1 -> 65 + 30 * roll;
+            case 2 -> 20 * roll;
+            case 3 -> 48 * Math.sqrt(roll);
+            default -> throw new IllegalArgumentException("Not a radial stage: " + stage);
+        };
+    }
+
     static int volleyCharge(int fired, int total) {
         return 20 + (int) ((1D - fired / (double) total) * 80);
+    }
+
+    public static float impact(float base, boolean laser, double points, int capacity, boolean bypassArmor) {
+        if (base <= 0 || !(points > 0) || !Double.isFinite(points)) return base;
+        double drain = laser ? points : Math.min(points, capacity * .36 * Math.min(1, base / 91));
+        return Math.max(base, (float) (drain / (bypassArmor ? 3 : 1)));
     }
 
     public static float beamPower(int chargedTicks) {

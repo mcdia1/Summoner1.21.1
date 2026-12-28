@@ -15,8 +15,11 @@ import net.minecraft.world.phys.Vec3;
 
 /** Common tracking lifecycle. The entity owns the bar, the client music manager owns playback. */
 public abstract class FlyingBoss extends FriendlyFlyer implements BossMusicSource {
-    protected final ServerBossEvent bar = new ServerBossEvent(getDisplayName(),
-            BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
+    protected final ServerBossEvent bar = createBossBar();
+
+    protected ServerBossEvent createBossBar() {
+        return new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
+    }
 
     protected FlyingBoss(EntityType<? extends FlyingBoss> type, Level level, int xp, double speed) {
         super(type, level);

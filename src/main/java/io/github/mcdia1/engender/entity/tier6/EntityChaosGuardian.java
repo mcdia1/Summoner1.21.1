@@ -5,6 +5,7 @@ import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.base.DragonCompanion;
 import io.github.mcdia1.engender.entity.projectile.ChaosBolt;
 import io.github.mcdia1.engender.music.BossTheme;
+import io.github.mcdia1.engender.registry.EngenderProjectiles;
 import java.util.Comparator;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -14,6 +15,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -36,6 +38,10 @@ public final class EntityChaosGuardian extends DragonCompanion {
     private static final EntityDataAccessor<Float> SHIELD = SynchedEntityData.defineId(EntityChaosGuardian.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> CAPACITY = SynchedEntityData.defineId(EntityChaosGuardian.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Long> START = SynchedEntityData.defineId(EntityChaosGuardian.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Boolean> BROKEN = SynchedEntityData.defineId(EntityChaosGuardian.class, EntityDataSerializers.BOOLEAN);
+    private final GuardianBody body;
+    private GuardianShieldCrystal crystal;
+    private int closeTicks;
     private final GuardianShield shield = new GuardianShield();
     private final GuardianFlight flight = new GuardianFlight();
     private final GuardianSalvo salvo = new GuardianSalvo();
@@ -52,6 +58,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
 
     public EntityChaosGuardian(EntityType<? extends EntityChaosGuardian> type, Level level) {
         super(type, level, 500);
+        body = DraconicCompat.body(this);
         cooldown = patrolDelay();
     }
 
@@ -60,6 +67,87 @@ public final class EntityChaosGuardian extends DragonCompanion {
         builder.define(SHIELD, 0F);
         builder.define(CAPACITY, 0F);
         builder.define(START, 0L);
+        builder.define(BROKEN, false);
+    }
+
+    @Override protected ServerBossEvent createBossBar() { return DraconicCompat.bossBar(getDisplayName()); }
+    @Override protected boolean usesNativeBody() { return body != null; }
+    public GuardianBody body() { return body; }
+
+    @Override protected void locateParts() {
+        if (body == null) {
+            super.locateParts();
+            return;
+        }
+        body.step();
+        for (int i = 0; i < parts.length; i++) {
+            place(i, body.point(i));
+            parts[i].setBoundingBox(body.bounds(i));
+        }
+    }
+
+    public Vec3 crystalCenter(Player owner) {
+        return owner.position().add(0, owner.getBbHeight() + 1.7, 0);
+    }
+
+    public boolean crystalBroken() { return entityData.get(BROKEN); }
+
+    private boolean crystalActive() {
+        return !crystalBroken() && (body == null || crystal != null && !crystal.isRemoved());
+    }
+
+    @Override protected boolean hasCrystalLink() { return crystalActive(); }
+
+    public boolean isCharging() {
+        if (!isAlive() || isRemoved() || !phase().charging(phaseTicks(), chargeTicks(), !crystalBroken())) return false;
+        if (level().isClientSide()) return true;
+        Player owner = getOwner();
+        return owner != null && owner.level() == level() && owner.isAlive() && !owner.isSpectator()
+                && crystalActive() && combatReady() && owner.distanceToSqr(this) <= 96 * 96;
+    }
+
+    boolean ownsCrystal(GuardianShieldCrystal candidate) {
+        Player owner = getOwner();
+        return candidate == crystal && crystalActive() && isAlive() && !isRemoved() && candidate.level() == level()
+                && owner != null && owner.level() == level() && owner.isAlive() && !owner.isSpectator();
+    }
+
+    private void removeCrystal() {
+        if (crystal != null && !crystal.isRemoved()) crystal.discard();
+        crystal = null;
+    }
+
+    private void followCrystal(ServerLevel world) {
+        Player owner = getOwner();
+        if (body == null || crystalBroken() || !isAlive() || owner == null || owner.level() != world
+                || !owner.isAlive() || owner.isSpectator()) {
+            removeCrystal();
+        } else if (crystal == null || crystal.isRemoved()) {
+            var next = EngenderProjectiles.GUARDIAN_CRYSTAL.get().create(world);
+            if (next == null) return;
+            next.follow(this, owner);
+            if (world.addFreshEntity(next)) crystal = next;
+        } else crystal.follow(this, owner);
+    }
+
+    void breakCrystal() {
+        entityData.set(BROKEN, true);
+        removeCrystal();
+        unlinkCrystal();
+        if (pending != null || phase().needsApproach()) {
+            order++;
+            finishAttack(40);
+        }
+        DraconicCompat.syncBar(bar, this, false);
+    }
+
+    @Override public void onRemovedFromLevel() {
+        if (!level().isClientSide()) {
+            removeCrystal();
+            salvo.clear();
+            bar.removeAllPlayers();
+        }
+        super.onRemovedFromLevel();
     }
 
     @Override protected BossTheme music(Player listener) { return BossTheme.DRAGON; }
@@ -67,7 +155,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
     @Override protected int corpseDuration() { return 200; }
     @Override protected float partDamage(int slot, DamageSource source, float amount) { return amount; }
     @Override protected void afterPartHit(DamageSource source, float lost) {
-        if (lost > 0 && source.getEntity() instanceof LivingEntity attacker && validTarget(attacker)) setTarget(attacker);
+        if (lock == null && lost > 0 && source.getEntity() instanceof LivingEntity attacker && validTarget(attacker)) setTarget(attacker);
     }
 
     private int capacity() {
@@ -111,7 +199,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
     private void updateShield() {
         int maximum = capacity();
         if (shield.capacity() != maximum) shield.restore(maximum, shield.power(), shield.delay());
-        shield.tick(beamOwnerId() >= 0, EngenderConfig.CHAOS_RECHARGE.get());
+        shield.tick(crystalActive() && beamOwnerId() >= 0, EngenderConfig.CHAOS_RECHARGE.get());
         syncShield();
     }
 
@@ -154,6 +242,8 @@ public final class EntityChaosGuardian extends DragonCompanion {
         if (!fits(world, point) || !world.mayInteract(player, BlockPos.containing(point))) return false;
         standGuard(player, null);
         teleportTo(point.x, point.y, point.z);
+        entityData.set(BROKEN, false);
+        followCrystal(world);
         hold = 200; // Keep the 20-block healing link accessible on explicit recall.
         return true;
     }
@@ -170,7 +260,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
         getNavigation().stop();
     }
 
-    private int ceiling() { return level().getMaxBuildHeight() - 5; }
+    private int ceiling() { return level().getMaxBuildHeight() - Mth.ceil(getBbHeight()); }
 
     private void refreshArena(ServerLevel world, Player owner) {
         lastGuard = guardPos();
@@ -184,12 +274,23 @@ public final class EntityChaosGuardian extends DragonCompanion {
     private void steer(Vec3 destination, double speed, boolean aggressive, boolean agile, boolean approach) {
         GuardianFlight.Step step = flight.steer(destination.subtract(position()), getYRot(), getDeltaMovement(),
                 speed, aggressive, agile, approach);
+        if (body != null) body.goal(destination, speed, aggressive, agile);
         moveAlong(step);
     }
 
     private void moveAlong(GuardianFlight.Step step) {
-        face(step.yaw());
+        if (body == null) face(step.yaw());
         setDeltaMovement(step.motion());
+    }
+
+    private void orbit(boolean cover) {
+        if (body == null) moveAlong(flight.orbit(position(), getYRot(), getDeltaMovement(), random, cover));
+        else body.goal(flight.patrol(position(), random, cover), cover ? 3 : 1.5, false, false);
+    }
+
+    public void applyFlight(float yaw, Vec3 motion) {
+        face(yaw);
+        setDeltaMovement(motion);
     }
 
     void face(float yaw) {
@@ -233,18 +334,23 @@ public final class EntityChaosGuardian extends DragonCompanion {
     }
 
     public boolean canEngage(LivingEntity target) {
-        return combatReady() && validTarget(target) && visible(target);
+        return combatReady() && validTarget(target) && (phase() == GuardianPhase.LASER_BEAM
+                || pending == GuardianPhase.LASER_BEAM || phase() == GuardianPhase.GROUND_EFFECTS
+                || phase() == GuardianPhase.ARIAL_BOMBARD || visible(target));
     }
 
-    private void startAttack(LivingEntity target) {
+    private void startAttack(LivingEntity target, boolean retreat) {
         lock = target.getUUID();
         focus(target);
         closest = Double.MAX_VALUE;
         aligned = false;
         alignedTicks = 0;
         damageTaken = 0;
-        GuardianPhase choice = GuardianPhase.cover(distanceToSqr(target), random.nextFloat())
+        GuardianPhase choice = retreat || GuardianPhase.cover(distanceToSqr(target), random.nextFloat())
                 ? GuardianPhase.COVER_FIRE : DraconicCompat.normalAttack(random);
+        if (!visible(target) && crystalActive()) choice = GuardianPhase.LASER_BEAM;
+        choice = choice.withCrystal(crystalActive());
+        closeTicks = 0;
         if (choice.needsApproach()) {
             pending = choice;
             enter(GuardianPhase.APPROACH_POSITION, 0);
@@ -256,10 +362,10 @@ public final class EntityChaosGuardian extends DragonCompanion {
     }
 
     private void approach() {
-        Vec3 top = Vec3.atCenterOf(origin.above(48));
+        Vec3 top = getOwner().position().add(0, 48, 0);
         if (top.y > ceiling()) top = new Vec3(top.x, ceiling(), top.z);
         double distance = position().distanceTo(top);
-        if (pending == null || phaseTicks() > 260 || distance > 240) {
+        if (pending == null || !crystalActive() || phaseTicks() > 260 || distance > 240) {
             finishAttack(40);
         } else if (distance < 5) {
             setDeltaMovement(Vec3.ZERO);
@@ -287,7 +393,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
         steer(target.getBoundingBox().getCenter(), speed, aligned, bite, false);
         if (bite && (distance <= 5 || parts[0].getBoundingBox().inflate(1).intersects(target.getBoundingBox()))) {
             if (canEngage(target)) {
-                target.hurt(damageSources().mobAttack(this), 150);
+                target.hurt(DraconicCompat.strike(this, null, false), 150);
                 playSound(SoundEvents.GENERIC_EAT, 3, 1);
                 world.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY(.5), target.getZ(), 1, 0, 0, 0, 0);
             }
@@ -300,7 +406,15 @@ public final class EntityChaosGuardian extends DragonCompanion {
 
     @Override public void aiStep() {
         super.aiStep();
-        if (!(level() instanceof ServerLevel world) || !isAlive()) return;
+        if (level() instanceof ServerLevel world) {
+            followCrystal(world);
+            if (isAlive()) serverFlight(world);
+            DraconicCompat.syncBar(bar, this, crystalActive());
+        }
+        if (body != null) locateParts();
+    }
+
+    private void serverFlight(ServerLevel world) {
         updateShield();
         Player owner = getOwner();
         if (owner == null || !owner.isAlive() || owner.isSpectator() || !combatReady()) {
@@ -324,21 +438,45 @@ public final class EntityChaosGuardian extends DragonCompanion {
         }
         checkDragonWalls(world, true);
         LivingEntity target = enemy();
+        // A higher-priority retaliation goal must not redirect an already locked volley.
+        if (lock != null && (target == null || !lock.equals(target.getUUID()))
+                && world.getEntity(lock) instanceof LivingEntity locked && validTarget(locked)) {
+            setTarget(locked);
+            target = enemy();
+        }
+        if (phase().needsApproach() && (!crystalActive() || owner.distanceToSqr(this) > 96 * 96)) {
+            finishAttack(40);
+            return;
+        }
+        if (phase() == GuardianPhase.GROUND_EFFECTS && (target == null || !target.getUUID().equals(lock))) {
+            if (target == null) {
+                nextScan = 0;
+                target = nearestHostile();
+                setTarget(target);
+            }
+            if (target != null) {
+                lock = target.getUUID();
+                focus(target);
+            }
+        }
         if (lock != null && (target == null || !lock.equals(target.getUUID()) || !canEngage(target))) {
             finishAttack(30);
             setTarget(null);
             return;
         }
         if (cooldown > 0) cooldown--;
-        if (phase() == GuardianPhase.START && target != null && cooldown == 0) {
-            if (canEngage(target)) startAttack(target);
+        closeTicks = GuardianPhase.proximity(closeTicks, phase(), target != null && distanceToSqr(target) < 30 * 30);
+        if (closeTicks >= 40 && target != null && canEngage(target)) {
+            startAttack(target, true);
+        } else if (phase() == GuardianPhase.START && target != null && cooldown == 0) {
+            if (canEngage(target) || crystalActive() && validTarget(target)) startAttack(target, false);
             else setTarget(null);
         }
         switch (phase()) {
-            case START -> moveAlong(flight.orbit(position(), getYRot(), getDeltaMovement(), random, false));
+            case START -> orbit(false);
             case COVER_FIRE -> {
-                moveAlong(flight.orbit(position(), getYRot(), getDeltaMovement(), random, true));
-                ChaosBolt.fire(world, this, position().add(random.nextDouble() * 50 - 25,
+                orbit(true);
+                if (body == null) ChaosBolt.fire(world, this, position().add(random.nextDouble() * 50 - 25,
                         random.nextDouble() * 50 - 25, random.nextDouble() * 50 - 25));
                 if (phaseTicks() >= 60) finishAttack(0);
             }
@@ -346,7 +484,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
             case APPROACH_POSITION -> approach();
             case LASER_BEAM, GROUND_EFFECTS, ARIAL_BOMBARD -> {
                 setDeltaMovement(Vec3.ZERO);
-                if (salvo.tick(this, world, target, origin)) finishAttack(patrolDelay());
+                if (salvo.tick(this, world, target, owner.blockPosition())) finishAttack(patrolDelay());
             }
             case IDLE -> setDeltaMovement(Vec3.ZERO);
         }
@@ -354,7 +492,8 @@ public final class EntityChaosGuardian extends DragonCompanion {
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("ChaosDataVersion", 1);
+        tag.putInt("ChaosDataVersion", 2);
+        tag.putBoolean("ChaosCrystalBroken", crystalBroken());
         tag.putFloat("ChaosShield", shield.power());
         tag.putInt("ChaosShieldDelay", shield.delay());
         tag.putInt("ChaosCooldown", lock == null ? cooldown : Math.max(30, cooldown));
@@ -362,6 +501,9 @@ public final class EntityChaosGuardian extends DragonCompanion {
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        entityData.set(BROKEN, tag.getBoolean("ChaosCrystalBroken"));
+        removeCrystal();
+        unlinkCrystal();
         if (getAttributeBaseValue(Attributes.FOLLOW_RANGE) == 96) getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(200);
         int max = capacity();
         shield.restore(max, tag.contains("ChaosShield") ? tag.getFloat("ChaosShield") : max, tag.getInt("ChaosShieldDelay"));

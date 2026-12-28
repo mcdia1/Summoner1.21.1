@@ -1,6 +1,8 @@
 package io.github.mcdia1.engender.client.renderer;
 
 import io.github.mcdia1.engender.EngenderMod;
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicGuardianClient;
 import io.github.mcdia1.engender.entity.projectile.FriendlyArrow;
 import io.github.mcdia1.engender.entity.tier1.EntityChicken;
 import io.github.mcdia1.engender.entity.tier1.EntityCow;
@@ -51,7 +53,12 @@ public final class FriendlyRenderers {
         event.registerEntityRenderer(FriendlyEntities.STORM_MAW.get(), ctx -> new StormPartRenderer(ctx, StormMeshes.MAW));
         event.registerEntityRenderer(FriendlyEntities.STORM.get(), StormRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.COMMAND_WITHER.get(), CommandWitherRenderer::new);
-        event.registerEntityRenderer(FriendlyEntities.CHAOS_GUARDIAN.get(), FriendlyDragonRenderer::new);
+        if (DraconicCompat.loaded()) DraconicGuardianClient.register(event);
+        else {
+            event.registerEntityRenderer(FriendlyEntities.CHAOS_GUARDIAN.get(), FriendlyDragonRenderer::new);
+            // No physical DE crystal can spawn without DE. Legacy saves project it on the dragon's beam.
+            event.registerEntityRenderer(EngenderProjectiles.GUARDIAN_CRYSTAL.get(), NoopRenderer::new);
+        }
         event.registerEntityRenderer(EngenderProjectiles.CHAOS_BOLT.get(), ChaosBoltRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.DRAGON.get(), FriendlyDragonRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.GUARDIAN_WITHER.get(), FriendlyWitherModel::escort);

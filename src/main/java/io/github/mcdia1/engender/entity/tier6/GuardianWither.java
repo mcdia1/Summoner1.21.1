@@ -63,7 +63,7 @@ public final class GuardianWither extends FriendlyFlyer {
         Vec3 orbit = Vec3.directionFromRotation(0, (tickCount * 2F + getId() * 53F) % 360).scale(13);
         Vec3 delta = target.position().add(orbit).add(0, 6, 0).subtract(position());
         setDeltaMovement(getDeltaMovement().lerp(delta.normalize().scale(Math.min(.85, delta.length())), .25));
-        if (tickCount % 40 == 0 && distanceToSqr(target) < 64 * 64 && hasLineOfSight(target))
+        if (tickCount % 20 == 0 && distanceToSqr(target) < 64 * 64 && hasLineOfSight(target))
             ChaosBolt.fire(world, guardian, getEyePosition(), target.getBoundingBox().getCenter());
     }
 }

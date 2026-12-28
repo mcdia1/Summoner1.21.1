@@ -170,7 +170,7 @@ public final class FriendlyEntities {
         // Stable registry identity even when DE is removed. No egg or command bypass for this summon.
         CHAOS_GUARDIAN = EngenderRegistries.<EntityChaosGuardian>registerLiving(bus, "chaosguardianhelpful",
                 () -> EntityType.Builder.of(EntityChaosGuardian::new, MobCategory.CREATURE).noSummon()
-                        .sized(16, 3.6F).eyeHeight(2.325F).clientTrackingRange(16).updateInterval(1)
+                        .sized(16, 8).clientTrackingRange(20).updateInterval(1)
                         .setShouldReceiveVelocityUpdates(true).build(EngenderMod.MOD_ID + ":chaosguardianhelpful"),
                 () -> FriendlySpecies.attributes(1000, .25, 32, 24, 1).add(Attributes.FOLLOW_RANGE, 200)
                         .add(Attributes.ARMOR_TOUGHNESS, 12).build());
@@ -178,7 +178,7 @@ public final class FriendlyEntities {
                 () -> EntityType.Builder.of(GuardianWither::new, MobCategory.CREATURE).noSummon().noSave()
                         .sized(.9F, 3.3F).eyeHeight(2.739F).clientTrackingRange(12).updateInterval(2)
                         .build(EngenderMod.MOD_ID + ":guardian_wither"),
-                () -> FriendlySpecies.attributes(100, .25, 8, 4, 1).build());
+                () -> FriendlySpecies.attributes(300, .25, 16, 12, 1).build());
         DRAGON = animal(bus, "enderdragonhelpful", EntityEnderDragon::new,
                 () -> FriendlySpecies.attributes(200, .25, 10, 27, 1).add(Attributes.FOLLOW_RANGE, 128)
                         .add(Attributes.ATTACK_SPEED, 10).add(Attributes.ARMOR_TOUGHNESS, 15),

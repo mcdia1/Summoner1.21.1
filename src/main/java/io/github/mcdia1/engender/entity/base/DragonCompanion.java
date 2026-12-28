@@ -54,11 +54,14 @@ public abstract class DragonCompanion extends MultipartBoss {
     @Override protected float getSoundVolume() { return 5; }
     protected final void obstructed(boolean blocked) { entityData.set(OBSTRUCTED, blocked); }
     protected boolean sitting() { return false; }
+    protected boolean hasCrystalLink() { return true; }
+    protected final void unlinkCrystal() { entityData.set(BEAM_OWNER, -1); }
+    protected boolean usesNativeBody() { return false; }
     public final int beamOwnerId() { return entityData.get(BEAM_OWNER); }
 
     private void updateCrystal() {
         Player owner = getOwner();
-        boolean linked = owner != null && owner.level() == level() && owner.isAlive() && !owner.isSpectator()
+        boolean linked = hasCrystalLink() && owner != null && owner.level() == level() && owner.isAlive() && !owner.isSpectator()
                 && isOwner(owner) && DragonFlight.inCrystalRange(distanceToSqr(owner));
         if (linked && tickCount % 10 == 0 && getHealth() < getMaxHealth()) heal(1);
         // Vanilla keeps its beam at full health. Range and owner eligibility alone govern visibility.
@@ -104,12 +107,12 @@ public abstract class DragonCompanion extends MultipartBoss {
 
     @Override public void aiStep() {
         super.aiStep();
-        locateParts();
+        if (!usesNativeBody()) locateParts();
         if (!isAlive()) return;
         if (level() instanceof ServerLevel) {
             getNavigation().stop();
             updateCrystal();
-        } else animate();
+        } else if (!usesNativeBody()) animate();
     }
 
     @Override public void onAddedToLevel() {
@@ -149,7 +152,7 @@ public abstract class DragonCompanion extends MultipartBoss {
 
     protected boolean rigidSpine() { return false; }
 
-    protected final void locateParts() {
+    protected void locateParts() {
         if (cursor < 0 || Math.abs(heightTrail[cursor] - getY()) > 32) {
             Arrays.fill(yawTrail, getYRot());
             Arrays.fill(heightTrail, getY());

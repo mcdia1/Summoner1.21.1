@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.projectile;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
 import net.minecraft.core.BlockPos;
@@ -90,12 +91,12 @@ public final class ChaosBolt extends ThrowableProjectile {
 
     private void detonate(ServerLevel world, EntityChaosGuardian caster, Entity direct) {
         LivingEntity directBody = direct == null ? null : ShotTargets.resolve(direct);
-        var source = damageSources().indirectMagic(this, caster);
-        if (directBody != null && caster.validTarget(directBody)) direct.hurt(source, damage(0, 1));
+        var source = DraconicCompat.strike(caster, this, false);
+        if (directBody != null && caster.validTarget(directBody)) direct.hurt(source, DraconicCompat.impact(directBody, source, damage(0, 1), false));
         for (LivingEntity victim : world.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(15), caster::validTarget)) {
             if (victim == directBody || distanceToSqr(victim) >= 225) continue;
             float amount = damage(distanceTo(victim), Explosion.getSeenPercent(position(), victim));
-            if (amount > 0) victim.hurt(source, amount);
+            if (amount > 0) victim.hurt(source, DraconicCompat.impact(victim, source, amount, false));
         }
         world.sendParticles(ParticleTypes.EXPLOSION, getX(), getY(), getZ(), 1, 0, 0, 0, 0);
         world.sendParticles(ParticleTypes.DRAGON_BREATH, getX(), getY(), getZ(), 12, .65, .65, .65, .08);

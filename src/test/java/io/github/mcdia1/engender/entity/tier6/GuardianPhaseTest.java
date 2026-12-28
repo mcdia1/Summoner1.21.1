@@ -26,6 +26,51 @@ class GuardianPhaseTest {
         assertEquals(IDLE, read(777));
     }
 
+    @Test void brokenCrystalDisablesOnlySpecialsAndEndsInvulnerabilityImmediately() {
+        for (GuardianPhase phase : values()) {
+            assertSame(phase, phase.withCrystal(true));
+            assertSame(phase.needsApproach() ? BOMBARD_PLAYER : phase, phase.withCrystal(false));
+            assertEquals(phase.needsApproach(), phase.charging(0, 100, true));
+            assertEquals(phase.needsApproach(), phase.charging(99, 100, true));
+            assertFalse(phase.charging(40, 100, false));
+            assertFalse(phase.charging(100, 100, true));
+        }
+    }
+
+    @Test void lingeringNearAnEnemyForcesCoverAndDoesNotInterruptSpecials() {
+        int ticks = 0;
+        for (int i = 0; i < 40; i++) ticks = proximity(ticks, i < 20 ? START : BOMBARD_PLAYER, true);
+        assertEquals(40, ticks);
+        assertEquals(0, proximity(ticks, CHARGE_PLAYER, false));
+        assertEquals(0, proximity(ticks, COVER_FIRE, true));
+        assertEquals(0, proximity(ticks, GROUND_EFFECTS, true));
+    }
+
+    @Test void randomInnerSalvoLeavesAnOuterBandBeyondSplashRange() {
+        for (int i = 0; i <= 100; i++) {
+            double roll = i / 100D;
+            assertTrue(ringRadius(1, roll) >= 65 && ringRadius(1, roll) <= 95);
+            assertTrue(ringRadius(2, roll) <= 20);
+            assertTrue(ringRadius(3, roll) + 15 < 65);
+        }
+        assertThrows(IllegalArgumentException.class, () -> ringRadius(4, .5));
+    }
+
+    @Test void directHitsDrainShieldWithoutMultiplyingUnshieldedHealthDamage() {
+        for (boolean bypass : new boolean[] {false, true}) {
+            int multiplier = bypass ? 3 : 1;
+            double points = 16000;
+            for (int i = 0; i < 3; i++) {
+                points -= impact(91, false, points, 16000, bypass) * multiplier;
+                if (i < 2) assertTrue(points > 0);
+            }
+            assertEquals(0, points, .001);
+            assertEquals(16000, impact(1, true, 16000, 16000, bypass) * multiplier, .001);
+            assertEquals(40, impact(40, true, 0, 16000, bypass));
+            assertEquals(0, impact(0, true, 16000, 16000, bypass));
+        }
+    }
+
     @Test void volleysAccelerateAndLaserDamageIsBounded() {
         assertEquals(100, volleyCharge(0, 8));
         for (int i = 1; i < 8; i++) assertTrue(volleyCharge(i, 8) < volleyCharge(i - 1, 8));
