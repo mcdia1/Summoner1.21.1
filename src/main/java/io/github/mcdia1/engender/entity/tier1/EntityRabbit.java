@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier1;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.ai.FarmGoal;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyMeleeGoal;
@@ -90,7 +91,7 @@ public final class EntityRabbit extends FriendlySpecies {
     @Override
     public boolean doHurtTarget(Entity target) {
         if (variant() == 99 && target instanceof LivingEntity victim && validTarget(victim)) {
-            victim.invulnerableTime = 0;
+            if (!DraconicCompat.isDraconicEntity(victim)) victim.invulnerableTime = 0;
             playSound(SoundEvents.RABBIT_ATTACK, 1, 1);
         }
         return super.doHurtTarget(target);

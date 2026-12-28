@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.projectile;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.compat.LegacyUuid;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
@@ -126,7 +127,7 @@ public final class GuidedShot extends AbstractHurtingProjectile implements ItemS
         EntityFriendlyCreature caster = (EntityFriendlyCreature)getOwner();
         if (fangs()) caster.doHurtTarget(target);
         else {
-            target.invulnerableTime = 0;
+            if (!DraconicCompat.isDraconicEntity(target)) target.invulnerableTime = 0;
             target.hurt(damageSources().indirectMagic(this, caster), 2);
             world.sendParticles(ParticleTypes.EXPLOSION, getX(), getY(), getZ(), 1, 0, 0, 0, 0);
             playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1, 1.5F);

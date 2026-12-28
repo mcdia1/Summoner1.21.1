@@ -1,13 +1,13 @@
 package io.github.mcdia1.engender.entity.tier5;
 
 import io.github.mcdia1.engender.compat.LegacyUuid;
-import io.github.mcdia1.engender.entity.base.MultipartBoss;
+import io.github.mcdia1.engender.entity.base.DragonCompanion;
+import io.github.mcdia1.engender.entity.base.DragonFlight;
 import io.github.mcdia1.engender.entity.effect.EffectRay;
 import io.github.mcdia1.engender.entity.effect.FriendlyCloud;
 import io.github.mcdia1.engender.entity.projectile.GuidedShot;
 import io.github.mcdia1.engender.music.BossTheme;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -19,6 +19,8 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -37,13 +39,15 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.DragonFireball;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.CommonHooks;
 
 /** This is a friendly mob. Its flight origin and death lifecycle never belong to a vanilla dragon fight. */
-public final class EntityEnderDragon extends MultipartBoss {
+public final class EntityEnderDragon extends DragonCompanion {
     private static final EntityDataAccessor<Integer> DRAGON_ID =
             SynchedEntityData.defineId(EntityEnderDragon.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CRYSTAL =
@@ -55,9 +59,7 @@ public final class EntityEnderDragon extends MultipartBoss {
         builder.define(CRYSTAL, false);
     }
 
-    private final float[] yawTrail = new float[64];
-    private final double[] heightTrail = new double[64];
-    private int cursor = -1;
+    private final DragonFlight flight = new DragonFlight();
     public int dragonId() { return entityData.get(DRAGON_ID); }
     public boolean carriesCrystal() { return entityData.get(CRYSTAL); }
     private Vec3 roost;
@@ -88,7 +90,8 @@ public final class EntityEnderDragon extends MultipartBoss {
         resumeTarget = null;
         variant(next.id);
         if (next == DragonPhase.BREATH) breaths++;
-        if (next == DragonPhase.ROAR) playSound(SoundEvents.ENDER_DRAGON_GROWL, 2, 1);
+        if (next.stationary()) flight.reset();
+        if (next == DragonPhase.ROAR) playSound(SoundEvents.ENDER_DRAGON_GROWL, 2.5F, .8F + random.nextFloat() * .3F);
         if (next == DragonPhase.DYING) {
             setDeltaMovement(Vec3.ZERO);
             setNoGravity(true);
@@ -142,7 +145,7 @@ public final class EntityEnderDragon extends MultipartBoss {
                 if (phaseTime % 80 == 0 && random.nextInt(8) == 0) clockwise = !clockwise;
                 orbit += clockwise ? .034 : -.034;
                 Vec3 center = target == null ? anchor : target.position();
-                steer(center.add(Math.cos(orbit) * 28, 14 + 4 * Math.sin(orbit * 2), Math.sin(orbit) * 28), 1.2);
+                steer(center.add(Math.cos(orbit) * 28, 14 + 4 * Math.sin(orbit * 2), Math.sin(orbit) * 28));
                 if (phaseTime % 60 == 0) {
                     if (distanceToSqr(anchor) > 25500 || random.nextInt(5) == 0) enter(DragonPhase.APPROACH);
                     else if (target != null && random.nextBoolean()) enter(DragonPhase.RAM);
@@ -151,18 +154,18 @@ public final class EntityEnderDragon extends MultipartBoss {
             }
             case APPROACH -> {
                 Vec3 waypoint = anchor.add(0, 10, 0);
-                steer(waypoint, 1.5);
+                steer(waypoint);
                 if (distanceToSqr(waypoint) < 10) enter(DragonPhase.LAND);
             }
             case LAND -> {
-                steer(anchor, .65);
+                steer(anchor);
                 if (distanceToSqr(anchor) < 9) {
                     breaths = 0;
                     enter(DragonPhase.SCAN);
                 }
             }
             case TAKEOFF -> {
-                steer(anchor.add(Vec3.directionFromRotation(0, getYRot()).scale(16)).add(0, 14, 0), 1.2);
+                steer(anchor.add(Vec3.directionFromRotation(0, getYRot()).scale(16)).add(0, 14, 0));
                 if (distanceToSqr(anchor) > 100 || phaseTime > 80) enter(DragonPhase.CIRCLE);
             }
             case SCAN, ROAR, BREATH -> {
@@ -191,7 +194,7 @@ public final class EntityEnderDragon extends MultipartBoss {
                 if (ramEnd > 0) {
                     if (++ramEnd >= 10) enter(DragonPhase.CIRCLE);
                 } else {
-                    steer(target.getEyePosition(), 2.6);
+                    steer(target.getEyePosition());
                     double d = distanceToSqr(target);
                     if (d < 10 || d > 25500) ramEnd = 1;
                 }
@@ -202,7 +205,7 @@ public final class EntityEnderDragon extends MultipartBoss {
                     enter(DragonPhase.CIRCLE);
                     return;
                 }
-                steer(target.getEyePosition().add(0, 5, 0), 1.3);
+                steer(target.getEyePosition().add(0, 5, 0));
                 Vec3 delta = target.position().subtract(position()).multiply(1, 0, 1).normalize();
                 if (distanceToSqr(target) < 4096 && hasLineOfSight(target)) aimTicks++;
                 else aimTicks = Math.max(0, aimTicks - 1);
@@ -267,14 +270,14 @@ public final class EntityEnderDragon extends MultipartBoss {
     }
 
     public EntityEnderDragon(EntityType<? extends EntityEnderDragon> type, Level level) {
-        super(type, level, 500, 1, 2.5F, 2.5F, 2.5F, 2.5F, 5, 3.5F, 2, 2, 2, 2, 2, 2, 4, 3, 4, 3);
-        noPhysics = true;
-        noCulling = true;
+        super(type, level, 500);
     }
 
+    @Override protected boolean sitting() { return phase().stationary(); }
+    @Override protected Vec3 afterFlightMove(Vec3 motion) { return flight.afterMove(motion); }
+    // The death animation emits the global dragon death event once.
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound() { return null; }
     @Override protected BossTheme music(Player listener) { return BossTheme.DRAGON; }
-    @Override public boolean fireImmune() { return true; }
-    @Override protected int bodySlot() { return 2; }
     @Override protected boolean canRide(Player rider) { return getOwnerUUID() != null && isAlliedTo(rider) && !isBaby(); }
     @Override protected float getRiddenSpeed(Player player) { return 1.5F; }
 
@@ -284,7 +287,7 @@ public final class EntityEnderDragon extends MultipartBoss {
 
     @Override public Vec3 getPassengerRidingPosition(Entity rider) {
         int seat = getPassengers().indexOf(rider);
-        if (cursor < 0 || seat < 0 || seat >= 5) return super.getPassengerRidingPosition(rider);
+        if (!hasPose() || seat < 0 || seat >= 5) return super.getPassengerRidingPosition(rider);
         // Pilot on the neck, two seats along the spine, then one on each of the first two tail segments.
         boolean spine = seat == 1 || seat == 2;
         BossPart anchor = parts[spine ? 2 : seat == 0 ? 1 : seat];
@@ -308,77 +311,70 @@ public final class EntityEnderDragon extends MultipartBoss {
                 }
                 return InteractionResult.sidedSuccess(level().isClientSide());
             }
-            if (stack.is(Items.END_CRYSTAL) && !carriesCrystal()) {
-                if (!level().isClientSide()) {
-                    entityData.set(CRYSTAL, true);
-                    stack.consume(1, player);
-                    level().levelEvent(3000, blockPosition(), 0);
-                }
-                return InteractionResult.sidedSuccess(level().isClientSide());
-            }
         }
         return super.mobInteract(player, hand);
     }
 
-    private void locateParts() {
-        if (cursor < 0 || Math.abs(heightTrail[cursor] - getY()) > 32) {
-            Arrays.fill(yawTrail, getYRot());
-            Arrays.fill(heightTrail, getY());
-        }
-        cursor = (cursor + 1) & 63;
-        yawTrail[cursor] = getYRot();
-        heightTrail[cursor] = getY();
-        double slope = Math.sin(Math.toRadians((heightTrail[(cursor - 5) & 63] - heightTrail[(cursor - 10) & 63]) * 10));
-        double scale = getFittness(), beat = tickCount * .3;
-        Vec3 forward = Vec3.directionFromRotation(0, getYRot());
-        Vec3 across = new Vec3(forward.z, 0, -forward.x);
-        Vec3 base = position();
-        place(0, base.add(forward.scale(6 * scale)).add(0, (1 + 4 * slope - Math.sin(beat) * .1) * scale, 0));
-        place(1, base.add(forward.scale(3.5 * scale)).add(0, (1 + 2 * slope - Math.sin(beat + 1) * .1) * scale, 0));
-        place(2, base.add(0, -Math.sin(beat - .5) * .1 * scale, 0));
-        for (int i = 0; i < 3; i++) {
-            Vec3 trail = Vec3.directionFromRotation(0, yawTrail[(cursor - 12 - i * 2) & 63]);
-            Vec3 offset = forward.scale(-1.5).add(trail.scale(-2 * (i + 1)));
-            place(3 + i, base.add(offset.add(0, 1.5 - slope * (2 + i) - .2 * (i + 1) * Math.sin(beat + i), 0).scale(scale)));
-        }
-        for (int i = 0; i < 2; i++)
-            place(6 + i, base.add(across.scale((i == 0 ? 4.5 : -4.5) * scale)).add(0, (1 + 3 * Math.sin(beat)) * scale, 0));
-    }
-
     private void collide(ServerLevel world) {
-        Set<LivingEntity> moved = new HashSet<>(), bitten = new HashSet<>();
-        for (int i = 0; i < parts.length; i++) {
-            boolean wing = i >= 6;
-            AABB box = parts[i].getBoundingBox();
-            AABB reach = wing ? box.inflate(4).move(0, -2, 0) : box.inflate(1);
-            for (LivingEntity hit : world.getEntitiesOfClass(LivingEntity.class, reach, this::validTarget)) {
-                if (!moved.add(hit)) continue;
-                Vec3 d = hit.position().subtract(box.getCenter());
-                double k = (wing ? 32 : 4) / Math.max(1, d.horizontalDistanceSqr());
-                hit.push(d.x * k, wing ? 1.5 : .75, d.z * k);
-                if (wing) hit.hurt(damageSources().flyIntoWall(), 4);
+        if (hurtTime == 0) {
+            Set<LivingEntity> pushed = new HashSet<>(), bitten = new HashSet<>();
+            Vec3 body = parts[2].getBoundingBox().getCenter();
+            for (int i = 6; i <= 7; i++) {
+                AABB reach = parts[i].getBoundingBox().inflate(4, 2, 4).move(0, -2, 0);
+                for (LivingEntity hit : world.getEntitiesOfClass(LivingEntity.class, reach, this::validTarget)) {
+                    if (!pushed.add(hit) || hasPassenger(hit)) continue;
+                    Vec3 delta = hit.position().subtract(body);
+                    double force = 4 / Math.max(.1, delta.horizontalDistanceSqr());
+                    hit.push(delta.x * force, .2, delta.z * force);
+                    if (!sitting() && hit.getLastHurtByMobTimestamp() < hit.tickCount - 2) contact(world, hit, 5);
+                }
             }
-            if (i < 2 && tickCount % 10 == 0) {
-                for (LivingEntity hit : world.getEntitiesOfClass(LivingEntity.class, box.inflate(3 - i), this::validTarget))
-                    if (bitten.add(hit)) doHurtTarget(hit);
+            for (int i = 0; i < 2; i++) {
+                for (LivingEntity hit : world.getEntitiesOfClass(LivingEntity.class, parts[i].getBoundingBox().inflate(1), this::validTarget)) {
+                    if (bitten.add(hit) && !hasPassenger(hit)) contact(world, hit, 10);
+                }
             }
         }
-        if (!moved.isEmpty()) setDeltaMovement(getDeltaMovement().scale(.8));
+        boolean blocked = false;
+        for (int i = 0; i <= 2; i++) blocked |= breakBlocks(world, parts[i].getBoundingBox());
+        obstructed(blocked);
     }
 
-    private void steer(Vec3 goal, double speed) {
-        Vec3 diff = goal.subtract(position());
-        if (diff.horizontalDistanceSqr() > .01) {
-            float yaw = (float)Math.toDegrees(Math.atan2(-diff.x, diff.z));
-            setYRot(Mth.approachDegrees(getYRot(), yaw, 12));
-            yBodyRot = yHeadRot = getYRot();
+    private void contact(ServerLevel world, LivingEntity hit, float damage) {
+        DamageSource source = damageSources().mobAttack(this);
+        if (hit.hurt(source, damage)) EnchantmentHelper.doPostAttackEffects(world, hit, source);
+    }
+
+    private boolean breakBlocks(ServerLevel world, AABB box) {
+        // Avoid unbounded iteration on malformed legacy fitness attributes.
+        if (box.getXsize() > 64 || box.getYsize() > 64 || box.getZsize() > 64) return true;
+        boolean blocked = false;
+        BlockPos effect = null;
+        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ),
+                BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
+            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || !world.getWorldBorder().isWithinBounds(pos)) continue;
+            var state = world.getBlockState(pos);
+            if (state.isAir() || state.is(BlockTags.DRAGON_TRANSPARENT)) continue;
+            // CommonHooks includes mobGriefing, block-specific immunity and the NeoForge veto.
+            BlockPos at = pos.immutable();
+            if (state.is(BlockTags.DRAGON_IMMUNE) || !CommonHooks.canEntityDestroy(world, at, this)) blocked = true;
+            else if (world.removeBlock(at, false)) effect = at;
         }
-        setXRot((float)-Math.toDegrees(Math.atan2(diff.y, Math.max(1, diff.horizontalDistance()))));
-        if (!level().hasChunkAt(BlockPos.containing(position().add(diff.normalize().scale(speed * 2))))) {
-            setDeltaMovement(Vec3.ZERO);
-            return;
-        }
-        flyTo(goal, speed, .35);
+        if (effect != null) world.levelEvent(2008, effect, 0);
+        return blocked;
+    }
+
+    private void steer(Vec3 goal) {
+        Vec3 delta = goal.subtract(position());
+        float previous = getYRot();
+        setYRot(flight.yaw(previous, delta, getDeltaMovement(), phase() == DragonPhase.LAND));
+        yBodyRot = yHeadRot = getYRot();
+        Vec3 motion = getDeltaMovement();
+        setDeltaMovement(switch (phase()) {
+            case APPROACH, LAND -> flight.approach(motion, delta, previous, getYRot(), phase() == DragonPhase.LAND);
+            case RAM -> flight.accelerate(motion, delta, previous, getYRot(), 3);
+            default -> flight.accelerate(motion, delta, previous, getYRot(), .6);
+        });
     }
 
     private Vec3 home() {
@@ -389,21 +385,18 @@ public final class EntityEnderDragon extends MultipartBoss {
 
     @Override public void aiStep() {
         super.aiStep();
-        locateParts();
         if (level().isClientSide() && phase() == DragonPhase.BREATH && isAlive()) {
             Vec3 start = parts[0].getBoundingBox().getCenter();
             Vec3 d = Vec3.directionFromRotation(0, getYRot());
             level().addParticle(ParticleTypes.DRAGON_BREATH, start.x, start.y, start.z, d.x * .2, -.3, d.z * .2);
         }
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
-        getNavigation().stop();
         if (roost == null) roost = position();
-        if (dragonId() == 0 && tickCount % 20 == 0) heal(1);
-        if (carriesCrystal() && tickCount % 5 == 0) heal(1);
         for (Entity passenger : getPassengers()) {
             if (passenger instanceof Player player && !canRide(player)) player.stopRiding();
         }
         if (getControllingPassenger() instanceof Player) {
+            flight.reset();
             if (phase() != DragonPhase.CIRCLE) enter(DragonPhase.CIRCLE);
         } else if (combatReady()) {
             if (resumeTarget != null) {
@@ -419,24 +412,27 @@ public final class EntityEnderDragon extends MultipartBoss {
             setDeltaMovement(Vec3.ZERO);
         }
         if (combatReady()) collide(world);
+        else obstructed(false);
     }
 
     @Override protected float partDamage(int slot, DamageSource source, float damage) {
         if (dragonId() == 3 || source.is(DamageTypes.WITHER) || source.is(DamageTypes.IN_WALL)
                 || source.is(DamageTypes.DROWN) || source.is(DamageTypes.CACTUS)) return 0;
-        if (phase() == DragonPhase.LAND && source.getDirectEntity() instanceof AbstractArrow arrow) {
+        if (sitting() && source.getDirectEntity() instanceof AbstractArrow arrow) {
             arrow.igniteForSeconds(1);
             return 0;
         }
-        if (slot != 0) damage = damage / 5 + Math.min(damage, 1);
-        return damage < .01F ? 0 : Math.min(damage, 50);
+        if (!(source.getEntity() instanceof Player) && !source.is(DamageTypeTags.ALWAYS_HURTS_ENDER_DRAGONS)
+                && !trainingWith(source.getEntity())) return 0;
+        if (slot != 0) damage = damage / 4 + Math.min(damage, 1);
+        return damage < .01F ? 0 : damage;
     }
 
     @Override protected void afterPartHit(DamageSource source, float lost) {
         if (phase().stationary()) sittingDamage += lost;
         if (source.getEntity() instanceof LivingEntity attacker && validTarget(attacker)) {
             setTarget(attacker);
-            if (sittingDamage > 50) enter(random.nextBoolean() ? DragonPhase.RAM : DragonPhase.STRAFE);
+            if (sittingDamage > getMaxHealth() * .25F) enter(DragonPhase.TAKEOFF);
             else if (!phase().stationary() && random.nextBoolean()) enter(DragonPhase.RAM);
         }
     }
@@ -462,7 +458,7 @@ public final class EntityEnderDragon extends MultipartBoss {
                 move(MoverType.SELF, delta.normalize().scale(.75));
                 return;
             }
-            if (deathTime == 0) world.levelEvent(1028, blockPosition(), 0);
+            if (deathTime == 0 && !isSilent()) world.globalLevelEvent(1028, blockPosition(), 0);
             move(MoverType.SELF, new Vec3(0, .1, 0));
             setYRot(getYRot() + 10);
             if (deathTime >= 180) world.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 2, getZ(), 1, 3, 2, 3, 0);
@@ -484,6 +480,7 @@ public final class EntityEnderDragon extends MultipartBoss {
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        // Keep the legacy flag for old saves. The link now comes from the owner automatically.
         tag.putBoolean("CarryingCrystal", carriesCrystal());
         tag.putInt("ID", dragonId());
         tag.putInt("DragonPhase", phase().id);
@@ -510,7 +507,7 @@ public final class EntityEnderDragon extends MultipartBoss {
         super.readAdditionalSaveData(tag);
         entityData.set(CRYSTAL, tag.getBoolean("CarryingCrystal"));
         entityData.set(DRAGON_ID, tag.getInt("ID"));
-        cursor = -1;
+        flight.reset();
         DragonPhase saved = DragonPhase.read(tag.getInt("DragonPhase"));
         variant(dead ? DragonPhase.DYING.id : saved == DragonPhase.DYING ? 0 : saved.id);
         phaseTime = Math.max(0, tag.getInt("PhaseTime"));

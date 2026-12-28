@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.projectile;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
 import net.minecraft.nbt.CompoundTag;
@@ -35,7 +36,7 @@ public final class HarmfulSnowball extends Snowball {
     @Override protected void onHitEntity(EntityHitResult hit) {
         if (level().isClientSide() || isRemoved() || damage <= 0 || !ShotTargets.eligible(this, hit.getEntity())) return;
         LivingEntity target = ShotTargets.resolve(hit.getEntity());
-        target.invulnerableTime = 0;
+        if (!DraconicCompat.isDraconicEntity(target)) target.invulnerableTime = 0;
         hit.getEntity().hurt(damageSources().thrown(this, getOwner()), damage);
         // Snowball.onHit sends the particle event and discards once, including block impacts.
     }

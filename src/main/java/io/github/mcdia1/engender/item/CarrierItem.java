@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.item;
 
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.compat.LegacyStacks;
 import io.github.mcdia1.engender.compat.LegacyUuid;
@@ -66,7 +67,7 @@ public final class CarrierItem extends Item {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-        if (!(target instanceof EntityFriendlyCreature mob) || !mob.isAlive() || player.isSpectator()
+        if (!(target instanceof EntityFriendlyCreature mob) || mob instanceof EntityChaosGuardian || !mob.isAlive() || player.isSpectator()
                 || !mob.isOwner(player) || mob.isVehicle() || mob.isPassenger() || mob.hasLimitedLife()
                 || mob.isLeashed() || isFoil(stack)) return InteractionResult.FAIL;
         if (player.level().isClientSide()) return InteractionResult.SUCCESS;
@@ -129,7 +130,7 @@ public final class CarrierItem extends Item {
             if (level.getEntity(data.getUUID("UUID")) != null) return false;
         }
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(key).orElse(null);
-        if (type == null || !(type.create(world) instanceof EntityFriendlyCreature mob)) return false;
+        if (type == null || !(type.create(world) instanceof EntityFriendlyCreature mob) || mob instanceof EntityChaosGuardian) return false;
         try {
             mob.load(data);
         } catch (net.minecraft.ReportedException | IllegalArgumentException invalid) {

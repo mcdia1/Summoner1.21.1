@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.item;
 
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.EntityPortal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -184,6 +185,10 @@ public final class OrderItem extends Item {
                     || mob.isVehicle() || mob.hasLimitedLife() || mob instanceof EntityDarkness
                     || (mob instanceof EntityPortal || mob instanceof StormBoss) && rank < 3
                     || rank == 0 && ELITES.contains(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath())) continue;
+            if (mob instanceof EntityChaosGuardian guardian) {
+                if (rank >= 3 && guardian.recall(player)) count++;
+                continue;
+            }
             if (!mob.isOwner(player) && !(rank > 1 && mob.isWild())) continue;
             if (!world.noCollision(mob, mob.getBoundingBox().move(player.position().subtract(mob.position())))) continue;
             if (mob.isWild()) mob.setOwnerId(player.getUUID());

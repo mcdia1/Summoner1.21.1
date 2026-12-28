@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier1;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -121,7 +122,7 @@ public final class EntityChicken extends FriendlyMount {
         }
         LivingEntity target = getTarget();
         if (isHero() && combatReady() && validTarget(target)) {
-            target.invulnerableTime = 0;
+            if (!DraconicCompat.isDraconicEntity(target)) target.invulnerableTime = 0;
             getLookControl().setLookAt(target, 180, 40);
             ThrownEgg egg = new ThrownEgg(level(), this);
             double dx = target.getX() - getX();

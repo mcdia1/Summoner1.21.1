@@ -24,7 +24,9 @@ class DraconicCompatTest {
             String root = "io.github.mcdia1.engender.";
             for (String name : new String[]{"EngenderMod", "block.FusionBlockEntity", "entity.base.EntityFriendlyCreature",
                     "entity.tier3.EntityZombie", "entity.tier3.EntitySkeleton", "entity.tier5.EntityWither",
-                    "entity.tier5.EntityEnderDragon", "entity.tier6.EntityCommandBlockWither", "entity.effect.EffectRay"}) {
+                    "entity.tier5.EntityEnderDragon", "entity.tier6.EntityCommandBlockWither", "entity.effect.EffectRay",
+                    "entity.base.DragonCompanion", "entity.tier6.EntityChaosGuardian", "entity.projectile.ChaosBolt",
+                    "item.SummonItem", "block.FusionRecipes", "client.renderer.FriendlyDragonRenderer", "client.renderer.ChaosBoltRenderer"}) {
                 Class<?> type = Class.forName(root + name, false, isolated);
                 type.getDeclaredMethods();
                 type.getDeclaredFields();

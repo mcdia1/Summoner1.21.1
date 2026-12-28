@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.block;
 
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.EntityPortal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.base.FlyingBoss;
@@ -30,6 +31,10 @@ public final class GuardBlock extends Block {
         if (level instanceof ServerLevel world) {
             for (EntityFriendlyCreature mob : world.getEntitiesOfClass(EntityFriendlyCreature.class,
                     player.getBoundingBox().inflate(48), e -> e.isAlive() && !e.isBaby() && e.isOwner(player))) {
+                if (mob instanceof EntityChaosGuardian guardian) {
+                    guardian.standGuard(player, pos);
+                    continue;
+                }
                 if (mob instanceof EntityGhast || mob instanceof EntityShulker || mob instanceof FlyingBoss || mob instanceof EntityPortal) continue;
                 mob.guard(pos);
                 mob.spawnAnim();

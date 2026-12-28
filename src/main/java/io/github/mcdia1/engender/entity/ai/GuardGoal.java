@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.ai;
 
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,7 @@ public final class GuardGoal extends Goal {
     }
 
     @Override public boolean canUse() {
-        return mob.guardPos() != null && mob.getTarget() == null && mob.combatReady() && !mob.isVehicle()
+        return !(mob instanceof EntityChaosGuardian) && mob.guardPos() != null && mob.getTarget() == null && mob.combatReady() && !mob.isVehicle()
                 && !mob.isPassenger() && mob.level().hasChunkAt(mob.guardPos());
     }
 

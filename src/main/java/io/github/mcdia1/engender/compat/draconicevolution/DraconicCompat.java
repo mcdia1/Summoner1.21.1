@@ -31,6 +31,18 @@ public final class DraconicCompat {
         return loaded && ID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).getNamespace());
     }
 
+    public static boolean canAssistAgainst(LivingEntity target) {
+        return !loaded || DraconicIntegration.canAssistAgainst(target);
+    }
+
+    public static float hostileShield(LivingEntity target) {
+        return loaded ? DraconicIntegration.hostileShield(target) : 0;
+    }
+
+    public static int guardianShieldCapacity() {
+        return loaded ? DraconicIntegration.guardianShieldCapacity() : 16000;
+    }
+
     public static boolean protectedEquipment(LivingEntity target) {
         return loaded && DraconicIntegration.protectedEquipment(target);
     }

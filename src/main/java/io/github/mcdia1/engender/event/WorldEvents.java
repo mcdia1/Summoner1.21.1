@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.event;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -124,7 +125,7 @@ public final class WorldEvents {
         else if (entity instanceof EntityDarkness dark && !dark.isAlive()) DEFEATED.add(world);
         else if (entity instanceof EnderDragon dragon && dragon.dragonDeathTime == 1) dragonDeath(world, dragon);
         if (entity instanceof Mob mob && mob.tickCount == 1 && mob.getSpawnType() == MobSpawnType.NATURAL
-                && EngenderConfig.NATURAL.get() && !(mob instanceof EntityFriendlyCreature)
+                && EngenderConfig.NATURAL.get() && !DraconicCompat.isDraconicEntity(mob) && !(mob instanceof EntityFriendlyCreature)
                 && !mob.isPassenger() && !mob.isVehicle() && !mob.hasCustomName() && mob.isAlive()
                 && mob.getRandom().nextInt(mob.getType().is(Tags.EntityTypes.BOSSES) ? 2 : 15) == 0) convert(world, mob);
     }

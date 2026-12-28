@@ -1,10 +1,12 @@
 package io.github.mcdia1.engender.combat;
 
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.tier1.EntityCow;
 import io.github.mcdia1.engender.registry.EngenderGameRules;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -13,6 +15,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -71,6 +74,17 @@ public final class FriendlyDamage {
         // Very large special attacks may overflow during baby/difficulty multipliers.
         if (amount == Float.POSITIVE_INFINITY) amount = Float.MAX_VALUE;
         if (amount != event.getAmount()) event.setAmount(amount);
+    }
+
+    // Charge exactly once on the parent, after alliance checks and cancellable protection handlers.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void guardianShield(LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof EntityChaosGuardian guardian) || guardian.level().isClientSide()
+                || event.isCanceled() || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                || guardian.trainingWith(event.getSource().getEntity())) return;
+        float remaining = guardian.absorbHit(event.getAmount());
+        if (remaining <= 0) event.setCanceled(true);
+        else event.setAmount(remaining);
     }
 
     @SubscribeEvent

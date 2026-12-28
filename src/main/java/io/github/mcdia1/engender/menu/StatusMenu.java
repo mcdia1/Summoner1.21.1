@@ -121,7 +121,7 @@ public final class StatusMenu extends AbstractContainerMenu {
             case "abomniablesnowmanhelpful", "elderguardianhelpful", "enderdragonhelpful", "eversourcehelpful",
                     "evokerhelpful", "ghastherhelpful", "gianthelpful", "icegolemhelpful",
                     "villagergolemhelpful", "magmagolemhelpful", "prisongolemhelpful", "witherbosshelpful" -> 5;
-            case "portal", "witherbosscommandblockhelpful", "witherstormbosshelpful" -> 6;
+            case "portal", "chaosguardianhelpful", "witherbosscommandblockhelpful", "witherstormbosshelpful" -> 6;
             case "darkness" -> 7;
             default -> 1;
         };

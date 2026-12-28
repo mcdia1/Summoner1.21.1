@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.combat;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.tier6.StormPart;
 import java.util.Map;
@@ -79,7 +80,7 @@ public final class WeaponEnchantments {
     public static void death(LivingDeathEvent event) {
         LivingEntity target = event.getEntity();
         if (!(target.level() instanceof ServerLevel) || !melee(event.getSource())
-                || target instanceof Player || target.getType().is(Tags.EntityTypes.BOSSES)
+                || target instanceof Player || target.getType().is(Tags.EntityTypes.BOSSES) || DraconicCompat.isDraconicEntity(target)
                 || target instanceof StormPart || !(event.getSource().getEntity() instanceof LivingEntity killer)) return;
         boolean explode = level(killer, OBLITERATE) > 0;
         if (explode || target.getType().is(EntityTypeTags.UNDEAD) && level(killer, DISINTEGRATE) > 0)

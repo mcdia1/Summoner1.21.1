@@ -54,3 +54,8 @@ entity/tier5/EntityWither.java	SPAWNED_SKELETONS	BOOLEAN	false	SpawnSkeletons
 entity/tier6/StormPart.java	OPEN	BOOLEAN	false	临时子件，随本体重建
 entity/tier6/StormPart.java	PARENT	INT	-1	临时父实体 ID，重新绑定，不写 NBT
 entity/tier6/StormPart.java	SLOT	INT	-1	静态布局索引，重新绑定，不写 NBT
+entity/base/DragonCompanion.java	BEAM_OWNER	INT	-1	每刻校验主人并重建，无实体水晶
+entity/base/DragonCompanion.java	OBSTRUCTED	BOOLEAN	false	冲撞后按方块阻挡更新
+entity/tier6/EntityChaosGuardian.java	SHIELD	FLOAT	0	ChaosShield 按本次容量截断
+entity/tier6/EntityChaosGuardian.java	CAPACITY	FLOAT	0	从服务端配置重算
+entity/tier6/EntityChaosGuardian.java	START	LONG	0	阶段起始游戏刻，重载回待命

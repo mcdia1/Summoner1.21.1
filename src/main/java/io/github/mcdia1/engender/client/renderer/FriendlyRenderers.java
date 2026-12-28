@@ -51,6 +51,8 @@ public final class FriendlyRenderers {
         event.registerEntityRenderer(FriendlyEntities.STORM_MAW.get(), ctx -> new StormPartRenderer(ctx, StormMeshes.MAW));
         event.registerEntityRenderer(FriendlyEntities.STORM.get(), StormRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.COMMAND_WITHER.get(), CommandWitherRenderer::new);
+        event.registerEntityRenderer(FriendlyEntities.CHAOS_GUARDIAN.get(), FriendlyDragonRenderer::new);
+        event.registerEntityRenderer(EngenderProjectiles.CHAOS_BOLT.get(), ChaosBoltRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.DRAGON.get(), FriendlyDragonRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.WITHER.get(), FriendlyWitherModel::renderer);
         event.registerEntityRenderer(EngenderProjectiles.LIGHTNING.get(), NoopRenderer::new);

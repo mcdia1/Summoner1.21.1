@@ -56,6 +56,7 @@ import io.github.mcdia1.engender.entity.tier5.EntityIronGolem;
 import io.github.mcdia1.engender.entity.tier5.EntityMagmaGolem;
 import io.github.mcdia1.engender.entity.tier5.EntityPrisonGolem;
 import io.github.mcdia1.engender.entity.tier5.EntityWither;
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.tier6.EntityCommandBlockWither;
 import io.github.mcdia1.engender.entity.tier6.EntityWitherStorm;
 import io.github.mcdia1.engender.entity.tier6.StormPart;
@@ -125,6 +126,7 @@ public final class FriendlyEntities {
     public static DeferredHolder<EntityType<?>, EntityType<EntityPortal>> PORTAL;
     public static DeferredHolder<EntityType<?>, EntityType<EntityWither>> WITHER;
     public static DeferredHolder<EntityType<?>, EntityType<EntityEnderDragon>> DRAGON;
+    public static DeferredHolder<EntityType<?>, EntityType<EntityChaosGuardian>> CHAOS_GUARDIAN;
     public static DeferredHolder<EntityType<?>, EntityType<EntityGhasther>> GHASTHER;
     public static DeferredHolder<EntityType<?>, EntityType<EntityCommandBlockWither>> COMMAND_WITHER;
 
@@ -163,6 +165,13 @@ public final class FriendlyEntities {
                 () -> FriendlySpecies.attributes(200, .25, 35, 20, 1).add(Attributes.FOLLOW_RANGE, 100)
                         .add(Attributes.ATTACK_SPEED, 40).add(Attributes.ARMOR_TOUGHNESS, 10),
                 9, 9, 5.94F, 256, 0x32231f, 0x251512);
+        // Stable registry identity even when DE is removed. No egg or command bypass for this summon.
+        CHAOS_GUARDIAN = EngenderRegistries.<EntityChaosGuardian>registerLiving(bus, "chaosguardianhelpful",
+                () -> EntityType.Builder.of(EntityChaosGuardian::new, MobCategory.CREATURE).noSummon()
+                        .sized(16, 3.6F).eyeHeight(2.325F).clientTrackingRange(16).updateInterval(1)
+                        .setShouldReceiveVelocityUpdates(true).build(EngenderMod.MOD_ID + ":chaosguardianhelpful"),
+                () -> FriendlySpecies.attributes(1000, .25, 32, 24, 1).add(Attributes.FOLLOW_RANGE, 96)
+                        .add(Attributes.ARMOR_TOUGHNESS, 12).build());
         DRAGON = animal(bus, "enderdragonhelpful", EntityEnderDragon::new,
                 () -> FriendlySpecies.attributes(200, .25, 10, 27, 1).add(Attributes.FOLLOW_RANGE, 128)
                         .add(Attributes.ATTACK_SPEED, 10).add(Attributes.ARMOR_TOUGHNESS, 15),

@@ -39,6 +39,7 @@ public abstract class FriendlyFlyer extends FriendlyMount {
     }
 
     protected boolean randomFlightAllowed() { return true; }
+    protected boolean dampIdleFlight() { return true; }
 
     protected BlockPos flightOrigin() { return blockPosition(); }
 
@@ -84,7 +85,7 @@ public abstract class FriendlyFlyer extends FriendlyMount {
 
     @Override public void aiStep() {
         super.aiStep();
-        if (isAlive() && !isVehicle() && getNavigation().isDone() && !getMoveControl().hasWanted()) {
+        if (dampIdleFlight() && isAlive() && !isVehicle() && getNavigation().isDone() && !getMoveControl().hasWanted()) {
             setDeltaMovement(getDeltaMovement().scale(.8));
         }
     }

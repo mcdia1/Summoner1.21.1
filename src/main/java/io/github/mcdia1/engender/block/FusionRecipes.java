@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.block;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.item.FusionItem;
 import io.github.mcdia1.engender.item.SummonItem;
@@ -48,6 +49,7 @@ final class FusionRecipes {
             Map.entry("fusionelderguardian", "elderguardian"),
             Map.entry("fusiongiant", "giant"),
             Map.entry("fusionirongolem", "irongolem"),
+            Map.entry("fusionchaosguardian", "chaosguardian"),
             Map.entry("fusionenderdragon", "enderdragon"),
             Map.entry("fusionwither", "witherboss"),
             Map.entry("fusionshulker", "shulker"),
@@ -92,6 +94,7 @@ final class FusionRecipes {
         if (stack.isEmpty() || !(stack.getItem() instanceof FusionItem material)) return null;
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(material);
         if (!key.getNamespace().equals(EngenderMod.MOD_ID)) return null;
+        if (key.getPath().equals("fusionchaosguardian") && !DraconicCompat.loaded()) return null;
         String result = RESULTS.get(key.getPath());
         if (result == null || !(EngenderItems.get(result) instanceof SummonItem summon)) return null;
         return new Match(material, summon);

@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.registry;
 
+import io.github.mcdia1.engender.entity.projectile.ChaosBolt;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.cameos.darkness.EntityDarkProjectile;
 import io.github.mcdia1.engender.entity.effect.EffectRay;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
 public final class EngenderProjectiles {
+    public static Supplier<EntityType<ChaosBolt>> CHAOS_BOLT;
     public static Supplier<EntityType<GuidedShot>> MISSILE;
     public static Supplier<EntityType<StormSkull>> SKULL;
     public static Supplier<EntityType<HarmfulSnowball>> SNOWBALL;
@@ -37,6 +39,9 @@ public final class EngenderProjectiles {
     public static Supplier<EntityType<EntityDarkProjectile>> DARK_BALL;
 
     static void register() {
+        CHAOS_BOLT = EngenderRegistries.ENTITIES.register("chaos_bolt", () ->
+                EntityType.Builder.of(ChaosBolt::new, MobCategory.MISC).sized(.6F, .6F).noSave().noSummon()
+                        .clientTrackingRange(8).updateInterval(1).build(EngenderMod.MOD_ID + ":chaos_bolt"));
         DARK_BALL = shot("darkball", EntityDarkProjectile::new, 2, 128);
         LIGHTNING = shot("portallightning", EffectRay::new, .25F, 16);
         FROST = shot("frostray", EffectRay::new, .25F, 4);

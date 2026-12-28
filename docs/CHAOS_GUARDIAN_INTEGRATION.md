@@ -1,6 +1,6 @@
 # Engender × 龙之进化 · 混沌守卫专项联动
 
-适用 Minecraft 1.21.1、NeoForge 21.1.x、Java 21。本文为开发设计，守卫专项尚未实现或实机验证。基线为 [Summoner 2974307](https://github.com/mcdia1/Summoner1.21.1/tree/297430712f9fe7af7978575cb3f553a63453cc85) 与 DE 1.21 分支 6251e32。发布包测试以仓库现用 DE 3.1.4.633 为起点，分支源码与发布包差异需复核。
+适用 Minecraft 1.21.1、NeoForge 21.1.x、Java 21。本文保留专项设计与验收标准。0.8.5-indev.6 已实现首版联动，实机验证待完成，见[实现范围、初始参数与手测清单](CHAOS_GUARDIAN_BUILD.md)。基线为 [Summoner 2974307](https://github.com/mcdia1/Summoner1.21.1/tree/297430712f9fe7af7978575cb3f553a63453cc85) 与 DE 1.21 分支 6251e32。发布包测试以仓库现用 DE 3.1.4.633 为起点，分支源码与发布包差异需复核。
 
 关联文档见[联动总方案](DRACONIC_EVOLUTION_COMPATIBILITY.md)和[已完成的骑乘与联动工作](RIDING_AND_DRACONIC.md)。沿用 [DraconicCompat 与 DraconicIntegration](../src/main/java/io/github/mcdia1/engender/compat/draconicevolution)、现有可选依赖和融合机供能。既有测试结果不覆盖本专项。
 

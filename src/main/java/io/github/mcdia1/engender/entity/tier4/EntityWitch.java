@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier4;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.ai.FriendlyRangedGoal;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -89,7 +90,7 @@ public final class EntityWitch extends FriendlySpecies {
                 target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 100, 4));
                 potion = Potions.AWKWARD;
             } else if (target.getType().is(EntityTypeTags.UNDEAD)) potion = Potions.STRONG_HEALING;
-            else if (!target.getType().is(Tags.EntityTypes.BOSSES)) {
+            else if (!target.getType().is(Tags.EntityTypes.BOSSES) && !DraconicCompat.isDraconicEntity(target)) {
                 if (!target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) potion = Potions.LONG_SLOWNESS;
                 else if (target.getHealth() >= 2 && !target.hasEffect(MobEffects.POISON)
                         && target.canBeAffected(new MobEffectInstance(MobEffects.POISON))) potion = Potions.STRONG_POISON;
@@ -113,7 +114,8 @@ public final class EntityWitch extends FriendlySpecies {
             if (target == null || target.getId() != focusId() || !isHero() || getSpecialAttackTimer() <= 1180) {
                 if (isHero() && target != null && target.getId() == focusId() && getSpecialAttackTimer() == 1180) {
                     for (LivingEntity victim : enemies(24)) {
-                        if (!(victim instanceof Mob) || victim instanceof EntityFriendlyCreature || victim.getType().is(Tags.EntityTypes.BOSSES)) continue;
+                        if (!(victim instanceof Mob) || victim instanceof EntityFriendlyCreature
+                                || victim.getType().is(Tags.EntityTypes.BOSSES) || DraconicCompat.isDraconicEntity(victim)) continue;
                         var pig = EntityType.PIG.create(world);
                         if (pig == null) continue;
                         pig.moveTo(victim.position(), victim.getYRot(), victim.getXRot());

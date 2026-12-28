@@ -154,7 +154,7 @@ public class EntityZombie extends FriendlyMount {
         if (timer > 600 && combatReady()) {
             freezeHorizontal();
             for (LivingEntity victim : enemies(32)) {
-                victim.invulnerableTime = 0;
+                if (!DraconicCompat.isDraconicEntity(victim)) victim.invulnerableTime = 0;
                 victim.hurt(damageSources().indirectMagic(this, this), .05F);
             }
             if (timer == 640) {

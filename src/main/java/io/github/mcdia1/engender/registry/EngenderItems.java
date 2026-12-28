@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.registry;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.item.CarrierItem;
 import io.github.mcdia1.engender.item.CleaverItem;
 import io.github.mcdia1.engender.item.FusionItem;
@@ -53,7 +54,8 @@ public final class EngenderItems {
                 .displayItems((parameters, output) -> {
                     output.accept(EngenderBlocks.FUSION.get());
                     output.accept(EngenderBlocks.GUARD.get());
-                    ENTRIES.values().forEach(item -> {
+                    ENTRIES.forEach((id, item) -> {
+                        if (!DraconicCompat.loaded() && (id.equals("fusionchaosguardian") || id.equals("chaosguardian"))) return;
                         if (item.get() instanceof OrderItem order && order.ranked()) {
                             for (int rank = 0; rank <= 4; rank++) output.accept(OrderItem.rankedStack(order, rank));
                         } else if (item.get() instanceof ManaCollector collector) {
@@ -112,6 +114,7 @@ public final class EngenderItems {
         add("pigzombie", () -> new SummonItem("pigzombiehelpful", "pigzombie", 28, 15));
         add("abomniablesnowman", () -> new SummonItem("abomniablesnowmanhelpful", "abomniablesnowman", 300, 12000));
         add("elderguardian", () -> new SummonItem("elderguardianhelpful", "elderguardian", 60, 10000));
+        add("chaosguardian", () -> new SummonItem("chaosguardianhelpful", "chaosguardian", 1200, 360000));
         add("enderdragon", () -> new SummonItem("enderdragonhelpful", "enderdragon", 720, 360000));
         add("eversource", () -> new SummonItem("eversourcehelpful", "eversource", 240, 12000));
         add("evoker", () -> new SummonItem("evokerhelpful", "evoker", 300, 12000));
@@ -245,6 +248,7 @@ public final class EngenderItems {
         add("fusionpigzombie", () -> new FusionItem(80, 0));
         add("fusionabomniablesnowman", () -> new FusionItem(2500, 50));
         add("fusionelderguardian", () -> new FusionItem(1500, 20));
+        add("fusionchaosguardian", () -> new FusionItem(500000, 5000));
         add("fusionenderdragon", () -> new FusionItem(24000, 500));
         add("fusioneversource", () -> new FusionItem(5000, 1000));
         add("fusionevoker", () -> new FusionItem(6000, 350));

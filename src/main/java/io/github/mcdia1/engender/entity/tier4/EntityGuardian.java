@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier4;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.ai.FollowLeaderGoal;
 import io.github.mcdia1.engender.entity.base.FriendlyAquatic;
 import java.util.EnumSet;
@@ -108,7 +109,7 @@ public class EntityGuardian extends FriendlyAquatic {
             if (isHero() && getSpecialAttackTimer() == 0 && validTarget(victim)) {
                 setSpecialAttackTimer(600);
                 level().explode(EntityGuardian.this, victim.getX(), victim.getY(.5), victim.getZ(), 7, Level.ExplosionInteraction.NONE);
-                victim.invulnerableTime = 0;
+                if (!DraconicCompat.isDraconicEntity(victim)) victim.invulnerableTime = 0;
                 victim.hurt(damageSources().mobAttack(EntityGuardian.this), base * 3);
             }
         }

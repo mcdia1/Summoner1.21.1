@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.tier6;
 
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.projectile.StormSkull;
 import io.github.mcdia1.engender.entity.tier4.EntityEnderman;
@@ -150,7 +151,8 @@ final class StormParts {
 
     private static boolean edible(Mob mob) {
         return !(mob instanceof EntityFriendlyCreature || mob instanceof StormPart)
-                && mob.getType() != EntityType.ENDERMAN && !mob.getType().is(Tags.EntityTypes.BOSSES);
+                && mob.getType() != EntityType.ENDERMAN && !mob.getType().is(Tags.EntityTypes.BOSSES)
+                && !DraconicCompat.isDraconicEntity(mob);
     }
 
     private void head(ServerLevel level, EntityWitherStorm body, StormPart head, LivingEntity target, int i,
@@ -168,7 +170,7 @@ final class StormParts {
                 hits.merge(target, 50F, Math::max);
                 head.open(5);
             }
-            boolean boss = target.getType().is(Tags.EntityTypes.BOSSES);
+            boolean boss = target.getType().is(Tags.EntityTypes.BOSSES) || DraconicCompat.isDraconicEntity(target);
             if (!boss) target.addEffect(new MobEffectInstance(MobEffects.WITHER, MobEffectInstance.INFINITE_DURATION, 1), body);
             if (target instanceof EnderMan || target instanceof EntityEnderman) {
                 ((Mob) target).setTarget(body);

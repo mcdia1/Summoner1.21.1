@@ -4,7 +4,7 @@ import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.cameos.darkness.EntityDarkness;
-import io.github.mcdia1.engender.entity.tier5.EntityEnderDragon;
+import io.github.mcdia1.engender.entity.base.DragonCompanion;
 import io.github.mcdia1.engender.entity.tier5.EntityGhasther;
 import io.github.mcdia1.engender.entity.tier5.EntityWither;
 import io.github.mcdia1.engender.entity.tier6.EntityWitherStorm;
@@ -78,7 +78,7 @@ public final class MobTickets {
     }
 
     private static boolean eligible(Entity entity) {
-        if (!(entity instanceof EntityWither || entity instanceof EntityEnderDragon || entity instanceof EntityGhasther
+        if (!(entity instanceof EntityWither || entity instanceof DragonCompanion || entity instanceof EntityGhasther
                 || entity instanceof EntityDarkness || entity instanceof EntityWitherStorm || entity instanceof StormPart
                 || entity.getType() == EngenderProjectiles.LIGHTNING.get())) return false;
         if (!entity.isAlive() || entity.isRemoved() || !EngenderConfig.CHUNKS.get()) return false;

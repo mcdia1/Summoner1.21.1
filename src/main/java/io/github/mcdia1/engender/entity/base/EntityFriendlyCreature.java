@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.base;
 
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import com.mojang.logging.LogUtils;
 import io.github.mcdia1.engender.EngenderMod;
@@ -425,7 +426,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
                 && !(target instanceof EntityFriendlyCreature other && !other.combatReady())
                 && !hasEffect(MobEffects.BLINDNESS)
                 && (!hasEffect(MobEffects.CONFUSION) || distanceTo(target) <= getBbWidth())
-                && !isAlliedTo(target) && canAttack(target);
+                && !isAlliedTo(target) && canAttack(target) && DraconicCompat.canAssistAgainst(target);
     }
 
     /** Only deliberate sparring bypasses ally filtering. Area effects still use validTarget. */
@@ -461,7 +462,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
     @Override
     public boolean doHurtTarget(Entity target) {
         if (level().isClientSide() || !isAlive() || !(target instanceof LivingEntity victim)
-                || !victim.isAlive() || victim == this || victim.isSpectator()
+                || !victim.isAlive() || victim == this || victim.isSpectator() || !DraconicCompat.canAssistAgainst(victim)
                 || (isAlliedTo(victim) && !FriendlyDamage.friendlyFire(this)
                 && !(victim instanceof EntityFriendlyCreature ally && ally.trainingWith(this)))) return false;
         float damage = (float) (getAttributeValue(Attributes.ATTACK_DAMAGE)
@@ -472,18 +473,27 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
         if (victim instanceof EntityFriendlyCreature partner && partner.trainingWith(this)) {
             return partner.hurt(damageSources().mobAttack(this), damage);
         }
-        EngenderCombat.markRecentlyHit(victim);
+        if (!DraconicCompat.isDraconicEntity(victim)) EngenderCombat.markRecentlyHit(victim);
         if (getAttributeBaseValue(EngenderAttributes.AGILITY) >= random.nextDouble() * 10000) {
-            victim.invulnerableTime = 0;
+            if (!DraconicCompat.isDraconicEntity(victim)) victim.invulnerableTime = 0;
             damage *= 10;
             playSound(SoundEvents.GENERIC_EXPLODE.value(), 5, 1);
         }
         boolean protectedTarget = DraconicCompat.protectedEquipment(victim) || DraconicCompat.isDraconicEntity(victim);
         float before = victim.getHealth() + victim.getAbsorptionAmount();
+        float shieldBefore = DraconicCompat.hostileShield(victim);
         boolean hit = victim.hurt(damageSources().mobAttack(this), damage);
         if (protectedTarget) {
-            float lost = before - (victim.getHealth() + victim.getAbsorptionAmount());
-            if (!hit || lost <= 0) return false;
+            // DE may return false when a hit empties exactly the remaining shield, or true with no loss.
+            float lost = Math.max(0, before - (victim.getHealth() + victim.getAbsorptionAmount()));
+            float drained = Math.max(0, shieldBefore - DraconicCompat.hostileShield(victim));
+            if (drained <= 0 && (!hit || lost <= 0)) return false;
+            if (drained > 0) {
+                setLastHurtMob(victim);
+                setEnergy(getEnergy() - .25F);
+                gainExperience(Math.min(damage, drained));
+                return true;
+            }
             damage = Math.min(damage, lost);
         }
         if (hit) {
@@ -519,7 +529,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
                 && (attacker instanceof EntityFriendlyCreature || !FriendlyDamage.friendlyFire(this))) return false;
         if (protection > 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         if (isInvulnerableTo(source)) return false;
-        boolean protectedTarget = !trainingWith(attacker) && DraconicCompat.protectedEquipment(this);
+        boolean protectedTarget = !trainingWith(attacker) && (this instanceof EntityChaosGuardian || DraconicCompat.protectedEquipment(this));
         float before = getHealth() + getAbsorptionAmount();
         if (!trainingWith(attacker)) {
             if (getTarget() == null && attacker instanceof LivingEntity enemy
@@ -1066,7 +1076,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
 
     public static boolean isBossType(String id) {
         return switch (id) {
-            case "ageofminecraft:abomniablesnowmanhelpful", "ageofminecraft:enderdragonhelpful",
+            case "ageofminecraft:abomniablesnowmanhelpful", "ageofminecraft:enderdragonhelpful", "ageofminecraft:chaosguardianhelpful",
                     "ageofminecraft:ghastherhelpful", "ageofminecraft:witherbosshelpful",
                     "ageofminecraft:witherbosscommandblockhelpful", "ageofminecraft:witherstormbosshelpful",
                     "ageofminecraft:darkness" -> true;

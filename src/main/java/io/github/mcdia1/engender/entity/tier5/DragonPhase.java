@@ -14,6 +14,6 @@ enum DragonPhase {
     }
 
     boolean stationary() {
-        return this == LAND || this == SCAN || this == ROAR || this == BREATH || this == HOVER;
+        return this == SCAN || this == ROAR || this == BREATH || this == HOVER;
     }
 }

@@ -1,5 +1,7 @@
 package io.github.mcdia1.engender.item;
 
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
+import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.combat.FriendlyDamage;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -64,10 +66,16 @@ public final class SummonItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (form.equals("chaosguardian") && !DraconicCompat.loaded()) return InteractionResult.FAIL;
         BlockPos pos = placement(context);
         if (pos == null) return InteractionResult.FAIL;
         if (!(context.getLevel() instanceof ServerLevel world)) return InteractionResult.SUCCESS;
         Player player = context.getPlayer();
+        if (form.equals("chaosguardian")) {
+            pos = pos.above(8);
+            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || !world.mayInteract(player, pos)
+                    || !player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())) return InteractionResult.FAIL;
+        }
         List<Mob> group = new ArrayList<>();
         boolean trap = form.equals("skeletontrap");
         for (int i = 0; i < (trap ? 4 : 1); i++) {
@@ -104,6 +112,7 @@ public final class SummonItem extends Item {
             group.add(rider);
         }
         for (Mob mob : group) {
+            if (mob instanceof EntityChaosGuardian guardian && !guardian.fits(world, guardian.position())) return InteractionResult.FAIL;
             if (!world.noCollision(mob) || !world.getWorldBorder().isWithinBounds(mob.getBoundingBox())) return InteractionResult.FAIL;
         }
         List<Mob> added = new ArrayList<>();
