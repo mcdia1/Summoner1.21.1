@@ -54,16 +54,19 @@ public abstract class DragonCompanion extends MultipartBoss {
     @Override protected float getSoundVolume() { return 5; }
     protected final void obstructed(boolean blocked) { entityData.set(OBSTRUCTED, blocked); }
     protected boolean sitting() { return false; }
-    protected boolean hasCrystalLink() { return true; }
+    protected boolean crystalInRange(double distanceSquared) { return DragonFlight.inCrystalRange(distanceSquared); }
+    protected void updateCrystalRecovery(boolean linked) {
+        if (linked && tickCount % 10 == 0 && getHealth() < getMaxHealth()) heal(1);
+    }
     protected final void unlinkCrystal() { entityData.set(BEAM_OWNER, -1); }
     protected boolean usesNativeBody() { return false; }
     public final int beamOwnerId() { return entityData.get(BEAM_OWNER); }
 
     private void updateCrystal() {
         Player owner = getOwner();
-        boolean linked = hasCrystalLink() && owner != null && owner.level() == level() && owner.isAlive() && !owner.isSpectator()
-                && isOwner(owner) && DragonFlight.inCrystalRange(distanceToSqr(owner));
-        if (linked && tickCount % 10 == 0 && getHealth() < getMaxHealth()) heal(1);
+        boolean linked = owner != null && owner.level() == level() && owner.isAlive() && !owner.isSpectator()
+                && isOwner(owner) && crystalInRange(distanceToSqr(owner));
+        updateCrystalRecovery(linked);
         // Vanilla keeps its beam at full health. Range and owner eligibility alone govern visibility.
         entityData.set(BEAM_OWNER, linked ? owner.getId() : -1);
     }

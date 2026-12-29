@@ -1,6 +1,6 @@
 # 0.8.5-indev.6 末影龙与混沌守卫
 
-> 本页记录 0.8.5-indev.6。0.8.5-indev.7 保留获取方式与护盾配置，更新了飞行、攻击和召回行为，并开启受保护规则约束的冲撞破坏。请先看[新版说明](GUARDIAN_FLIGHT.md)。
+> 历史说明。[0.8.5-indev.9](GUARDIAN_REWORK.md) 已更换友军守卫模型，移除强化凋灵。混沌水晶破碎后 60 秒自动重生，50 格内累计 120 秒回满生命和护盾，召回不会提前修复水晶。旧延迟和充能时间配置不再生效。
 
 [下载 JAR](../dist/Engender_Mod-0.8.5-indev.6.jar) · [SHA-256](../dist/Engender_Mod-0.8.5-indev.6.jar.sha256) · [混沌守卫专项设计](CHAOS_GUARDIAN_INTEGRATION.md) · [依赖下载与旧版骑乘说明](RIDING_AND_DRACONIC.md)
 

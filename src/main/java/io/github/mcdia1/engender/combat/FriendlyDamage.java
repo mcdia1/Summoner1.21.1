@@ -4,7 +4,6 @@ import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.tier1.EntityCow;
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
-import io.github.mcdia1.engender.entity.tier6.GuardianWither;
 import io.github.mcdia1.engender.registry.EngenderGameRules;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
@@ -65,7 +64,7 @@ public final class FriendlyDamage {
             // EngenderEventHandler:322 deliberately targets the attacker. The nested source is a player.
             Player owner = attacker.getOwner();
             if (owner != null && attacker != victim && attacker.isAlive()
-                    && !(attacker instanceof EntityChaosGuardian) && !(attacker instanceof GuardianWither)) {
+                    && !(attacker instanceof EntityChaosGuardian)) {
                 EngenderCombat.markRecentlyHit(attacker);
                 attacker.hurt(attacker.damageSources().playerAttack(owner), 1);
             }

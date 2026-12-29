@@ -96,7 +96,15 @@ public final class EntityChaosGuardian extends DragonCompanion {
         return !crystalBroken() && (body == null || crystal != null && !crystal.isRemoved());
     }
 
-    @Override protected boolean hasCrystalLink() { return crystalActive(); }
+    @Override protected boolean crystalInRange(double distanceSquared) {
+        return crystalActive() && GuardianShield.inRange(distanceSquared);
+    }
+
+    @Override protected void updateCrystalRecovery(boolean linked) {
+        // Health and shield advance together only on linked server ticks.
+        float amount = shield.recover(linked, getMaxHealth() - getHealth());
+        if (amount > 0) heal(amount);
+    }
 
     public boolean isCharging() {
         if (!isAlive() || isRemoved() || !phase().charging(phaseTicks(), chargeTicks(), !crystalBroken())) return false;
@@ -131,6 +139,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
     }
 
     void breakCrystal() {
+        shield.breakCrystal(level().getGameTime());
         entityData.set(BROKEN, true);
         removeCrystal();
         unlinkCrystal();
@@ -144,17 +153,17 @@ public final class EntityChaosGuardian extends DragonCompanion {
     @Override public void onRemovedFromLevel() {
         if (!level().isClientSide()) {
             removeCrystal();
-            salvo.clear();
             bar.removeAllPlayers();
         }
         super.onRemovedFromLevel();
     }
 
-    @Override protected BossTheme music(Player listener) { return BossTheme.DRAGON; }
+    @Override protected BossTheme music(Player listener) { return BossTheme.CHAOS_GUARDIAN; }
     @Override protected SoundEvent getDeathSound() { return SoundEvents.ENDER_DRAGON_DEATH; }
     @Override protected int corpseDuration() { return 200; }
     @Override protected float partDamage(int slot, DamageSource source, float amount) { return amount; }
     @Override protected void afterPartHit(DamageSource source, float lost) {
+        if (lost > 0) shield.restartRecovery();
         if (lock == null && lost > 0 && source.getEntity() instanceof LivingEntity attacker && validTarget(attacker)) setTarget(attacker);
     }
 
@@ -176,7 +185,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
         }
         if (!level().isClientSide() && !initialized) {
             int max = capacity();
-            shield.restore(max, max, 0);
+            shield.restore(max, max);
             initialized = true;
             syncShield();
         }
@@ -190,7 +199,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
         if (phase() == GuardianPhase.START) {
             cooldown = Math.max(0, cooldown - (int) Math.ceil(5 * cooldown * amount / Math.max(1, shield.power() > 0 ? shield.capacity() : getMaxHealth())));
         } else if (lock != null) damageTaken += amount;
-        float remainder = shield.absorb(amount, EngenderConfig.CHAOS_RECOVERY_DELAY.get());
+        float remainder = shield.absorb(amount);
         syncShield();
         if (remainder < amount) playSound(SoundEvents.SHIELD_BLOCK, 1, .65F);
         return remainder;
@@ -198,8 +207,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
 
     private void updateShield() {
         int maximum = capacity();
-        if (shield.capacity() != maximum) shield.restore(maximum, shield.power(), shield.delay());
-        shield.tick(crystalActive() && beamOwnerId() >= 0, EngenderConfig.CHAOS_RECHARGE.get());
+        if (shield.capacity() != maximum) shield.restore(maximum, shield.power());
         syncShield();
     }
 
@@ -223,7 +231,6 @@ public final class EntityChaosGuardian extends DragonCompanion {
         pending = null;
         focus(null);
         cooldown = delay;
-        salvo.clear();
         enter(GuardianPhase.START, 0);
         flight.reset();
     }
@@ -242,9 +249,8 @@ public final class EntityChaosGuardian extends DragonCompanion {
         if (!fits(world, point) || !world.mayInteract(player, BlockPos.containing(point))) return false;
         standGuard(player, null);
         teleportTo(point.x, point.y, point.z);
-        entityData.set(BROKEN, false);
         followCrystal(world);
-        hold = 200; // Keep the 20-block healing link accessible on explicit recall.
+        hold = 200; // Recalling never bypasses the crystal's respawn deadline.
         return true;
     }
 
@@ -267,8 +273,10 @@ public final class EntityChaosGuardian extends DragonCompanion {
         BlockPos next = lastGuard != null ? lastGuard : owner.blockPosition();
         if (origin == null || origin.distSqr(next) > 70 * 70) flight.reset();
         origin = next.immutable();
+        boolean recovering = lastGuard == null && getTarget() == null && crystalActive()
+                && (getHealth() < getMaxHealth() || shield.power() < shield.capacity());
         flight.rebuild(origin, (x, z) -> world.hasChunkAt(new BlockPos(x, origin.getY(), z))
-                ? world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : origin.getY(), ceiling());
+                ? world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : origin.getY(), ceiling(), recovering);
     }
 
     private void steer(Vec3 destination, double speed, boolean aggressive, boolean agile, boolean approach) {
@@ -407,6 +415,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
     @Override public void aiStep() {
         super.aiStep();
         if (level() instanceof ServerLevel world) {
+            if (isAlive() && shield.respawn(world.getGameTime())) entityData.set(BROKEN, false);
             followCrystal(world);
             if (isAlive()) serverFlight(world);
             DraconicCompat.syncBar(bar, this, crystalActive());
@@ -492,28 +501,24 @@ public final class EntityChaosGuardian extends DragonCompanion {
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("ChaosDataVersion", 2);
-        tag.putBoolean("ChaosCrystalBroken", crystalBroken());
-        tag.putFloat("ChaosShield", shield.power());
-        tag.putInt("ChaosShieldDelay", shield.delay());
+        tag.putInt("ChaosDataVersion", 3);
+        shield.save(tag);
         tag.putInt("ChaosCooldown", lock == null ? cooldown : Math.max(30, cooldown));
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        entityData.set(BROKEN, tag.getBoolean("ChaosCrystalBroken"));
+        shield.load(tag, capacity(), level().getGameTime());
+        entityData.set(BROKEN, shield.broken());
         removeCrystal();
         unlinkCrystal();
         if (getAttributeBaseValue(Attributes.FOLLOW_RANGE) == 96) getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(200);
-        int max = capacity();
-        shield.restore(max, tag.contains("ChaosShield") ? tag.getFloat("ChaosShield") : max, tag.getInt("ChaosShieldDelay"));
         initialized = true;
         syncShield();
         cooldown = Math.clamp(tag.getInt("ChaosCooldown"), 0, 72000);
         lock = null;
         focus(null);
         setTarget(null);
-        salvo.clear();
         pending = null;
         origin = null;
         hold = 0;

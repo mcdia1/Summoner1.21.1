@@ -5,6 +5,7 @@ import javax.annotation.Nullable;
 /** The order of active entities resolves ties between themes of equal priority. */
 public enum BossTheme {
     DRAGON(3),
+    CHAOS_GUARDIAN(6),
     WITHER(3),
     GHASTHER(4),
     COMMAND_BLOCK_WITHER(6),

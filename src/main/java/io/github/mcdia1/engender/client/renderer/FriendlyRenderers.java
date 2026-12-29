@@ -35,6 +35,7 @@ public final class FriendlyRenderers {
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         FriendlyLayers.register(event);
+        event.registerLayerDefinition(GuardianMesh.LAYER, GuardianMesh::create);
         StormMeshes.register(event);
     }
 
@@ -55,13 +56,12 @@ public final class FriendlyRenderers {
         event.registerEntityRenderer(FriendlyEntities.COMMAND_WITHER.get(), CommandWitherRenderer::new);
         if (DraconicCompat.loaded()) DraconicGuardianClient.register(event);
         else {
-            event.registerEntityRenderer(FriendlyEntities.CHAOS_GUARDIAN.get(), FriendlyDragonRenderer::new);
+            event.registerEntityRenderer(FriendlyEntities.CHAOS_GUARDIAN.get(), FriendlyDragonRenderer::legacyGuardian);
             // No physical DE crystal can spawn without DE. Legacy saves project it on the dragon's beam.
             event.registerEntityRenderer(EngenderProjectiles.GUARDIAN_CRYSTAL.get(), NoopRenderer::new);
         }
         event.registerEntityRenderer(EngenderProjectiles.CHAOS_BOLT.get(), ChaosBoltRenderer::new);
         event.registerEntityRenderer(FriendlyEntities.DRAGON.get(), FriendlyDragonRenderer::new);
-        event.registerEntityRenderer(FriendlyEntities.GUARDIAN_WITHER.get(), FriendlyWitherModel::escort);
         event.registerEntityRenderer(FriendlyEntities.WITHER.get(), FriendlyWitherModel::renderer);
         event.registerEntityRenderer(EngenderProjectiles.LIGHTNING.get(), NoopRenderer::new);
         event.registerEntityRenderer(EngenderProjectiles.FROST.get(), NoopRenderer::new);

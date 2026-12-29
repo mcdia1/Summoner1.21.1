@@ -41,7 +41,7 @@ class DraconicCompatTest {
                     "entity.tier5.EntityEnderDragon", "entity.tier6.EntityCommandBlockWither", "entity.effect.EffectRay",
                     "entity.base.DragonCompanion", "entity.tier6.EntityChaosGuardian", "entity.projectile.ChaosBolt",
                     "entity.tier6.GuardianBody", "entity.tier6.GuardianShieldCrystal", "entity.tier6.GuardianLaser",
-                    "client.renderer.FriendlyRenderers", "combat.FriendlyDamage", "entity.tier6.GuardianWither", "entity.tier6.GuardianFlight", "entity.tier6.GuardianSalvo",
+                    "client.renderer.FriendlyRenderers", "combat.FriendlyDamage", "entity.tier6.GuardianShield", "entity.tier6.GuardianFlight", "entity.tier6.GuardianSalvo",
                     "item.SummonItem", "block.FusionRecipes", "client.renderer.FriendlyDragonRenderer", "client.renderer.ChaosBoltRenderer"}) {
                 Class<?> type = Class.forName(root + name, false, isolated);
                 type.getDeclaredMethods();

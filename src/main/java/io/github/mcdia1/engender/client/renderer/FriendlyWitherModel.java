@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.mcdia1.engender.entity.base.FriendlyFlyer;
 import io.github.mcdia1.engender.entity.tier5.EntityWither;
 import io.github.mcdia1.engender.entity.tier6.EntityCommandBlockWither;
-import io.github.mcdia1.engender.entity.tier6.GuardianWither;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
@@ -71,11 +70,6 @@ final class FriendlyWitherModel<T extends FriendlyFlyer> extends HierarchicalMod
             if (mob.hurtTime > 0) head.zRot = Mth.sin((mob.hurtTime - partial) * .35F) * (i == 2 ? -.16F : .16F);
             if (mob.deathTime > 0) head.xRot += Math.min(1, (mob.deathTime + partial) / 20F);
         }
-    }
-
-    static MobRenderer<GuardianWither, FriendlyWitherModel<GuardianWither>> escort(EntityRendererProvider.Context context) {
-        return new FriendlyRenderer<GuardianWither, FriendlyWitherModel<GuardianWither>>(context, ModelLayers.WITHER,
-                FriendlyWitherModel::new, "wither/wither", 1);
     }
 
     static MobRenderer<EntityWither, FriendlyWitherModel<EntityWither>> renderer(EntityRendererProvider.Context context) {

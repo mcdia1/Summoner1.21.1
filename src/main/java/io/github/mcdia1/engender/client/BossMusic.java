@@ -105,6 +105,7 @@ public final class BossMusic {
 
     private static SoundEvent sound(BossTheme theme) {
         return switch (theme) {
+            case CHAOS_GUARDIAN -> EngenderSounds.CHAOSGUARDIANTHEME.value();
             case DRAGON -> SoundEvents.MUSIC_DRAGON.value();
             case WITHER -> EngenderSounds.WITHERTHEME.value();
             case GHASTHER -> EngenderSounds.GHASTHERTHEME.value();

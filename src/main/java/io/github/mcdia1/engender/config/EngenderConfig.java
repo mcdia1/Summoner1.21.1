@@ -8,7 +8,7 @@ public final class EngenderConfig {
     public static final ModConfigSpec.BooleanValue MANA, NATURAL, HIT_SOUNDS, DRAGON_EGG, CHUNKS, HEROES;
     public static final ModConfigSpec.DoubleValue MANA_RANGE, LEVEL_FACTOR;
     public static final ModConfigSpec.IntValue MAX_LEVEL, FUSION_POWER_COST;
-    public static final ModConfigSpec.IntValue CHAOS_SHIELD, CHAOS_RECOVERY_DELAY, CHAOS_RECHARGE;
+    public static final ModConfigSpec.IntValue CHAOS_SHIELD;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -28,8 +28,6 @@ public final class EngenderConfig {
                 .defineInRange("draconic.fusionPowerCost", 256, 0, 1000000);
         CHAOS_SHIELD = builder.comment("Friendly shield capacity. -1 follows DE, 0 disables the shield.")
                 .defineInRange("draconic.guardianShield", -1, -1, 10000000);
-        CHAOS_RECOVERY_DELAY = builder.defineInRange("draconic.guardianShieldDelayTicks", 100, 0, 72000);
-        CHAOS_RECHARGE = builder.defineInRange("draconic.guardianShieldRechargeTicks", 200, 1, 72000);
         SPEC = builder.build();
     }
 

@@ -3,7 +3,6 @@ package io.github.mcdia1.engender.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.base.DragonCompanion;
 import io.github.mcdia1.engender.entity.base.MultipartBoss;
 import io.github.mcdia1.engender.entity.cameos.darkness.EntityDarkness;
@@ -35,20 +34,25 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
     private static final String[] BODY = {"body", "left_front_leg", "right_front_leg", "left_hind_leg", "right_hind_leg"};
     private static final int[][] CHAINS = {{1, 0}, {3, 4, 5}};
     private static final ResourceLocation RAY = ResourceLocation.withDefaultNamespace("textures/entity/beacon_beam.png");
-    private static final ResourceLocation GUARDIAN = deTexture("chaos_guardian");
     private static final ResourceLocation CRYSTAL = ResourceLocation.withDefaultNamespace("textures/entity/end_crystal/end_crystal.png");
-    private static final ResourceLocation CHAOS_CRYSTAL = deTexture("guardian_crystal");
-    private static final ResourceLocation CHAOS_BEAM = deTexture("guardian_crystal_beam");
     private final ModelPart root, laser, crystal;
     private final ModelPart[] bones;
     private final BookModel book;
     private final EntityRendererProvider.Context context;
 
+    static FriendlyDragonRenderer<EntityChaosGuardian> legacyGuardian(EntityRendererProvider.Context context) {
+        return new FriendlyDragonRenderer<>(context, GuardianMesh.LAYER);
+    }
+
     FriendlyDragonRenderer(EntityRendererProvider.Context context) {
+        this(context, ModelLayers.ENDER_DRAGON);
+    }
+
+    private FriendlyDragonRenderer(EntityRendererProvider.Context context, net.minecraft.client.model.geom.ModelLayerLocation layer) {
         super(context);
         this.context = context;
         book = new BookModel(context.bakeLayer(ModelLayers.BOOK));
-        root = context.bakeLayer(ModelLayers.ENDER_DRAGON);
+        root = context.bakeLayer(layer);
         crystal = context.bakeLayer(ModelLayers.END_CRYSTAL);
         bones = root.getAllParts().toArray(ModelPart[]::new);
         laser = context.bakeLayer(FriendlyLayers.BEAM).getChild("beam");
@@ -58,12 +62,8 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
         return ResourceLocation.withDefaultNamespace("textures/entity/enderdragon/" + name + ".png");
     }
 
-    private static ResourceLocation deTexture(String name) {
-        return ResourceLocation.fromNamespaceAndPath(DraconicCompat.ID, "textures/entity/" + name + ".png");
-    }
-
     @Override public ResourceLocation getTextureLocation(T dragon) {
-        return dragon instanceof EntityChaosGuardian && DraconicCompat.loaded() ? GUARDIAN : SKIN;
+        return dragon instanceof EntityChaosGuardian ? GuardianCrystalSkin.TEXTURE : SKIN;
     }
 
     @Override public void render(T dragon, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
@@ -76,7 +76,7 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
                 chargeEffect(guardian, partial, pose, buffers);
         }
         ResourceLocation texture = getTextureLocation(dragon);
-        int tint = dragon instanceof EntityChaosGuardian && !DraconicCompat.loaded() ? 0xffc78eff : -1;
+        int tint = dragon instanceof EntityChaosGuardian ? 0xffff9bb6 : -1;
         int overlay = OverlayTexture.pack(0, OverlayTexture.v(dragon.hurtTime > 0));
         float scale = Math.max(.01F, dragon.getFittness() * (dragon instanceof EntityDarkness ? 2.5F : 1));
         Vec3 body = dragon.getParts()[2].center(partial);
@@ -89,7 +89,7 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
             pose.scale(-scale, -scale, scale);
             if (dragon.deathTime > 0) {
                 int alpha = Mth.clamp((int) ((dragon.deathTime + partial) * 255 / 200), 0, 255);
-                draw(dragon, partial, heading, scale, body, pose, buffers.getBuffer(RenderType.dragonExplosionAlpha(DECAY)),
+                draw(dragon, partial, heading, scale, body, pose, buffers.getBuffer(RenderType.dragonExplosionAlpha(dragon instanceof EntityChaosGuardian ? texture : DECAY)),
                         light, overlay, alpha << 24 | 0xFFFFFF);
                 draw(dragon, partial, heading, scale, body, pose, buffers.getBuffer(RenderType.entityDecal(texture)), light, overlay, tint);
             } else {
@@ -108,8 +108,10 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
                                 OverlayTexture.NO_OVERLAY, alpha << 24 | 0xFF5060);
                     } finally { pose.popPose(); }
                 }
-                draw(dragon, partial, heading, scale, body, pose, buffers.getBuffer(RenderType.eyes(EYES)),
-                        15728880, OverlayTexture.NO_OVERLAY, -1);
+                if (!(dragon instanceof EntityChaosGuardian)) {
+                    draw(dragon, partial, heading, scale, body, pose, buffers.getBuffer(RenderType.eyes(EYES)),
+                            15728880, OverlayTexture.NO_OVERLAY, -1);
+                }
                 if (dragon instanceof EntityEnderDragon) {
                     if (dragon.getArrowCount() > 0) {
                         pose.pushPose();
@@ -139,6 +141,10 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
         for (ModelPart bone : bones) bone.resetPose();
         float pulse = dragon instanceof DragonCompanion companion
                 ? companion.wingPhase(partial) : (dragon.tickCount + partial) * .3F;
+        if (dragon instanceof EntityChaosGuardian guardian) {
+            GuardianMesh.animate(root, guardian.phase(), guardian.phaseTicks() + partial, guardian.chargeTicks(), pulse);
+            vertices = GuardianMesh.legacySkin(vertices);
+        }
         var parts = dragon.getParts();
         for (String name : BODY) {
             ModelPart piece = root.getChild(name);
@@ -200,7 +206,10 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
     @Override public boolean shouldRender(T dragon, Frustum frustum, double x, double y, double z) {
         if (dragon instanceof EntityDarkness) return StormRenderer.visible(dragon, frustum, x, y, z, 300);
         double reach = dragon instanceof DragonCompanion companion && companion.beamOwnerId() >= 0 ? 25 : 0;
-        if (dragon instanceof EntityChaosGuardian guardian && guardian.phase() == GuardianPhase.LASER_BEAM) reach = 205;
+        if (dragon instanceof EntityChaosGuardian guardian) {
+            if (guardian.phase() == GuardianPhase.LASER_BEAM) reach = 205;
+            else if (guardian.beamOwnerId() >= 0) reach = 55;
+        }
         return StormRenderer.visible(dragon, frustum, x, y, z, Math.max(reach, 12 * dragon.getFittness()));
     }
 
@@ -235,20 +244,23 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
         Vec3 body = dragon.getParts()[2].center(partial).subtract(origin);
         Vec3 beam = source.subtract(body);
         if (beam.lengthSqr() < .01) return;
-        MultiBufferSource material = chaos && DraconicCompat.loaded()
-                ? ignored -> buffers.getBuffer(RenderType.entityCutoutNoCull(CHAOS_BEAM)) : buffers;
+        if (chaos) {
+            GuardianMesh.recoveryBeam(root, body, beam, time, pose, GuardianMesh.legacySkin(
+                    buffers.getBuffer(RenderType.entityCutoutNoCull(GuardianCrystalSkin.TEXTURE))));
+            return;
+        }
         pose.pushPose();
         try {
             // The vanilla beam helper translates the narrow end up two blocks.
             pose.translate(body.x, body.y - 2, body.z);
             EnderDragonRenderer.renderCrystalBeams((float) beam.x, (float) beam.y, (float) beam.z, partial,
-                    dragon.tickCount, pose, material, 0xF000F0);
+                    dragon.tickCount, pose, buffers, 0xF000F0);
         } finally { pose.popPose(); }
     }
 
     private void crystal(Vec3 offset, float age, float scale, boolean chaos, PoseStack pose, MultiBufferSource buffers) {
-        boolean nativeSkin = chaos && DraconicCompat.loaded();
-        var vertices = buffers.getBuffer(RenderType.entityCutoutNoCull(nativeSkin ? CHAOS_CRYSTAL : CRYSTAL));
+        var vertices = buffers.getBuffer(RenderType.entityCutoutNoCull(chaos ? GuardianCrystalSkin.TEXTURE : CRYSTAL));
+        if (chaos) vertices = new GuardianCrystalSkin(vertices);
         pose.pushPose();
         try {
             pose.translate(offset.x, offset.y, offset.z);
@@ -257,7 +269,7 @@ final class FriendlyDragonRenderer<T extends MultipartBoss> extends EntityRender
                 pose.mulPose(Axis.YP.rotationDegrees(age * 3));
                 pose.mulPose(new Quaternionf().setAngleAxis(Mth.PI / 3, .70710677F, 0, .70710677F));
                 crystal.getChild(i == 2 ? "cube" : "glass").render(pose, vertices, 0xF000F0,
-                        OverlayTexture.NO_OVERLAY, chaos && !nativeSkin ? 0xffff5454 : -1);
+                        OverlayTexture.NO_OVERLAY, -1);
                 pose.scale(.875F, .875F, .875F);
             }
         } finally { pose.popPose(); }

@@ -2,25 +2,25 @@ package io.github.mcdia1.engender.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
+import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.projectile.ChaosBolt;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 
 final class ChaosBoltRenderer extends EntityRenderer<ChaosBolt> {
-    private static final ResourceLocation CHAOS = ResourceLocation.fromNamespaceAndPath(
-            DraconicCompat.ID, "textures/entity/guardian_fireball.png");
-    private static final ResourceLocation DRAGON = ResourceLocation.withDefaultNamespace(
-            "textures/entity/enderdragon/dragon_fireball.png");
+    private static final ResourceLocation FIRE = ResourceLocation.fromNamespaceAndPath(
+            EngenderMod.MOD_ID, "entities/draconicevolution/projectile_fire");
 
     ChaosBoltRenderer(EntityRendererProvider.Context context) { super(context); }
 
     @Override public ResourceLocation getTextureLocation(ChaosBolt bolt) {
-        return DraconicCompat.loaded() ? CHAOS : DRAGON;
+        return TextureAtlas.LOCATION_BLOCKS;
     }
 
     @Override public void render(ChaosBolt bolt, float yaw, float partial, PoseStack pose,
@@ -30,7 +30,10 @@ final class ChaosBoltRenderer extends EntityRenderer<ChaosBolt> {
         try {
             pose.translate(0, bolt.getBbHeight() * .5, 0);
             pose.mulPose(entityRenderDispatcher.cameraOrientation());
-            VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(bolt)));
+            // Atlas animation follows the uploaded mcmeta. Wrap local UVs onto just the current frame.
+            var atlas = getTextureLocation(bolt);
+            var sprite = Minecraft.getInstance().getTextureAtlas(atlas).apply(FIRE);
+            VertexConsumer out = sprite.wrap(buffers.getBuffer(RenderType.entityTranslucent(atlas)));
             corner(out, pose.last(), 0, 1);
             corner(out, pose.last(), 1, 1);
             corner(out, pose.last(), 1, 0);

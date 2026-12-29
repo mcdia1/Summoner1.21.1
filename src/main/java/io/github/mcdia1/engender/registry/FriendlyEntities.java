@@ -59,7 +59,6 @@ import io.github.mcdia1.engender.entity.tier5.EntityWither;
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.tier6.EntityCommandBlockWither;
 import io.github.mcdia1.engender.entity.tier6.EntityWitherStorm;
-import io.github.mcdia1.engender.entity.tier6.GuardianWither;
 import io.github.mcdia1.engender.entity.tier6.StormPart;
 import io.github.mcdia1.engender.item.FriendlySpawnEgg;
 import java.util.function.Supplier;
@@ -128,7 +127,6 @@ public final class FriendlyEntities {
     public static DeferredHolder<EntityType<?>, EntityType<EntityWither>> WITHER;
     public static DeferredHolder<EntityType<?>, EntityType<EntityEnderDragon>> DRAGON;
     public static DeferredHolder<EntityType<?>, EntityType<EntityChaosGuardian>> CHAOS_GUARDIAN;
-    public static DeferredHolder<EntityType<?>, EntityType<GuardianWither>> GUARDIAN_WITHER;
     public static DeferredHolder<EntityType<?>, EntityType<EntityGhasther>> GHASTHER;
     public static DeferredHolder<EntityType<?>, EntityType<EntityCommandBlockWither>> COMMAND_WITHER;
 
@@ -174,11 +172,6 @@ public final class FriendlyEntities {
                         .setShouldReceiveVelocityUpdates(true).build(EngenderMod.MOD_ID + ":chaosguardianhelpful"),
                 () -> FriendlySpecies.attributes(1000, .25, 32, 24, 1).add(Attributes.FOLLOW_RANGE, 200)
                         .add(Attributes.ARMOR_TOUGHNESS, 12).build());
-        GUARDIAN_WITHER = EngenderRegistries.<GuardianWither>registerLiving(bus, "guardian_wither",
-                () -> EntityType.Builder.of(GuardianWither::new, MobCategory.CREATURE).noSummon().noSave()
-                        .sized(.9F, 3.3F).eyeHeight(2.739F).clientTrackingRange(12).updateInterval(2)
-                        .build(EngenderMod.MOD_ID + ":guardian_wither"),
-                () -> FriendlySpecies.attributes(300, .25, 16, 12, 1).build());
         DRAGON = animal(bus, "enderdragonhelpful", EntityEnderDragon::new,
                 () -> FriendlySpecies.attributes(200, .25, 10, 27, 1).add(Attributes.FOLLOW_RANGE, 128)
                         .add(Attributes.ATTACK_SPEED, 10).add(Attributes.ARMOR_TOUGHNESS, 15),

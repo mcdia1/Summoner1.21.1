@@ -44,7 +44,7 @@ public final class GuardianShieldCrystal extends Entity {
     @Override public boolean isPickable() { return !isRemoved(); }
     @Override public boolean canUsePortal(boolean allowPassengers) { return false; }
 
-    // noSave: only ChaosCrystalBroken on the persistent parent survives a reload.
+    // noSave: the parent persists the broken state, respawn deadline and recovery progress.
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {}
     @Override protected void readAdditionalSaveData(CompoundTag tag) {}
     @Override protected void addAdditionalSaveData(CompoundTag tag) {}

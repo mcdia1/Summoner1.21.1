@@ -59,4 +59,4 @@ entity/base/DragonCompanion.java	OBSTRUCTED	BOOLEAN	false	冲撞后按方块阻�
 entity/tier6/EntityChaosGuardian.java	SHIELD	FLOAT	0	ChaosShield 按本次容量截断
 entity/tier6/EntityChaosGuardian.java	CAPACITY	FLOAT	0	从服务端配置重算
 entity/tier6/EntityChaosGuardian.java	START	LONG	0	阶段起始游戏刻，重载回待命
-entity/tier6/EntityChaosGuardian.java	BROKEN	BOOLEAN	false	ChaosCrystalBroken，旧档缺键为完整，召回成功后清除
+entity/tier6/EntityChaosGuardian.java	BROKEN	BOOLEAN	false	ChaosCrystalBroken，旧档缺键为完整，按 ChaosCrystalRespawnAt 自动重生

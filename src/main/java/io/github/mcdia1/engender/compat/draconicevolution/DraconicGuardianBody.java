@@ -53,6 +53,21 @@ final class DraconicGuardianBody extends DraconicGuardianEntity implements Guard
         displacement = motion;
     }
 
+    // Keep DE's flap crossing sounds in sync with the companion's visual wingbeat.
+    private float wingRate = .04F;
+
+    private void updateWingbeat() {
+        float rate = switch (host.phase()) {
+            case CHARGE_PLAYER -> .012F;
+            case COVER_FIRE -> .09F;
+            case BOMBARD_PLAYER, ARIAL_BOMBARD -> .064F;
+            case LASER_BEAM, GROUND_EFFECTS -> .033F;
+            default -> (float) Math.clamp(.055 - getDeltaMovement().horizontalDistance() * .016, .025, .055);
+        };
+        wingRate += (rate - wingRate) * .18F;
+        flapTime = oFlapTime + wingRate;
+    }
+
     @Override public void step() {
         if (distanceToSqr(host) > 32 * 32 || target == null) {
             if (distanceToSqr(host) > 32 * 32) ringBufferIndex = -1;
@@ -84,6 +99,7 @@ final class DraconicGuardianBody extends DraconicGuardianEntity implements Guard
         ((DraconicPhaseAccess) getPhaseManager()).engender$setPhase(phase);
         displacement = null;
         super.aiStep();
+        if (level().isClientSide() && host.isAlive()) updateWingbeat();
         if (target != null && displacement != null && !level().isClientSide()) {
             // DE's stock orbit has fixed nodes. Correct lateral drift around our moving centre.
             Vec3 delta = target.subtract(position());

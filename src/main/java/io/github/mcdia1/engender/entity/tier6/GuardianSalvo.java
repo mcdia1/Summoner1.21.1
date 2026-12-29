@@ -1,29 +1,20 @@
 package io.github.mcdia1.engender.entity.tier6;
 
 import io.github.mcdia1.engender.entity.projectile.ChaosBolt;
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** The three charge-up phases share an approach, but have independent timing and release rules. */
 final class GuardianSalvo {
-    private final List<GuardianWither> summons = new ArrayList<>();
-    private int volleys, fired, rounds, laserDuration, stage, duration, spawnCount, nextSpawn;
+    private int volleys, fired, rounds, laserDuration, stage, duration;
     private Vec3 lockedPoint;
-
-    void clear() {
-        for (GuardianWither wither : summons) if (!wither.isRemoved()) wither.discard();
-        summons.clear();
-    }
 
     void begin(EntityChaosGuardian guardian, GuardianPhase phase) {
         var random = guardian.getRandom();
@@ -35,9 +26,8 @@ final class GuardianSalvo {
                 rounds = 0;
             }
             case GROUND_EFFECTS -> {
-                stage = 0;
-                spawnCount = 8 + random.nextInt(6);
-                nextSpawn = 0;
+                stage = 1;
+                duration = 120 + random.nextInt(120);
             }
             default -> throw new IllegalArgumentException("Uncharged guardian phase " + phase);
         }
@@ -105,20 +95,7 @@ final class GuardianSalvo {
 
     private boolean ground(EntityChaosGuardian guardian, ServerLevel world, BlockPos origin, int elapsed) {
         var random = guardian.getRandom();
-        summons.removeIf(Entity::isRemoved);
-        if (stage == 0) {
-            if (spawnCount > 0 && elapsed >= nextSpawn) {
-                GuardianWither helper = GuardianWither.spawn(world, guardian);
-                if (helper != null) {
-                    summons.add(helper);
-                    spawnCount--;
-                }
-                nextSpawn = elapsed + (helper == null ? 20 : 3 + random.nextInt(5));
-            }
-            // A timeout aborts the attack. Never advance through a live escort.
-            if (elapsed >= 3600) return true;
-            if (spawnCount > 0 || summons.stream().anyMatch(Entity::isAlive)) return false;
-        } else if (elapsed < duration) {
+        if (elapsed < duration) {
             if (stage <= 3) {
                 guardian.face(guardian.getYRot() + 1 + 10F * elapsed / duration);
                 float angle = stage == 3 ? random.nextFloat() * 360 : guardian.getYRot();

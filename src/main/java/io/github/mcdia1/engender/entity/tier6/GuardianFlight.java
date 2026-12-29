@@ -16,11 +16,18 @@ final class GuardianFlight {
     private Vec3 destination;
 
     void rebuild(BlockPos center, IntBinaryOperator terrain, int ceiling) {
+        rebuild(center, terrain, ceiling, false);
+    }
+
+    void rebuild(BlockPos center, IntBinaryOperator terrain, int ceiling, boolean recovering) {
+        // Normal cruise is outside beam range. Leave room for turn drift and small owner movements.
+        int radius = recovering ? 28 : 70;
+        int altitude = recovering ? 28 : 40;
         for (int i = 0; i < NODES; ++i) {
             double angle = 2 * Math.PI * i / NODES;
-            int x = center.getX() + Mth.floor(70 * Math.cos(angle));
-            int z = center.getZ() + Mth.floor(70 * Math.sin(angle));
-            int y = Math.max(center.getY() + 40, terrain.applyAsInt(x, z));
+            int x = center.getX() + Mth.floor(radius * Math.cos(angle));
+            int z = center.getZ() + Mth.floor(radius * Math.sin(angle));
+            int y = Math.max(center.getY() + altitude, terrain.applyAsInt(x, z));
             ring[i] = new Vec3(x, Math.min(ceiling, y), z);
         }
         // Keep the current leg when the owner walks. Only a new leg chooses a new direction.

@@ -1,52 +1,110 @@
 package io.github.mcdia1.engender.entity.tier6;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GuardianShieldTest {
     @Test void onlyOverflowReachesHealth() {
         GuardianShield shield = new GuardianShield();
-        shield.restore(100, 75, 0);
-        assertEquals(0, shield.absorb(20, 100));
+        shield.restore(100, 75);
+        assertEquals(0, shield.absorb(20));
         assertEquals(55, shield.power());
-        assertEquals(5, shield.absorb(60, 100));
+        assertEquals(5, shield.absorb(60));
         assertEquals(0, shield.power());
-        assertEquals(8, shield.absorb(8, 100));
-        shield.restore(100, 20, 0);
-        assertEquals(0, shield.absorb(20, 100));
+        assertEquals(8, shield.absorb(8));
+        shield.restore(100, 20);
+        assertEquals(0, shield.absorb(20));
         assertEquals(0, shield.power());
     }
 
-    @Test void damageRestartsDelayAndOfflineTimeCannotGrantPower() {
+    @Test void breakPreservesBalanceAndRestoresEligibilityAfterSixtySeconds() {
         GuardianShield shield = new GuardianShield();
-        shield.restore(16000, 80, 0);
-        shield.absorb(80, 2);
-        assertFalse(shield.tick(true, 200));
-        shield.absorb(1, 2);
-        assertEquals(2, shield.delay());
-        GuardianShield loaded = new GuardianShield();
-        loaded.restore(16000, shield.power(), shield.delay());
-        assertFalse(loaded.tick(true, 200));
-        assertFalse(loaded.tick(true, 200));
-        assertFalse(loaded.tick(false, 200));
-        assertEquals(0, loaded.power());
-        assertTrue(loaded.tick(true, 200));
-        assertEquals(80, loaded.power());
-        for (int i = 1; i < 200; ++i) assertTrue(loaded.tick(true, 200));
-        assertEquals(16000, loaded.power());
-        assertFalse(loaded.tick(true, 200));
+        shield.restore(16000, 8000);
+        shield.breakCrystal(400);
+        for (int t = 400; t < 1600; t++) {
+            assertFalse(shield.respawn(t));
+            assertTrue(shield.broken());
+            assertEquals(0, shield.recover(true, 500));
+        }
+        assertEquals(8000, shield.power());
+        assertTrue(shield.respawn(1600));
+        assertFalse(shield.broken());
+        assertFalse(shield.respawn(1601));
+        assertTrue(shield.recover(true, 500) > 0);
+        assertTrue(shield.power() < 16000);
+    }
+
+    @Test void damageRestartsRecoveryAndUnlinkedTimeGrantsNoPower() {
+        GuardianShield shield = new GuardianShield();
+        shield.restore(16000, 0);
+        for (int t = 0; t < 2399; t++) shield.recover(true, 0);
+        shield.absorb(16000);
+        assertEquals(0, shield.recover(false, 500));
+        assertEquals(0, shield.power());
+        assertEquals(500F / 2400, shield.recover(true, 500));
+        assertEquals(16000F / 2400, shield.power());
+    }
+
+    @Test void healthAndShieldFillAfterExactly120LinkedSecondsAcrossReload() {
+        GuardianShield shield = new GuardianShield();
+        shield.restore(16000, 6000);
+        float health = 730;
+        for (int t = 0; t < 2400; t++) {
+            if (t == 1200) {
+                CompoundTag tag = new CompoundTag();
+                shield.save(tag);
+                shield = new GuardianShield();
+                shield.load(tag, 16000, 50000);
+                for (int i = 0; i < 1200; i++) assertEquals(0, shield.recover(false, 1000 - health));
+            }
+            assertTrue(health < 1000);
+            assertTrue(shield.power() < 16000);
+            health += shield.recover(true, 1000 - health);
+        }
+        assertEquals(1000, health);
+        assertEquals(16000, shield.power());
+    }
+
+    @Test void permanentLegacyBreakMigratesOnceAndDeadlineSurvivesUnload() {
+        CompoundTag old = new CompoundTag();
+        old.putBoolean("ChaosCrystalBroken", true);
+        GuardianShield shield = new GuardianShield();
+        shield.load(old, 500, 100);
+        assertTrue(shield.broken());
+        shield.save(old);
+        assertEquals(1300, old.getLong("ChaosCrystalRespawnAt"));
+        shield.load(old, 500, 1299);
+        assertTrue(shield.broken());
+        assertTrue(shield.respawn(1300));
+        shield.load(old, 500, 2000);
+        assertFalse(shield.broken());
+        shield.save(old);
+        assertFalse(old.contains("ChaosCrystalRespawnAt"));
+    }
+
+    @Test void fiftyBlockBoundaryAndRecoveryPatrol() {
+        assertTrue(GuardianShield.inRange(2500));
+        assertFalse(GuardianShield.inRange(2500.01));
+        assertFalse(GuardianShield.inRange(Double.NaN));
+        GuardianFlight flight = new GuardianFlight();
+        for (boolean recovery : new boolean[]{false, true, false}) {
+            flight.rebuild(BlockPos.ZERO, (x,z) -> 0, 310, recovery);
+            for (int i = 0; i < GuardianFlight.NODES; i++)
+                assertEquals(recovery, GuardianShield.inRange(flight.point(i).lengthSqr()));
+        }
     }
 
     @Test void configChangesAndCorruptSavesCannotCreateExtraShield() {
         GuardianShield shield = new GuardianShield();
-        shield.restore(40, 8000, -1);
+        shield.restore(40, 8000);
         assertEquals(40, shield.power());
-        assertEquals(0, shield.delay());
-        shield.restore(100, Float.NaN, Integer.MAX_VALUE);
+        shield.restore(100, Float.NaN);
         assertEquals(0, shield.power());
-        assertEquals(72000, shield.delay());
-        shield.restore(0, 16000, 0);
-        assertEquals(42, shield.absorb(42, 100));
-        assertFalse(shield.tick(true, 200));
+        shield.restore(0, 16000);
+        assertEquals(42, shield.absorb(42));
+        assertEquals(1, shield.recover(true, 2400));
+        assertEquals(0, shield.power());
     }
 }
