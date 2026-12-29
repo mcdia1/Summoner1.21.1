@@ -1,6 +1,7 @@
 package io.github.mcdia1.engender.compat.cataclysm;
 
 import com.mojang.serialization.JsonOps;
+import io.netty.buffer.Unpooled;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -13,6 +14,26 @@ class LeviathanBondTest {
         assertEquals(bond, LeviathanBond.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow());
         json.getAsJsonObject().remove("owner");
         assertTrue(LeviathanBond.CODEC.parse(JsonOps.INSTANCE, json).isError());
+    }
+
+    @Test void observersReceiveTheOwnerAndExactBodyIdForSeating() {
+        var buffer = Unpooled.buffer();
+        try {
+            LeviathanBond.STREAM_CODEC.encode(buffer, bond);
+            assertEquals(bond, LeviathanBond.STREAM_CODEC.decode(buffer));
+            assertFalse(buffer.isReadable());
+        } finally {
+            buffer.release();
+        }
+    }
+
+    @Test void underwaterControlsFollowPitchAndLimitDiagonalSpeed() {
+        assertEquals(1, LeviathanRiding.input(0, 1, 0).z, 1e-5);
+        assertEquals(1, LeviathanRiding.input(0, 1, -90).y, 1e-5);
+        assertEquals(-1, LeviathanRiding.input(0, 1, 90).y, 1e-5);
+        assertEquals(-1, LeviathanRiding.input(0, -1, 0).z, 1e-5);
+        assertEquals(1, LeviathanRiding.input(1, 1, 45).length(), 1e-5);
+        assertEquals(0, LeviathanRiding.input(0, 0, 45).length());
     }
 
     @Test void ownerTeamAndBothPvpChecksAreIndependentVetoes() {

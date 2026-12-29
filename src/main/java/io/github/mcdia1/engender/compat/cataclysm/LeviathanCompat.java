@@ -35,14 +35,17 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class LeviathanCompat {
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("cataclysm", "the_leviathan");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("cataclysm", "the_leviathan");
 
     private static final class Attachments {
         private static final DeferredRegister<AttachmentType<?>> TYPES =
                 DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, EngenderMod.MOD_ID);
         private static final Supplier<AttachmentType<LeviathanBond>> BOND = TYPES.register("leviathan_bond",
                 () -> AttachmentType.<LeviathanBond>builder(() -> { throw new IllegalStateException("Missing bond"); })
-                        .serialize(LeviathanBond.CODEC).build());
+                        .serialize(LeviathanBond.CODEC)
+                        // Observers also need to distinguish the saddle position from a grabbed victim.
+                        .sync((holder, viewer) -> holder instanceof LeviathanHooks, LeviathanBond.STREAM_CODEC)
+                        .build());
         // The native rift also predicts player motion locally. Sync only the permitted players.
         private static final Supplier<AttachmentType<List<UUID>>> PULL = TYPES.register("leviathan_pull",
                 () -> AttachmentType.<List<UUID>>builder(() -> List.of())
@@ -86,6 +89,18 @@ public final class LeviathanCompat {
     @Nullable
     private static LeviathanBond bond(Entity entity) {
         return loaded && entity != null && !entity.level().isClientSide ? entity.getExistingDataOrNull(Attachments.BOND) : null;
+    }
+
+    /** The client copy is used only for seating and interaction prediction. */
+    @Nullable
+    public static UUID ownerId(Entity entity) {
+        if (!loaded || !(entity instanceof LeviathanHooks)) return null;
+        LeviathanBond link = entity.getExistingDataOrNull(Attachments.BOND);
+        return link != null && link.caster().equals(entity.getUUID()) ? link.owner() : null;
+    }
+
+    public static boolean isPilot(Entity boss, Entity passenger) {
+        return passenger instanceof Player && passenger.getUUID().equals(ownerId(boss));
     }
 
     public static boolean bound(Entity entity) {

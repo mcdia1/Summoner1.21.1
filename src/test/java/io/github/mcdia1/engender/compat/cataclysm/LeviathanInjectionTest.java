@@ -32,6 +32,13 @@ class LeviathanInjectionTest {
                     var entry = jar.getJarEntry(type.replace('.', '/') + ".class");
                     assertNotNull(entry, type);
                     ClassNode target = read(jar.getInputStream(entry));
+                    if (name.getAsString().equals("LeviathanBodyMixin")) {
+                        for (var accessor : LeviathanHooks.class.getDeclaredMethods()) {
+                            String desc = org.objectweb.asm.Type.getMethodDescriptor(accessor);
+                            assertTrue(target.methods.stream().anyMatch(m -> m.name.equals(accessor.getName())
+                                    && m.desc.equals(desc) && java.lang.reflect.Modifier.isPublic(m.access)), accessor.getName());
+                        }
+                    }
                     for (var field : mixin.fields) {
                         if (field.visibleAnnotations != null && field.visibleAnnotations.stream().anyMatch(a -> a.desc.endsWith("/Shadow;"))) {
                             assertTrue(target.fields.stream().anyMatch(f -> f.name.equals(field.name) && f.desc.equals(field.desc)), field.name);

@@ -61,13 +61,25 @@ class GuardianPhaseTest {
             int multiplier = bypass ? 3 : 1;
             double points = 16000;
             for (int i = 0; i < 3; i++) {
-                points -= impact(91, false, points, 16000, bypass) * multiplier;
+                points -= fireballImpact(91, points, 16000, bypass) * multiplier;
                 if (i < 2) assertTrue(points > 0);
             }
             assertEquals(0, points, .001);
-            assertEquals(16000, impact(1, true, 16000, 16000, bypass) * multiplier, .001);
-            assertEquals(40, impact(40, true, 0, 16000, bypass));
-            assertEquals(0, impact(0, true, 16000, 16000, bypass));
+            assertEquals(91, fireballImpact(91, 0, 16000, bypass));
+            assertEquals(0, fireballImpact(0, 16000, 16000, bypass));
+        }
+    }
+
+    @Test void voidScalesWithBothBeamStagesAndChaoticArmorOnlyHalvesDamage() {
+        assertEquals(0, voidDamage(beamPower(60) / 40, false));
+        assertEquals(60, voidDamage(beamPower(120) / 40, false));
+        assertEquals(120, voidDamage(beamPower(150) / 40, false));
+        assertEquals(60, voidDamage(beamPower(150) / 40, true));
+        assertEquals(120, voidDamage(2, false));
+        for (int i = 1; i <= 91; i++) {
+            float power = i / 91F;
+            assertTrue(voidDamage(power, true) > 0);
+            assertEquals(voidDamage(power, false) / 2, voidDamage(power, true));
         }
     }
 

@@ -3,6 +3,8 @@
   "values": [
     "ageofminecraft:void",
     "ageofminecraft:erasure",
-    "ageofminecraft:bleed"
+    "ageofminecraft:bleed",
+    "ageofminecraft:guardian_fireball",
+    "ageofminecraft:guardian_void"
   ]
 }

@@ -401,7 +401,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
         steer(target.getBoundingBox().getCenter(), speed, aligned, bite, false);
         if (bite && (distance <= 5 || parts[0].getBoundingBox().inflate(1).intersects(target.getBoundingBox()))) {
             if (canEngage(target)) {
-                target.hurt(DraconicCompat.strike(this, null, false), 150);
+                target.hurt(DraconicCompat.melee(this), 150);
                 playSound(SoundEvents.GENERIC_EAT, 3, 1);
                 world.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY(.5), target.getZ(), 1, 0, 0, 0, 0);
             }

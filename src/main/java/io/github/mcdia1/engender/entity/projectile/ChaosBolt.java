@@ -2,12 +2,15 @@ package io.github.mcdia1.engender.entity.projectile;
 
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
+import io.github.mcdia1.engender.entity.tier6.GuardianDamage;
+import io.github.mcdia1.engender.entity.tier6.GuardianPhase;
 import io.github.mcdia1.engender.registry.EngenderProjectiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,6 +26,7 @@ public final class ChaosBolt extends ThrowableProjectile {
     private Vec3 destination;
     private double closest;
     private int order;
+    private boolean charged;
 
     public ChaosBolt(EntityType<? extends ChaosBolt> type, Level level) {
         super(type, level);
@@ -40,6 +44,8 @@ public final class ChaosBolt extends ThrowableProjectile {
         ChaosBolt bolt = new ChaosBolt(EngenderProjectiles.CHAOS_BOLT.get(), world);
         bolt.setOwner(caster);
         bolt.order = caster.orderId();
+        // A salvo may finish before its last projectile arrives.
+        bolt.charged = caster.phase().needsApproach();
         bolt.destination = point;
         bolt.closest = delta.lengthSqr();
         bolt.setPos(start);
@@ -89,14 +95,19 @@ public final class ChaosBolt extends ThrowableProjectile {
         return fraction <= 0 ? 0 : (int) ((fraction * fraction + fraction) * 45 + 1);
     }
 
+    private float impact(LivingEntity victim, DamageSource source, float amount) {
+        return charged ? GuardianPhase.voidDamage(amount / 91F, DraconicCompat.chaoticArmor(victim))
+                : DraconicCompat.fireballImpact(victim, source, amount);
+    }
+
     private void detonate(ServerLevel world, EntityChaosGuardian caster, Entity direct) {
         LivingEntity directBody = direct == null ? null : ShotTargets.resolve(direct);
-        var source = DraconicCompat.strike(caster, this, false);
-        if (directBody != null && caster.validTarget(directBody)) direct.hurt(source, DraconicCompat.impact(directBody, source, damage(0, 1), false));
-        for (LivingEntity victim : world.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(15), caster::validTarget)) {
-            if (victim == directBody || distanceToSqr(victim) >= 225) continue;
+        var source = GuardianDamage.ranged(caster, this, charged);
+        if (directBody != null && caster.validTarget(directBody)) direct.hurt(source, impact(directBody, source, damage(0, 1)));
+        for (LivingEntity victim : world.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(15))) {
+            if (victim == directBody || distanceToSqr(victim) >= 225 || !caster.validTarget(victim)) continue;
             float amount = damage(distanceTo(victim), Explosion.getSeenPercent(position(), victim));
-            if (amount > 0) victim.hurt(source, DraconicCompat.impact(victim, source, amount, false));
+            if (amount > 0) victim.hurt(source, impact(victim, source, amount));
         }
         world.sendParticles(ParticleTypes.EXPLOSION, getX(), getY(), getZ(), 1, 0, 0, 0, 0);
         world.sendParticles(ParticleTypes.DRAGON_BREATH, getX(), getY(), getZ(), 12, .65, .65, .65, .08);

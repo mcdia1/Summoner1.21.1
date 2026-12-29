@@ -5,64 +5,25 @@
       "modid": "draconicevolution"
     }
   ],
-  "type": "draconicevolution:fusion_crafting",
-  "catalyst": {
-    "item": "draconicevolution:chaotic_core"
-  },
-  "ingredients": [
-    {
-      "consume": true,
-      "ingredient": {
-        "item": "draconicevolution:chaos_shard"
-      }
-    },
-    {
-      "consume": true,
-      "ingredient": {
-        "item": "draconicevolution:chaos_shard"
-      }
-    },
-    {
-      "consume": true,
-      "ingredient": {
-        "item": "draconicevolution:awakened_draconium_ingot"
-      }
-    },
-    {
-      "consume": true,
-      "ingredient": {
-        "item": "draconicevolution:awakened_draconium_ingot"
-      }
-    },
-    {
-      "consume": true,
-      "ingredient": {
-        "item": "draconicevolution:awakened_draconium_ingot"
-      }
-    },
-    {
-      "consume": true,
-      "ingredient": {
-        "item": "draconicevolution:awakened_draconium_ingot"
-      }
-    },
-    {
-      "consume": true,
-      "ingredient": {
-        "item": "draconicevolution:awakened_draconium_ingot"
-      }
-    },
-    {
-      "consume": true,
-      "ingredient": {
-        "item": "ageofminecraft:fusionenderdragon"
-      }
-    }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BSB",
+    "SHS",
+    "BSB"
   ],
-  "result": {
-    "count": 1,
-    "id": "ageofminecraft:fusionchaosguardian"
+  "key": {
+    "H": {
+      "item": "draconicevolution:dragon_heart"
+    },
+    "B": {
+      "item": "draconicevolution:awakened_draconium_block"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    }
   },
-  "techLevel": "chaotic",
-  "totalEnergy": 100000000
+  "result": {
+    "id": "ageofminecraft:fusionchaosguardian",
+    "count": 1
+  }
 }

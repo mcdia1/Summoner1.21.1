@@ -4,9 +4,9 @@ import io.github.mcdia1.engender.compat.LegacyStacks;
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.effect.ManaOrb;
-import io.github.mcdia1.engender.item.FusionItem;
 import io.github.mcdia1.engender.item.ManaCollector;
 import io.github.mcdia1.engender.registry.EngenderBlocks;
+import io.github.mcdia1.engender.registry.EngenderItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -44,6 +44,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     public static final int POWER_INPUT_LIMIT = FusionPower.INPUT_LIMIT;
     private final FusionPower power = new FusionPower();
     private int mana, entropy, progress, duration;
+    private FusionMenu.Status status = FusionMenu.Status.IDLE;
     private ResourceLocation activeInput;
     private Component customName;
     private Tag unreadItems;
@@ -93,7 +94,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
     @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(stacks, slot); }
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (unreadItems != null) return false;
-        return slot == 0 && stack.getItem() instanceof FusionItem || slot == 1 && stack.getItem() instanceof ManaCollector;
+        return slot == 0 && FusionRecipes.find(stack) != null || slot == 1 && stack.getItem() instanceof ManaCollector;
     }
 
     void dropInventory(Level level, BlockPos pos) {
@@ -123,6 +124,7 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
                     case 4 -> entropy;
                     case 5 -> power.stored() & 65535;
                     case 6 -> powerCost() == 0 ? -1 : power.stored() >>> 16;
+                    case 7 -> status.ordinal();
                     default -> throw new IndexOutOfBoundsException(field);
                 };
             }
@@ -197,20 +199,31 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
         readBalances(input.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag());
     }
 
+    static int transferLimit(int stored, int capacity, int available, int rate, int required) {
+        int request = required > stored ? required - stored : available > rate + 1 ? rate : 1;
+        return Math.min(request, Math.min(available, capacity - stored));
+    }
+
     void serverTick() {
         if (dropped || isRemoved() || unreadItems != null) return;
+        ItemStack input = stacks.get(0);
+        ItemStack output = stacks.get(2);
+        FusionRecipes.Match recipe = FusionRecipes.find(input);
         ItemStack source = stacks.get(1);
         if (source.getItem() instanceof ManaCollector collector) {
-            int m = collector.drain(source, false, Math.min(MAX_MANA - mana, collector.balance(source, false) > 201 ? 200 : 1));
-            int e = collector.drain(source, true, Math.min(MAX_ENTROPY - entropy, collector.balance(source, true) > 51 ? 50 : 1));
+            // The guardian's 500k cost would otherwise sit at zero for over two minutes,
+            // even with a full collector. Transfer only what the machine can actually store.
+            boolean guardian = recipe != null && input.is(EngenderItems.get("fusionchaosguardian"));
+            int m = collector.drain(source, false, transferLimit(mana, MAX_MANA, collector.balance(source, false),
+                    200, guardian ? recipe.input().mana : 0));
+            int e = collector.drain(source, true, transferLimit(entropy, MAX_ENTROPY, collector.balance(source, true),
+                    50, guardian ? recipe.input().entropy : 0));
             mana += m;
             entropy += e;
             if (m + e > 0) setChanged();
         }
-        ItemStack input = stacks.get(0);
-        ItemStack output = stacks.get(2);
-        FusionRecipes.Match recipe = FusionRecipes.find(input);
         if (recipe == null) {
+            status = input.isEmpty() ? FusionMenu.Status.IDLE : FusionMenu.Status.UNAVAILABLE;
             decay();
             return;
         }
@@ -221,10 +234,9 @@ public final class FusionBlockEntity extends BlockEntity implements Container, M
             progress = 0;
             setChanged();
         }
-        if (!recipe.fits(output, mana, entropy)) {
-            decay();
-            return;
-        }
+        status = recipe.status(output, mana, entropy);
+        // Keep completed work across a blocked output. Switching recipes still resets progress.
+        if (status != FusionMenu.Status.RUNNING) return;
         // Server-only commit. No second affordability check after deducting the exact cost.
         progress += power.advance(duration - progress, powerCost());
         if (progress >= duration) {

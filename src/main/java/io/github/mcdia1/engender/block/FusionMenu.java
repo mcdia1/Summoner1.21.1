@@ -14,7 +14,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class FusionMenu extends AbstractContainerMenu {
-    static final int FIELD_COUNT = 7;
+    static final int FIELD_COUNT = 8;
+
+    public enum Status { IDLE, UNAVAILABLE, NEED_MANA, NEED_ENTROPY, OUTPUT_BLOCKED, RUNNING }
     private static final int FIRST_PLAYER = 3;
     private static final int HOTBAR = 30;
     private static final int END = 39;
@@ -32,7 +34,7 @@ public final class FusionMenu extends AbstractContainerMenu {
         this.machine = machine;
         this.fields = fields;
         addSlot(new Slot(machine, 0, 79, 17) {
-            @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof FusionItem; }
+            @Override public boolean mayPlace(ItemStack stack) { return FusionRecipes.find(stack) != null; }
         });
         addSlot(new Slot(machine, 1, 27, 4) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof ManaCollector; }
@@ -53,6 +55,9 @@ public final class FusionMenu extends AbstractContainerMenu {
     @Override public boolean stillValid(Player player) { return machine.stillValid(player); }
     public int progress() { return fields.get(0); }
     public int duration() { return fields.get(1); }
+    public Status status() { return Status.values()[fields.get(7)]; }
+    public int progressPixels() { return FusionRecipes.progressPixels(progress(), duration()); }
+
     public int mana() { return (fields.get(2) & 65535) | ((fields.get(3) & 65535) << 16); }
     public int power() { return fields.get(6) < 0 ? -1 : (fields.get(5) & 65535) | (fields.get(6) << 16); }
     public int entropy() { return fields.get(4); }

@@ -54,9 +54,13 @@ public enum GuardianPhase {
         return 20 + (int) ((1D - fired / (double) total) * 80);
     }
 
-    public static float impact(float base, boolean laser, double points, int capacity, boolean bypassArmor) {
+    public static float voidDamage(float fraction, boolean chaoticArmor) {
+        return Math.clamp(fraction, 0F, 1F) * (chaoticArmor ? 60F : 120F);
+    }
+
+    public static float fireballImpact(float base, double points, int capacity, boolean bypassArmor) {
         if (base <= 0 || !(points > 0) || !Double.isFinite(points)) return base;
-        double drain = laser ? points : Math.min(points, capacity * .36 * Math.min(1, base / 91));
+        double drain = Math.min(points, capacity * .36 * Math.min(1, base / 91));
         return Math.max(base, (float) (drain / (bypassArmor ? 3 : 1)));
     }
 

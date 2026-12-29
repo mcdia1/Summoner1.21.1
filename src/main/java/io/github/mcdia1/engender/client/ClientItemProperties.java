@@ -46,9 +46,15 @@ public final class ClientItemProperties {
     private static float carrying(ItemStack stack) {
         CompoundTag tag = CarrierItem.snapshot(stack);
         if (tag == null) return 0;
-        String id = tag.getString("id").toLowerCase(java.util.Locale.ROOT);
         CompoundTag flags = stack.has(EngenderItems.CAPTURED.get()) ? new CompoundTag()
                 : stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        return carrying(tag, flags);
+    }
+
+    static float carrying(CompoundTag tag, CompoundTag flags) {
+        String id = tag.getString("id").toLowerCase(java.util.Locale.ROOT);
+        if (id.equals("ageofminecraft:chaosguardianhelpful")) return .7F;
+        if (id.equals("cataclysm:the_leviathan")) return .8F;
         if (id.equals("ageofminecraft:witherstormbosshelpful") || flags.getBoolean("WitherStorm")) return 1;
         boolean boss = EntityFriendlyCreature.isBossType(id) || flags.getBoolean("IsBoss");
         return tag.getBoolean("Hero") || flags.getBoolean("IsHero") ? (boss ? .6F : .4F) : (boss ? .3F : .1F);

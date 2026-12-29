@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.block;
 
+import io.github.mcdia1.engender.block.FusionMenu.Status;
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.item.FusionItem;
@@ -81,12 +82,29 @@ final class FusionRecipes {
     record Match(FusionItem input, SummonItem output) {
         int duration() { return 20 * output.seconds; }
 
-        boolean fits(ItemStack existing, int mana, int entropy) {
-            if (mana < input.mana || entropy < input.entropy) return false;
-            if (existing.isEmpty()) return true;
-            return ItemStack.isSameItemSameComponents(existing, new ItemStack(output))
-                    && existing.getCount() < existing.getMaxStackSize();
+        Status status(ItemStack existing, int mana, int entropy) {
+            boolean room = existing.isEmpty() || existing.getCount() < existing.getMaxStackSize()
+                    && ItemStack.isSameItemSameComponents(existing, new ItemStack(output));
+            return checkResources(mana, entropy, input.mana, input.entropy, room);
         }
+    }
+
+    // The 20-minute guardian recipe used to leave the bar blank for the first 999 ticks.
+    static int progressPixels(int ticks, int total) {
+        return ticks <= 0 || total <= 0 ? 0 : Math.clamp(1 + ticks * 23 / total, 1, 24);
+    }
+
+    static Status checkResources(int mana, int entropy, int requiredMana, int requiredEntropy, boolean room) {
+        if (!room) return Status.OUTPUT_BLOCKED;
+        if (mana < requiredMana) return Status.NEED_MANA;
+        if (entropy < requiredEntropy) return Status.NEED_ENTROPY;
+        return Status.RUNNING;
+    }
+
+    @Nullable
+    static String resultFor(String input, boolean draconicLoaded) {
+        if (!draconicLoaded && input.equals("fusionchaosguardian")) return null;
+        return RESULTS.get(input);
     }
 
     @Nullable
@@ -94,8 +112,7 @@ final class FusionRecipes {
         if (stack.isEmpty() || !(stack.getItem() instanceof FusionItem material)) return null;
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(material);
         if (!key.getNamespace().equals(EngenderMod.MOD_ID)) return null;
-        if (key.getPath().equals("fusionchaosguardian") && !DraconicCompat.loaded()) return null;
-        String result = RESULTS.get(key.getPath());
+        String result = resultFor(key.getPath(), DraconicCompat.loaded());
         if (result == null || !(EngenderItems.get(result) instanceof SummonItem summon)) return null;
         return new Match(material, summon);
     }

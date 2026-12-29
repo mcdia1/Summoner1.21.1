@@ -13,7 +13,6 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -54,14 +53,16 @@ public final class DraconicCompat {
         return loaded && DraconicIntegration.chaoticWeapon(source);
     }
 
-    public static DamageSource strike(EntityChaosGuardian guardian, Entity projectile, boolean laser) {
-        if (loaded) return DraconicIntegration.strike(guardian, projectile, laser);
-        return projectile == null && !laser ? guardian.damageSources().mobAttack(guardian)
-                : guardian.damageSources().indirectMagic(projectile == null ? guardian : projectile, guardian);
+    public static DamageSource melee(EntityChaosGuardian guardian) {
+        return loaded ? DraconicIntegration.melee(guardian) : guardian.damageSources().mobAttack(guardian);
     }
 
-    public static float impact(LivingEntity victim, DamageSource source, float base, boolean laser) {
-        return loaded ? DraconicIntegration.impact(victim, source, base, laser) : base;
+    public static boolean chaoticArmor(LivingEntity victim) {
+        return loaded && DraconicIntegration.chaoticArmor(victim);
+    }
+
+    public static float fireballImpact(LivingEntity victim, DamageSource source, float base) {
+        return loaded ? DraconicIntegration.fireballImpact(victim, source, base) : base;
     }
 
     public static void beam(EntityChaosGuardian guardian, Vec3 end, float power) {

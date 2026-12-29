@@ -42,8 +42,8 @@ final class GuardianLaser {
         Vec3 point = stop == null ? end : new AABB(stop).clip(start, end).orElse(start);
         DraconicCompat.beam(guardian, point, power / 20);
         if (stop == null && hit && guardian.validTarget(target)) {
-            var source = DraconicCompat.strike(guardian, null, true);
-            target.hurt(source, DraconicCompat.impact(target, source, power, true));
+            var source = GuardianDamage.ranged(guardian, guardian, true);
+            target.hurt(source, GuardianPhase.voidDamage(power / 40F, DraconicCompat.chaoticArmor(target)));
         }
     }
 }

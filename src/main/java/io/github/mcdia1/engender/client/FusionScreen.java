@@ -32,7 +32,7 @@ public final class FusionScreen extends AbstractContainerScreen<FusionMenu> {
     @Override protected void renderBg(GuiGraphics graphics, float partial, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
         graphics.blit(BACKGROUND, x, y, 0, 0, imageWidth, imageHeight);
-        int fill = menu.duration() <= 0 ? 0 : Math.clamp(menu.progress() * 24 / menu.duration(), 0, 24);
+        int fill = menu.progressPixels();
         int mana = Math.clamp(menu.mana() * 80 / FusionBlockEntity.MAX_MANA, 0, 80);
         int entropy = Math.clamp(menu.entropy() * 28 / FusionBlockEntity.MAX_ENTROPY, 0, 28);
         graphics.blit(BACKGROUND, x + 85, y + 34, 177, 0, 4, fill);
@@ -43,14 +43,22 @@ public final class FusionScreen extends AbstractContainerScreen<FusionMenu> {
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, font.plainSubstrByWidth(title.getString(), 122), 48, 1, 0x303030, false);
         graphics.drawString(font, Component.translatable("gui.ageofminecraft.mana"), 7, 27, 0x005770, false);
-        graphics.drawString(font, Integer.toString(menu.mana()), 7, 38, 0x303030, false);
+        FusionMenu.Status status = menu.status();
+        int manaColor = status == FusionMenu.Status.NEED_MANA ? 0xA00000 : 0x303030;
+        int entropyColor = status == FusionMenu.Status.NEED_ENTROPY ? 0xA00000 : 0x303030;
+        graphics.drawString(font, Integer.toString(menu.mana()), 7, 38, manaColor, false);
         graphics.drawString(font, Component.translatable("gui.ageofminecraft.entropy"), 7, 53, 0x8d1212, false);
-        graphics.drawString(font, Integer.toString(menu.entropy()), 7, 64, 0x303030, false);
+        graphics.drawString(font, Integer.toString(menu.entropy()), 7, 64, entropyColor, false);
         if (menu.power() >= 0) {
             graphics.drawString(font, Component.translatable("gui.ageofminecraft.power"), 101, 54, 0x4c2673, false);
             graphics.drawString(font, Integer.toString(menu.power()), 101, 65, 0x303030, false);
         }
-        graphics.drawString(font, menu.progress() + "/" + menu.duration(), 101, 40, 0x653900, false);
+        if (status != FusionMenu.Status.IDLE) {
+            String key = "gui.ageofminecraft.fusion." + status.name().toLowerCase(java.util.Locale.ROOT);
+            graphics.drawString(font, Component.translatable(key), 101, 28,
+                    status == FusionMenu.Status.RUNNING ? 0x146020 : 0xA00000, false);
+            graphics.drawString(font, menu.progress() + "/" + menu.duration(), 101, 40, 0x653900, false);
+        }
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) {

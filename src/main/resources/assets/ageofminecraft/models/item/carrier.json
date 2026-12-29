@@ -32,6 +32,18 @@
     },
     {
       "predicate": {
+        "ageofminecraft:carrying": 0.7
+      },
+      "model": "ageofminecraft:item/carrier_chaosguardian"
+    },
+    {
+      "predicate": {
+        "ageofminecraft:carrying": 0.8
+      },
+      "model": "ageofminecraft:item/carrier_jzahar"
+    },
+    {
+      "predicate": {
         "ageofminecraft:carrying": 1
       },
       "model": "ageofminecraft:item/carrier_wither_storm"

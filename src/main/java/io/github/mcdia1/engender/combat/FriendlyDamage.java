@@ -4,6 +4,7 @@ import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.tier1.EntityCow;
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
+import io.github.mcdia1.engender.entity.tier6.GuardianDamage;
 import io.github.mcdia1.engender.registry.EngenderGameRules;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -69,6 +71,10 @@ public final class FriendlyDamage {
                 attacker.hurt(attacker.damageSources().playerAttack(owner), 1);
             }
         }
+        if (!training && GuardianDamage.isVoid(event.getSource())) {
+            event.addReductionModifier(DamageContainer.Reduction.ABSORPTION, (container, reduction) -> 0F);
+            return;
+        }
         float amount = event.getAmount();
         if (!training && source instanceof LivingEntity living && living.isBaby()) amount *= 2;
         if (victim instanceof EntityFriendlyCreature friendly) {
@@ -95,7 +101,7 @@ public final class FriendlyDamage {
     public static void guardianShield(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof EntityChaosGuardian guardian) || guardian.level().isClientSide()
                 || event.isCanceled() || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                || guardian.trainingWith(event.getSource().getEntity())) return;
+                || GuardianDamage.isVoid(event.getSource()) || guardian.trainingWith(event.getSource().getEntity())) return;
         float remaining = guardian.absorbHit(event.getAmount());
         if (remaining <= 0) event.setCanceled(true);
         else event.setAmount(remaining);
@@ -110,7 +116,7 @@ public final class FriendlyDamage {
             if (event.getSource().getEntity() instanceof EntityFriendlyCreature partner && victim.trainingWith(partner)) {
                 event.setNewDamage(absorbed);
                 victim.train(partner, damage - absorbed);
-            } else if (damage > absorbed) {
+            } else if (damage > absorbed && !GuardianDamage.isVoid(event.getSource())) {
                 event.setNewDamage(absorbed + (damage - absorbed) / victim.getFittness());
                 victim.setEnergy(victim.getEnergy() - 0.1F);
             }

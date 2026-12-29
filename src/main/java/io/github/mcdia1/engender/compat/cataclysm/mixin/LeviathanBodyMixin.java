@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -37,8 +38,26 @@ abstract class LeviathanBodyMixin implements LeviathanHooks {
             boss.setTarget(null);
         }
         for (Entity passenger : boss.getPassengers()) {
-            if (boss.isAlliedTo(passenger)) passenger.stopRiding();
+            if (LeviathanCompat.isPilot(boss, passenger)) {
+                if (!passenger.isAlive() || passenger.isSpectator()) passenger.stopRiding();
+            } else if (boss.isAlliedTo(passenger)) passenger.stopRiding();
         }
+    }
+
+    // Cataclysm normally puts every passenger in the jaws and releases them on
+    // animation tick 169. Only the owner rides on the back, even mid-grab.
+    @Inject(method = "positionRider", at = @At("HEAD"), cancellable = true)
+    private void engender$seat(Entity passenger, Entity.MoveFunction move, CallbackInfo ci) {
+        Entity boss = (Entity) (Object) this;
+        if (!LeviathanCompat.isPilot(boss, passenger) || !boss.hasPassenger(passenger)) return;
+        move.accept(passenger, boss.getX(), boss.getBoundingBox().maxY, boss.getZ());
+        ci.cancel();
+    }
+
+    @Redirect(method = "tick", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/Entity;isShiftKeyDown()Z"))
+    private boolean engender$allowDismount(Entity passenger) {
+        return !LeviathanCompat.isPilot((Entity) (Object) this, passenger) && passenger.isShiftKeyDown();
     }
 
     @ModifyArg(method = {"shootAbyssOrb", "createPortal2"}, require = 3, at = @At(value = "INVOKE",

@@ -1,13 +1,16 @@
 package io.github.mcdia1.engender.item;
 
-import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.compat.LegacyStacks;
 import io.github.mcdia1.engender.compat.LegacyUuid;
+import io.github.mcdia1.engender.compat.cataclysm.LeviathanCompat;
+import io.github.mcdia1.engender.compat.cataclysm.LeviathanHooks;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.tier4.EntityShulker;
 import io.github.mcdia1.engender.entity.tier5.EntityEnderDragon;
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.registry.EngenderItems;
+import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -19,8 +22,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -65,11 +70,19 @@ public final class CarrierItem extends Item {
                 || stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains("Entity");
     }
 
+    @Nullable
+    private static UUID carrierOwner(Mob mob) {
+        if (mob instanceof EntityFriendlyCreature friendly) {
+            return friendly.hasLimitedLife() ? null : friendly.getOwnerUUID();
+        }
+        return LeviathanCompat.ownerId(mob);
+    }
+
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-        if (!(target instanceof EntityFriendlyCreature mob) || mob instanceof EntityChaosGuardian || !mob.isAlive() || player.isSpectator()
-                || !mob.isOwner(player) || mob.isVehicle() || mob.isPassenger() || mob.hasLimitedLife()
-                || mob.isLeashed() || isFoil(stack)) return InteractionResult.FAIL;
+        if (!(target instanceof Mob mob) || !mob.isAlive() || mob.isRemoved() || player.isSpectator()
+                || !player.getUUID().equals(carrierOwner(mob)) || mob.isVehicle() || mob.isPassenger()
+                || mob.isLeashed() || stack.getCount() != 1 || isFoil(stack)) return InteractionResult.FAIL;
         if (player.level().isClientSide()) return InteractionResult.SUCCESS;
         CompoundTag data = new CompoundTag();
         if (!mob.save(data)) return InteractionResult.FAIL;
@@ -78,6 +91,11 @@ public final class CarrierItem extends Item {
         data.remove("GPZ");
         data.remove("GuardDimension");
         stack.set(EngenderItems.CAPTURED.get(), CustomData.of(data));
+        if (mob instanceof LeviathanHooks boss) {
+            // The native grab goal normally removes its tongue. It will no longer tick in storage.
+            Entity tongue = boss.getTongue();
+            if (tongue != null && LeviathanCompat.isCaster(tongue, mob)) tongue.discard();
+        }
         mob.discard();
         return InteractionResult.CONSUME;
     }
@@ -123,25 +141,40 @@ public final class CarrierItem extends Item {
         CompoundTag data = snapshot(stack);
         if (data == null) return false;
         ResourceLocation key = ResourceLocation.tryParse(data.getString("id").toLowerCase(java.util.Locale.ROOT));
-        if (key == null || !key.getNamespace().equals(EngenderMod.MOD_ID)
-                || data.contains("Passengers") || !LegacyUuid.normalizeEntity(data)
+        if (key == null) return false;
+        boolean leviathan = key.equals(LeviathanCompat.ID);
+        if (leviathan) {
+            if (!LeviathanCompat.available() || !stack.has(EngenderItems.CAPTURED.get())) return false;
+        } else if (!key.getNamespace().equals(EngenderMod.MOD_ID)) return false;
+        if (data.contains("Passengers") || !LegacyUuid.normalizeEntity(data)
                 || !LegacyStacks.prepareEquipment(world.registryAccess(), data)) return false;
         for (ServerLevel level : world.getServer().getAllLevels()) {
             if (level.getEntity(data.getUUID("UUID")) != null) return false;
         }
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(key).orElse(null);
-        if (type == null || !(type.create(world) instanceof EntityFriendlyCreature mob) || mob instanceof EntityChaosGuardian) return false;
+        if (type == null || !(type.create(world) instanceof Mob mob)) return false;
+        if (leviathan ? !(mob instanceof LeviathanHooks) : !(mob instanceof EntityFriendlyCreature)) return false;
         try {
             mob.load(data);
         } catch (net.minecraft.ReportedException | IllegalArgumentException invalid) {
             return false;
         }
-        if (!mob.isAlive() || mob.hasLimitedLife() || mob.getOwnerUUID() == null
-                || player != null && !mob.isOwner(player)) return false;
-        Player owner = player != null ? player : world.getPlayerByUUID(mob.getOwnerUUID());
-        if (mob instanceof EntityEnderDragon) position = (owner == null ? position : owner.position()).add(0, 4, 0);
+        UUID ownerId = carrierOwner(mob);
+        if (!mob.isAlive() || ownerId == null || player != null && !ownerId.equals(player.getUUID())) return false;
+        if (mob instanceof EntityChaosGuardian guardian) {
+            // Use the same clearance as a new summon, without reinitializing shield or crystal timers.
+            position = position.add(0, 8, 0);
+            if (!guardian.fits(world, position) || player != null && !world.mayInteract(player, BlockPos.containing(position))) {
+                return false;
+            }
+        } else if (mob instanceof EntityEnderDragon) {
+            Player owner = player != null ? player : world.getPlayerByUUID(ownerId);
+            position = (owner == null ? position : owner.position()).add(0, 4, 0);
+        }
         mob.moveTo(position, mob.getYRot(), mob.getXRot());
         mob.setDeltaMovement(Vec3.ZERO);
+        if (leviathan && (world.isOutsideBuildHeight(mob.blockPosition())
+                || mob.getBoundingBox().maxY > world.getMaxBuildHeight())) return false;
         if (!world.noCollision(mob) || !world.getWorldBorder().isWithinBounds(mob.getBoundingBox())
                 || !world.addFreshEntity(mob)) return false;
         if (player != null && mob instanceof EntityShulker) mob.startRiding(player);
