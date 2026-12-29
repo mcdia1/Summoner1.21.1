@@ -3,6 +3,22 @@
     {
       "type": "minecraft:single",
       "resource": "ageofminecraft:entities/draconicevolution/projectile_fire"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ageofminecraft:entities/draconicevolution/projectile_energy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ageofminecraft:entities/draconicevolution/projectile_chaos"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ageofminecraft:entities/draconicevolution/projectile_ignition"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ageofminecraft:entities/projectiles/projectile_erasure"
     }
   ]
 }

@@ -8,6 +8,8 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,11 +33,14 @@ public final class ChaosBolt extends Projectile {
     public static final int FIREBOMB = 1, TELEPORT = 2, FIRE_CHASER = 3, ENERGY_CHASER = 4,
             CHAOS_CHASER = 5, MINI_CHAOS_CHASER = 6, IGNITION_CHARGE = 7;
 
+    private static final EntityDataAccessor<Byte> SHOT_TYPE =
+            SynchedEntityData.defineId(ChaosBolt.class, EntityDataSerializers.BYTE);
+
     private LivingEntity target;
     private Vec3 destination;
     private double previous = 100;
     private float health = 5, power;
-    private int order, type;
+    private int order;
 
     public ChaosBolt(EntityType<? extends ChaosBolt> type, Level level) {
         super(type, level);
@@ -58,7 +63,7 @@ public final class ChaosBolt extends Projectile {
         ChaosBolt bolt = new ChaosBolt(EngenderProjectiles.CHAOS_BOLT.get(), world);
         bolt.setOwner(caster);
         bolt.order = caster.orderId();
-        bolt.type = type;
+        bolt.entityData.set(SHOT_TYPE, (byte) type);
         bolt.power = power;
         bolt.target = target;
         bolt.destination = destination;
@@ -76,7 +81,12 @@ public final class ChaosBolt extends Projectile {
             caster.playSound(SoundEvents.ENDER_DRAGON_SHOOT, 2, .8F + world.random.nextFloat() * .4F);
     }
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(SHOT_TYPE, (byte) FIREBOMB);
+    }
+
+    public int shotType() { return entityData.get(SHOT_TYPE); }
+
     @Override public boolean canUsePortal(boolean allowPassengers) { return false; }
     @Override public boolean isPickable() { return true; }
     @Override public float getPickRadius() { return 1; }
@@ -98,6 +108,7 @@ public final class ChaosBolt extends Projectile {
             discard();
             return;
         }
+        int type = shotType();
         if (type != IGNITION_CHARGE) {
             if (target == null) {
                 target = nearby(world, caster).stream().filter(e -> distanceToSqr(e) <= 3600)
@@ -196,6 +207,7 @@ public final class ChaosBolt extends Projectile {
     }
 
     private void pulse(ServerLevel world, EntityChaosGuardian caster) {
+        int type = shotType();
         boolean chaos = type == CHAOS_CHASER || type == MINI_CHAOS_CHASER;
         DamageSource source = GuardianDamage.ranged(caster, this, type);
         // This second pulse uses the entire cube, without line-of-sight or spherical clipping.

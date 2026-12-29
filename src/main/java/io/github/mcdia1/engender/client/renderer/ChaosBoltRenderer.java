@@ -14,8 +14,26 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 
 final class ChaosBoltRenderer extends EntityRenderer<ChaosBolt> {
-    private static final ResourceLocation FIRE = ResourceLocation.fromNamespaceAndPath(
-            EngenderMod.MOD_ID, "entities/draconicevolution/projectile_fire");
+    private static final ResourceLocation FIRE = projectile("fire");
+    private static final ResourceLocation ENERGY = projectile("energy");
+    private static final ResourceLocation CHAOS = projectile("chaos");
+    private static final ResourceLocation IGNITION = projectile("ignition");
+    private static final ResourceLocation ERASURE = ResourceLocation.fromNamespaceAndPath(
+            EngenderMod.MOD_ID, "entities/projectiles/projectile_erasure");
+
+    private static ResourceLocation projectile(String name) {
+        return ResourceLocation.fromNamespaceAndPath(EngenderMod.MOD_ID, "entities/draconicevolution/projectile_" + name);
+    }
+
+    static ResourceLocation spriteFor(int type) {
+        return switch (type) {
+            case ChaosBolt.TELEPORT -> ERASURE;
+            case ChaosBolt.ENERGY_CHASER -> ENERGY;
+            case ChaosBolt.CHAOS_CHASER, ChaosBolt.MINI_CHAOS_CHASER -> CHAOS;
+            case ChaosBolt.IGNITION_CHARGE -> IGNITION;
+            default -> FIRE;
+        };
+    }
 
     ChaosBoltRenderer(EntityRendererProvider.Context context) { super(context); }
 
@@ -32,7 +50,7 @@ final class ChaosBoltRenderer extends EntityRenderer<ChaosBolt> {
             pose.mulPose(entityRenderDispatcher.cameraOrientation());
             // Atlas animation follows the uploaded mcmeta. Wrap local UVs onto just the current frame.
             var atlas = getTextureLocation(bolt);
-            var sprite = Minecraft.getInstance().getTextureAtlas(atlas).apply(FIRE);
+            var sprite = Minecraft.getInstance().getTextureAtlas(atlas).apply(spriteFor(bolt.shotType()));
             VertexConsumer out = sprite.wrap(buffers.getBuffer(RenderType.entityTranslucent(atlas)));
             corner(out, pose.last(), 0, 1);
             corner(out, pose.last(), 1, 1);
