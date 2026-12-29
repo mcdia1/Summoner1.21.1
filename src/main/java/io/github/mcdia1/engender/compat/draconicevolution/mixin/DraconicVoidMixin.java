@@ -9,8 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** DE attempts module absorption at both stages. The chaotic chestpiece's
- * reduction was already applied once, without bypassing creative immunity. */
+/** Legacy absolute chaos damage bypasses both stages of DE module absorption. */
 @Pseudo
 @Mixin(targets = "com.brandon3055.draconicevolution.handlers.ModularArmorEventHandler", remap = false)
 abstract class DraconicVoidMixin {

@@ -1,6 +1,5 @@
 package io.github.mcdia1.engender.entity.tier6;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -84,16 +83,20 @@ class GuardianShieldTest {
         assertFalse(old.contains("ChaosCrystalRespawnAt"));
     }
 
-    @Test void fiftyBlockBoundaryAndRecoveryPatrol() {
+    @Test void fiftyBlockBoundary() {
         assertTrue(GuardianShield.inRange(2500));
         assertFalse(GuardianShield.inRange(2500.01));
         assertFalse(GuardianShield.inRange(Double.NaN));
-        GuardianFlight flight = new GuardianFlight();
-        for (boolean recovery : new boolean[]{false, true, false}) {
-            flight.rebuild(BlockPos.ZERO, (x,z) -> 0, 310, recovery);
-            for (int i = 0; i < GuardianFlight.NODES; i++)
-                assertEquals(recovery, GuardianShield.inRange(flight.point(i).lengthSqr()));
-        }
+    }
+
+    @Test void ignitionRestoresLinkWithoutRefillingShield() {
+        GuardianShield shield = new GuardianShield();
+        shield.restore(1000, 123);
+        shield.breakCrystal(5);
+        shield.ignite();
+        assertFalse(shield.broken());
+        assertFalse(shield.respawn(2000));
+        assertEquals(123, shield.power());
     }
 
     @Test void configChangesAndCorruptSavesCannotCreateExtraShield() {

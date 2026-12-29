@@ -46,7 +46,7 @@ public final class EngenderProjectiles {
                         .fireImmune().clientTrackingRange(16).updateInterval(1)
                         .build(EngenderMod.MOD_ID + ":guardian_shield_crystal"));
         CHAOS_BOLT = EngenderRegistries.ENTITIES.register("chaos_bolt", () ->
-                EntityType.Builder.of(ChaosBolt::new, MobCategory.MISC).sized(.6F, .6F).noSave().noSummon()
+                EntityType.Builder.of(ChaosBolt::new, MobCategory.MISC).sized(1F, 1F).noSave().noSummon()
                         .clientTrackingRange(8).updateInterval(1).build(EngenderMod.MOD_ID + ":chaos_bolt"));
         DARK_BALL = shot("darkball", EntityDarkProjectile::new, 2, 128);
         LIGHTNING = shot("portallightning", EffectRay::new, .25F, 16);

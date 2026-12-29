@@ -34,10 +34,12 @@ public final class GuardianShieldCrystal extends Entity {
 
     @Override public boolean hurt(DamageSource source, float amount) {
         if (!(level() instanceof ServerLevel world) || !(amount > 0) || guardian == null
-                || !guardian.ownsCrystal(this) || !DraconicCompat.chaoticWeapon(source)) return false;
+                || !guardian.ownsCrystal(this)) return false;
+        boolean destroyed = DraconicCompat.chaoticWeapon(source);
+        guardian.onCrystalTargeted(source.getEntity(), destroyed);
+        if (!destroyed) return false;
         playSound(SoundEvents.GLASS_BREAK, 2, .6F);
         world.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY(.5), getZ(), 48, .5, .5, .5, .1);
-        guardian.breakCrystal();
         return true;
     }
 

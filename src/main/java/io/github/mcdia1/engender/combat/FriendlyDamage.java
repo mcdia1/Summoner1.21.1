@@ -20,7 +20,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
-import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
@@ -37,18 +36,6 @@ public final class FriendlyDamage {
         if (amount > 0 && !level.getGameRules().getBoolean(EngenderGameRules.DISABLE_EXP_ITEM_DROPS.key())) {
             ExperienceOrb.award(level, position, amount);
         }
-    }
-
-    // Evaluate live phase state before armour or shield events. No persistent ability flag to undo.
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void guardianCharge(EntityInvulnerabilityCheckEvent event) {
-        Entity victim = event.getEntity();
-        if (event.isInvulnerable() || !(victim.level() instanceof ServerLevel world)
-                || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-        if (victim instanceof EntityChaosGuardian guardian && guardian.isCharging()) event.setInvulnerable(true);
-        if (victim instanceof Player player && !world.getEntitiesOfClass(EntityChaosGuardian.class,
-                player.getBoundingBox().inflate(96), g -> g.isOwner(player) && g.isCharging()).isEmpty())
-            event.setInvulnerable(true);
     }
 
     @SubscribeEvent
@@ -102,7 +89,7 @@ public final class FriendlyDamage {
         if (!(event.getEntity() instanceof EntityChaosGuardian guardian) || guardian.level().isClientSide()
                 || event.isCanceled() || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 || GuardianDamage.isVoid(event.getSource()) || guardian.trainingWith(event.getSource().getEntity())) return;
-        float remaining = guardian.absorbHit(event.getAmount());
+        float remaining = guardian.absorbHit(event.getSource(), event.getAmount());
         if (remaining <= 0) event.setCanceled(true);
         else event.setAmount(remaining);
     }

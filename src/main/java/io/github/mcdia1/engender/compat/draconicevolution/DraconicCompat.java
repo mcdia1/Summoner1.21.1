@@ -4,11 +4,9 @@ import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
 import io.github.mcdia1.engender.entity.tier3.EntitySkeleton;
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.tier6.GuardianBody;
-import io.github.mcdia1.engender.entity.tier6.GuardianPhase;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -16,7 +14,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 
@@ -53,20 +51,12 @@ public final class DraconicCompat {
         return loaded && DraconicIntegration.chaoticWeapon(source);
     }
 
+    public static boolean drainArmor(ItemStack stack, int amount) {
+        return loaded && DraconicIntegration.drainArmor(stack, amount);
+    }
+
     public static DamageSource melee(EntityChaosGuardian guardian) {
         return loaded ? DraconicIntegration.melee(guardian) : guardian.damageSources().mobAttack(guardian);
-    }
-
-    public static boolean chaoticArmor(LivingEntity victim) {
-        return loaded && DraconicIntegration.chaoticArmor(victim);
-    }
-
-    public static float fireballImpact(LivingEntity victim, DamageSource source, float base) {
-        return loaded ? DraconicIntegration.fireballImpact(victim, source, base) : base;
-    }
-
-    public static void beam(EntityChaosGuardian guardian, Vec3 end, float power) {
-        if (loaded) DraconicIntegration.beam(guardian, end, power);
     }
 
     public static boolean isDraconicEntity(LivingEntity target) {
@@ -79,10 +69,6 @@ public final class DraconicCompat {
 
     public static float hostileShield(LivingEntity target) {
         return loaded ? DraconicIntegration.hostileShield(target) : 0;
-    }
-
-    public static GuardianPhase normalAttack(RandomSource random) {
-        return loaded ? DraconicIntegration.normalAttack(random) : GuardianPhase.fallback(random.nextInt(480));
     }
 
     public static int guardianShieldCapacity() {

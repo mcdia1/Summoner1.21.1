@@ -1,80 +1,75 @@
 package io.github.mcdia1.engender.entity.tier6;
 
-import net.minecraft.core.BlockPos;
+import static io.github.mcdia1.engender.entity.tier6.LegacyGuardianAttack.Behaviour.*;
+import static org.junit.jupiter.api.Assertions.*;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class GuardianFlightTest {
-    @Test void twentyFourPointsUseOwnerGroundAndWorldCeiling() {
-        var flight = new GuardianFlight();
-        flight.rebuild(new BlockPos(10, 64, -7), (x, z) -> x == 80 ? 133 : 5, 315);
-        assertEquals(new Vec3(80, 133, -7), flight.point(0));
-        for (int i = 0; i < 24; ++i) {
-            Vec3 point = flight.point(i);
-            assertEquals(i, flight.nearest(point));
-            assertEquals(70, point.subtract(10, 0, -7).horizontalDistance(), 1.5);
-            if (i > 0) assertEquals(104, point.y);
-        }
-        flight.rebuild(new BlockPos(-58, 280, 71), (x, z) -> 310, 315);
-        assertEquals(new Vec3(12, 315, 71), flight.point(0));
+    private static final Vec3 HOME = new Vec3(0, 70, 0);
+    private final GuardianFlight flight = new GuardianFlight();
+    private final RandomSource random = RandomSource.create(124);
+
+    @Test void chargeScalesDisplacementButNotAccumulatedVelocity() {
+        Vec3 target = HOME.add(0, 0, 48);
+        var first = flight.fly(random, HOME, HOME, 0, CHARGING, target, false, -64, 310);
+        assertEquals(.12, first.motion().z, .00001);
+        assertEquals(0, first.motion().x, .00001);
+        assertEquals(0, first.yaw(), .00001);
+        var second = flight.fly(random, HOME, HOME, 0, CHARGING, target, false, -64, 310);
+        assertEquals(.234, second.motion().z, .00001);
+        flight.reset();
+        assertEquals(first, flight.fly(random, HOME, HOME, 0, CHARGING, target, false, -64, 310));
     }
 
-    @Test void updatingTheCenterKeepsTheCurrentLeg() {
-        var flight = new GuardianFlight();
-        var random = RandomSource.create(2);
-        flight.rebuild(BlockPos.ZERO, (x, z) -> 0, 315);
-        Vec3 point = flight.point(0);
-        Vec3 destination = flight.patrol(point, random, false);
-        flight.rebuild(new BlockPos(7, 1, 8), (x, z) -> 0, 315);
-        assertEquals(destination.add(7, 1, 8), flight.patrol(point, random, false));
+    @Test void circleUsesIntegerOffsetsAndReverses() {
+        flight.circle();
+        flight.fly(random, HOME, HOME, 0, CIRCLE_PLAYER, HOME, false, -64, 310);
+        var point = flight.waypoint(HOME);
+        assertEquals(59, point.x);
+        assertEquals(1, point.z);
+        assertEquals(95 - .6 + Math.hypot(59, 1) / 80, point.y, 1e-5);
+        flight.reverse();
+        flight.circle();
+        flight.fly(random, HOME, HOME, 0, CIRCLE_PLAYER, HOME, false, -64, 310);
+        assertEquals(60, flight.waypoint(HOME).x);
+        assertEquals(0, flight.waypoint(HOME).z);
     }
 
-    @Test void patrolStaysOnRingAndReturnsAboveThePlayerForChargedAttacks() {
-        for (int angle = 0; angle < 360; angle += 30) {
-            var flight = new GuardianFlight();
-            flight.rebuild(BlockPos.ZERO, (x, z) -> 0, 315);
-            var random = RandomSource.create(angle);
-            Vec3 pos = new Vec3(0, 8, 0), motion = Vec3.ZERO;
-            float yaw = angle;
-            double deviation = 0;
-            for (int tick = 0; tick < 1400; tick++) {
-                var step = flight.orbit(pos, yaw, motion, random, false);
+    @Test void overheadTargetHasFiniteSteeringAndStopsWithinThreeBlocks() {
+        var initial = flight.fly(random, HOME, HOME, 0, FIREBOMB, null, false, -64, 310);
+        assertEquals(.09, initial.motion().y, 1e-6);
+        assertTrue(Double.isFinite(initial.motion().length()));
+        Vec3 top = GuardianFlight.bombPoint(HOME, 310);
+        assertEquals(Vec3.ZERO, flight.fly(random, HOME, top.add(0, 3, 0), 0, FIREBOMB, null, false, -64, 310).motion());
+        assertEquals(310, GuardianFlight.bombPoint(HOME.add(0, 230, 0), 310).y);
+    }
+
+    @Test void bombardmentCanActuallyReachHoverFromDifferentApproaches() {
+        for (int start = 0; start < 8; start++) {
+            flight.reset();
+            Vec3 position = HOME.add(start * 15, 0, 0);
+            float yaw = start * 45;
+            for (int i = 0; i < 600; i++) {
+                var step = flight.fly(random, HOME, position, yaw, FIREBOMB, null, false, -64, 310);
+                position = position.add(step.motion());
                 yaw = step.yaw();
-                motion = step.motion();
-                pos = pos.add(motion);
-                assertTrue(motion.length() < 2);
-                if (tick >= 500) deviation += Math.abs(pos.horizontalDistance() - 70);
+                if (step.motion().lengthSqr() == 0) break;
             }
-            assertTrue(deviation / 900 < 2, "patrol drift at yaw " + angle);
-            Vec3 top = Vec3.atCenterOf(BlockPos.ZERO.above(48));
-            for (int tick = 0; tick < 260 && pos.distanceToSqr(top) >= 25; tick++) {
-                var step = flight.steer(top.subtract(pos), yaw, motion, .2 + 2 * Math.min(1, pos.distanceTo(top) / 32),
-                        false, true, true);
-                yaw = step.yaw();
-                motion = step.motion();
-                pos = pos.add(motion);
-            }
-            assertTrue(pos.distanceToSqr(top) < 25, "missed approach at yaw " + angle);
+            assertTrue(position.distanceTo(GuardianFlight.bombPoint(HOME, 310)) <= 3, "start=" + start + " end=" + position);
         }
     }
 
-    @Test void stationaryEnemyCanBeReachedFromPatrolHeight() {
-        for (int angle = 0; angle < 360; angle += 30) {
-            var flight = new GuardianFlight();
-            Vec3 pos = new Vec3(70, 40, 0), motion = Vec3.ZERO;
-            float yaw = angle;
-            boolean charging = false;
-            for (int tick = 0; tick < 200 && pos.length() > 5; tick++) {
-                Vec3 delta = pos.scale(-1);
-                charging |= Math.abs(GuardianFlight.headingError(delta, yaw)) < 1;
-                var step = flight.steer(delta, yaw, motion, charging ? 3 : .5, charging, true, false);
-                yaw = step.yaw();
-                motion = step.motion();
-                pos = pos.add(motion);
-            }
-            assertTrue(pos.length() <= 5, "charge missed at yaw " + angle);
-        }
+    @Test void escapeUsesBoundedSearchAndDifferentHitAltitude() {
+        int[] attempts = {0};
+        flight.escape(random, HOME, false, point -> ++attempts[0] == 51);
+        assertEquals(50, attempts[0]);
+        Vec3 offset = flight.waypoint(HOME).subtract(HOME);
+        assertTrue(Math.abs(offset.x) <= 110 && Math.abs(offset.z) <= 110 && offset.y >= 20 && offset.y <= 40);
+        flight.escape(random, HOME, true, point -> ++attempts[0] == 51);
+        assertEquals(51, attempts[0]);
+        offset = flight.waypoint(HOME).subtract(HOME);
+        assertTrue(Math.abs(offset.x) <= 130 && Math.abs(offset.z) <= 130 && offset.y >= -5 && offset.y <= 45);
     }
 }

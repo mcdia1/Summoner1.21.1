@@ -1,33 +1,23 @@
 package io.github.mcdia1.engender.compat.draconicevolution;
 
-import codechicken.lib.vec.Vector3;
 import com.brandon3055.brandonscore.api.TechLevel;
 import com.brandon3055.draconicevolution.DEConfig;
-import com.brandon3055.draconicevolution.api.capability.DECapabilities;
-import com.brandon3055.draconicevolution.api.capability.ModuleHost;
-import com.brandon3055.draconicevolution.api.modules.ModuleTypes;
-import com.brandon3055.draconicevolution.api.modules.entities.ShieldControlEntity;
 import com.brandon3055.draconicevolution.entity.guardian.DraconicGuardianEntity;
 import com.brandon3055.draconicevolution.entity.guardian.control.PhaseType;
-import com.brandon3055.draconicevolution.init.DEContent;
 import com.brandon3055.draconicevolution.init.DEDamage;
 import com.brandon3055.draconicevolution.items.equipment.IModularArmor;
 import com.brandon3055.draconicevolution.items.equipment.IModularItem;
-import com.brandon3055.draconicevolution.network.DraconicNetwork;
 import com.brandon3055.draconicevolution.world.ShieldedServerBossInfo;
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.tier6.GuardianBody;
-import io.github.mcdia1.engender.entity.tier6.GuardianPhase;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -65,41 +55,15 @@ final class DraconicIntegration {
         return (swing || arrow) && DEDamage.getDamageLevel(source) == TechLevel.CHAOTIC;
     }
 
+    static boolean drainArmor(ItemStack stack, int amount) {
+        if (!(stack.getItem() instanceof IModularArmor armor)) return false;
+        // Native OP storage may also expose an FE view. Only discharge it once.
+        armor.extractEnergy(null, stack, amount);
+        return true;
+    }
+
     static DamageSource melee(EntityChaosGuardian guardian) {
         return DEDamage.guardian(guardian.level(), guardian);
-    }
-
-    static boolean chaoticArmor(LivingEntity victim) {
-        // DE 3.1.4 uses one modular chestpiece, including its equipment manager slots.
-        return IModularArmor.getArmor(victim).is(DEContent.CHESTPIECE_CHAOTIC.get());
-    }
-
-    static void beam(EntityChaosGuardian guardian, Vec3 end, float power) {
-        DraconicNetwork.sendGuardianBeam(guardian.level(), new Vector3(guardian.muzzle()), new Vector3(end), power);
-    }
-
-    static float fireballImpact(LivingEntity victim, DamageSource source, float base) {
-        ItemStack armor = IModularArmor.getArmor(victim);
-        if (armor.isEmpty()) return base;
-        try (ModuleHost host = DECapabilities.getHost(armor)) {
-            if (host == null) return base;
-            var shield = host.getEntitiesByType(ModuleTypes.SHIELD_CONTROLLER)
-                    .map(ShieldControlEntity.class::cast).findFirst().orElse(null);
-            if (shield == null || !shield.isShieldEnabled()) return base;
-            // Let DE's own shield handler consume the damage. A glance costs less than a direct hit.
-            return GuardianPhase.fireballImpact(base, shield.getShieldPoints(), shield.getShieldCapacity(),
-                    source.is(DamageTypeTags.BYPASSES_ARMOR));
-        }
-    }
-
-    static GuardianPhase normalAttack(RandomSource random) {
-        // Read the installed normal pool, but never enter a phase that targets players or owns an island.
-        PhaseType<?> type = PhaseType.NORMAL_WEIGHTED.getRandomValue(random).orElse(PhaseType.BOMBARD_PLAYER);
-        if (type == PhaseType.CHARGE_PLAYER) return GuardianPhase.CHARGE_PLAYER;
-        if (type == PhaseType.LASER_BEAM) return GuardianPhase.LASER_BEAM;
-        if (type == PhaseType.GROUND_EFFECTS) return GuardianPhase.GROUND_EFFECTS;
-        if (type == PhaseType.ARIAL_BOMBARD) return GuardianPhase.ARIAL_BOMBARD;
-        return GuardianPhase.BOMBARD_PLAYER;
     }
 
     static int guardianShieldCapacity() { return Math.max(0, DEConfig.guardianShield); }

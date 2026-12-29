@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GuardianDamageTest {
     private static final String VOID = "ageofminecraft:guardian_void";
+    private static final String ENERGY = "ageofminecraft:guardian_energy";
     private static final String FIREBALL = "ageofminecraft:guardian_fireball";
 
     private JsonObject resource(String path) throws IOException {
@@ -26,20 +27,24 @@ class GuardianDamageTest {
         return json.getAsJsonArray("values").contains(new JsonPrimitive(id));
     }
 
-    @Test void onlyFireballsAreExplosiveAndBothDamageTypesPierceArmor() throws IOException {
-        assertTrue(tagged("bypasses_armor", FIREBALL));
+    @Test void fireExplodesEnergyPiercesArmorAndChaosIsAbsolute() throws IOException {
+        assertTrue(tagged("is_explosion", FIREBALL));
+        assertTrue(resource("neoforge/tags/damage_type/is_magic").getAsJsonArray("values")
+                .contains(new JsonPrimitive(FIREBALL)));
+        assertFalse(tagged("is_explosion", ENERGY));
+        assertFalse(tagged("is_explosion", VOID));
+        assertFalse(tagged("bypasses_armor", FIREBALL));
+        assertTrue(tagged("bypasses_armor", ENERGY));
         assertTrue(tagged("bypasses_armor", VOID));
-        for (String tag : new String[]{"is_explosion", "is_projectile"}) {
-            assertTrue(tagged(tag, FIREBALL));
-            assertFalse(tagged(tag, VOID));
-        }
-        for (String tag : new String[]{"bypasses_shield", "bypasses_cooldown", "bypasses_enchantments",
+        for (String tag : new String[]{"bypasses_shield", "bypasses_enchantments",
                 "bypasses_effects", "bypasses_resistance"}) {
             assertTrue(tagged(tag, VOID));
             assertFalse(tagged(tag, FIREBALL));
+            assertFalse(tagged(tag, ENERGY));
         }
-        for (String name : new String[]{"guardian_void", "guardian_fireball"}) {
-            assertEquals("never", resource("ageofminecraft/damage_type/" + name).get("scaling").getAsString());
+        for (String id : new String[]{FIREBALL, ENERGY, VOID}) {
+            assertTrue(tagged("bypasses_cooldown", id));
+            assertEquals("never", resource("ageofminecraft/damage_type/" + id.split(":")[1]).get("scaling").getAsString());
         }
     }
 }

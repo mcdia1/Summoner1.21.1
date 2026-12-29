@@ -1,118 +1,106 @@
 package io.github.mcdia1.engender.entity.tier6;
 
-import java.util.function.IntBinaryOperator;
-import net.minecraft.core.BlockPos;
+import io.github.mcdia1.engender.entity.tier6.LegacyGuardianAttack.Behaviour;
+import java.util.function.Predicate;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
-/** Owner-relative patrol. No island path graph, chunk loading or player lookup here. */
+/** 1.7.10 flight integrator. The parent's travel() moves the scaled step once, including wall slowdown. */
 final class GuardianFlight {
-    static final int NODES = 24;
-    private final Vec3[] ring = new Vec3[NODES];
-    private int node = -1, remaining, direction = 1;
-    private double speed = 1.5;
-    private float turn;
-    private Vec3 destination;
-
-    void rebuild(BlockPos center, IntBinaryOperator terrain, int ceiling) {
-        rebuild(center, terrain, ceiling, false);
-    }
-
-    void rebuild(BlockPos center, IntBinaryOperator terrain, int ceiling, boolean recovering) {
-        // Normal cruise is outside beam range. Leave room for turn drift and small owner movements.
-        int radius = recovering ? 28 : 70;
-        int altitude = recovering ? 28 : 40;
-        for (int i = 0; i < NODES; ++i) {
-            double angle = 2 * Math.PI * i / NODES;
-            int x = center.getX() + Mth.floor(radius * Math.cos(angle));
-            int z = center.getZ() + Mth.floor(radius * Math.sin(angle));
-            int y = Math.max(center.getY() + altitude, terrain.applyAsInt(x, z));
-            ring[i] = new Vec3(x, Math.min(ceiling, y), z);
-        }
-        // Keep the current leg when the owner walks. Only a new leg chooses a new direction.
-        if (node >= 0) destination = ring[node];
-    }
-
-    Vec3 point(int index) { return ring[index]; }
-
-    int nearest(Vec3 position) {
-        int index = 0;
-        for (int i = 1; i < NODES; i++) {
-            if (ring[i].distanceToSqr(position) < ring[index].distanceToSqr(position)) index = i;
-        }
-        return index;
-    }
-
-    void reset() {
-        node = -1;
-        remaining = 0;
-        destination = null;
-        turn = 0;
-        speed = 1.5;
-    }
-
-    Vec3 patrol(Vec3 position, RandomSource random, boolean cover) {
-        if (destination == null || destination.distanceToSqr(position) > 150 * 150) {
-            node = nearest(position);
-            destination = ring[node];
-            remaining = 0;
-        }
-        if (position.distanceToSqr(destination) < 100) {
-            if (remaining == 0) {
-                if (random.nextInt(8) == 0) direction = -direction;
-                remaining = cover ? 12 : 5 + random.nextInt(7);
-            }
-            node = Math.floorMod(node + direction, NODES);
-            remaining--;
-            destination = ring[node];
-        }
-        return destination;
-    }
-
     record Step(float yaw, Vec3 motion) {}
 
-    static float headingError(Vec3 delta, float yaw) {
-        if (delta.horizontalDistanceSqr() < 1e-6) return 0;
-        return Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-delta.x, delta.z)) - yaw);
+    private Vec3 velocity = Vec3.ZERO;
+    private float turn, angle;
+    private int direction = 1;
+    private Behaviour previous;
+    private Vec3 waypoint;
+
+    void reset() {
+        velocity = Vec3.ZERO;
+        waypoint = null;
+        previous = null;
+        turn = angle = 0;
+        direction = 1;
     }
 
-    Step orbit(Vec3 position, float yaw, Vec3 velocity, RandomSource random, boolean cover) {
-        Vec3 delta = patrol(position, random, cover).subtract(position);
-        double wanted = cover ? 3 : 1.5;
-        Step step = steer(delta, yaw, velocity, wanted, false, false, false);
-        // The 24 adjacent nodes are only ~18 blocks apart. Dampen lateral drift so a fast
-        // guardian does not fly loops around a single node while its owner is stationary.
-        Vec3 course = delta.normalize().scale(Math.min(speed, delta.length() * .18));
-        return new Step(step.yaw(), step.motion().lerp(course, .15));
+    void circle() { angle += .02F * direction; }
+    void reverse() { direction = -direction; }
+    Vec3 waypoint(Vec3 home) { return waypoint == null ? home : waypoint; }
+
+    static Vec3 bombPoint(Vec3 home, int ceiling) {
+        return new Vec3(home.x, Math.min(ceiling, home.y + 30), home.z);
     }
 
-    // Input and output are actual displacement per tick. Recover the pre-multiplier velocity
-    // before applying DE's turning inertia, forward thrust and directional drag.
-    Step steer(Vec3 delta, float yaw, Vec3 motion, double wanted, boolean aligned, boolean agile, boolean approach) {
-        Vec3 velocity = motion.scale(1 / speed);
-        speed += Mth.clamp(wanted - speed, -.1, .1);
-        double horizontal = delta.horizontalDistance();
-        double gain = Math.min(40, 1 + velocity.horizontalDistance());
-        float error = Mth.clamp(headingError(delta, yaw), -50F, 50F);
-        if (Math.abs(error) < 5) error *= speed * 5;
-        turn = .8F * turn + (float) (error * (aligned ? 1.4 : .7) / (gain * gain));
-        float next = Mth.wrapDegrees(yaw + turn * .1F);
-        Vec3 heading = Vec3.directionFromRotation(0, yaw).add(0, velocity.y, 0).normalize();
-        double weight = 2 / (delta.lengthSqr() + 1);
-        double aim = Math.max(0, (heading.dot(delta.normalize()) + .5) / 1.5);
-        double drag = .8 + .075 * (velocity.normalize().dot(heading) + 1);
-        double rise = agile ? delta.y : delta.y / Math.max(1, horizontal);
-        double limit = agile ? 3 : .6;
-        Vec3 thrust = Vec3.directionFromRotation(0, next).scale(.06 * (1 + (aim - 1) * weight));
-        Vec3 result = velocity.multiply(drag, .91, drag).add(thrust).add(0, Mth.clamp(rise, -limit, limit) * .01, 0).scale(speed);
-        // The owner can be directly below us or running uphill. Keep vertical capture possible
-        // even when the horizontal distance vanishes and forward thrust would overshoot.
-        if (horizontal < 16 && (approach || Math.abs(delta.y) > 6 || agile)) {
-            Vec3 desired = delta.normalize().scale(Math.min(speed, delta.length() * .2));
-            result = result.lerp(desired, .28);
-            turn *= .7F;
+    void escape(RandomSource random, Vec3 home, boolean hit, Predicate<Vec3> safe) {
+        double width = hit ? 260 : 220;
+        for (int attempt = 0; attempt < 50; attempt++) {
+            waypoint = home.add((random.nextDouble() - .5) * width,
+                    20 + (hit ? (random.nextDouble() - .5) * 50 : random.nextDouble() * 20),
+                    (random.nextDouble() - .5) * width);
+            if (safe.test(waypoint)) break;
         }
-        return new Step(next, result);
+    }
+
+    private Vec3 patrol(RandomSource random, Vec3 home, Vec3 position, Behaviour mode) {
+        Vec3 point;
+        do {
+            point = home.add(0, random.nextFloat() * 50, 0);
+            if (mode != Behaviour.ROAMING) break;
+            point = point.add(random.nextFloat() * 120 - 60, 0, random.nextFloat() * 120 - 60);
+        } while (point.distanceToSqr(position) <= 100);
+        return point;
+    }
+
+    Step fly(RandomSource random, Vec3 home, Vec3 position, float yaw, Behaviour mode, Vec3 target,
+             boolean collided, int floor, int ceiling) {
+        Vec3 old = waypoint(home).subtract(position);
+        double speed = mode.speed;
+        if (mode == Behaviour.FIREBOMB) {
+            waypoint = bombPoint(home, ceiling);
+            old = waypoint.subtract(position);
+            if (old.lengthSqr() <= 9) {
+                previous = mode;
+                velocity = Vec3.ZERO;
+                turn = 0;
+                return new Step(yaw, Vec3.ZERO);
+            }
+        } else if (target != null) {
+            boolean circle = mode == Behaviour.CIRCLE_PLAYER;
+            if (circle) target = target.add((int) (Math.cos(angle) * 60), 0, (int) (Math.sin(angle) * 60));
+            double horizontal = target.subtract(position).horizontalDistance();
+            if (circle) speed = 1 + Math.min(horizontal / 50 * 3, 3);
+            waypoint = target.add(0, Math.min(10, .4F + horizontal / 80 - 1) + (circle ? 25 : 0), 0);
+        } else if (mode != Behaviour.LOW_HEALTH_STRATEGY && (previous != mode || collided
+                || old.lengthSqr() < 100 || old.lengthSqr() > 22500)) {
+            waypoint = patrol(random, home, position, mode);
+        } else {
+            waypoint = waypoint(home).add(random.nextGaussian() * 2, 0, random.nextGaussian() * 2);
+        }
+        waypoint = new Vec3(waypoint.x, Mth.clamp(waypoint.y, floor, ceiling), waypoint.z);
+        Vec3 delta = waypoint.subtract(position);
+        // In the original, yaw/pitch use the previous point while thrust uses the updated point.
+        if (previous != mode) old = delta;
+        previous = mode;
+        return steer(old, delta, yaw, speed);
+    }
+
+    private Step steer(Vec3 old, Vec3 delta, float yaw, double speed) {
+        double rise = Mth.clamp(old.y / Math.max(1e-6, old.horizontalDistance()), -.6, .6);
+        velocity = velocity.add(0, rise * .1, 0);
+        // The 1.7 dragon looked down -Z. This companion uses Minecraft's standard +Z forward.
+        double error = Mth.wrapDegrees(-Math.toDegrees(Math.atan2(old.x, old.z)) - yaw);
+        Vec3 forward = Vec3.directionFromRotation(0, yaw).add(0, velocity.y, 0).normalize();
+        double alignment = Math.max(0, (forward.dot(delta.normalize()) + .5) / 1.5);
+        double momentum = velocity.horizontalDistance() + 1;
+        double limited = Math.min(40, momentum);
+        turn = (float) (turn * .8 + Mth.clamp(error, -50, 50) * .7 / limited / momentum);
+        yaw = Mth.wrapDegrees(yaw + turn * .1F);
+        double factor = 2 / (limited + 1);
+        velocity = velocity.add(Vec3.directionFromRotation(0, yaw).scale(.06 * (alignment * factor + 1 - factor)));
+        Vec3 displacement = velocity.scale(speed);
+        double drag = .8 + .15 * (velocity.normalize().dot(forward) + 1) / 2;
+        velocity = velocity.multiply(drag, .91, drag);
+        return new Step(yaw, displacement);
     }
 }

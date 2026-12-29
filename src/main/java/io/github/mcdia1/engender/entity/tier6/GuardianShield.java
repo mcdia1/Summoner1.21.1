@@ -31,6 +31,8 @@ final class GuardianShield {
         restartRecovery();
     }
 
+    void ignite() { respawnAt = 0; }
+
     boolean respawn(long now) {
         if (!broken() || now < respawnAt) return false;
         respawnAt = 0;
