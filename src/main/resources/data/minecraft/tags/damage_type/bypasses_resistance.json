@@ -3,6 +3,9 @@
   "values": [
     "ageofminecraft:void",
     "ageofminecraft:erasure",
+    "ageofminecraft:guardian_charge",
+    "ageofminecraft:guardian_fireball",
+    "ageofminecraft:guardian_energy",
     "ageofminecraft:guardian_void"
   ]
 }

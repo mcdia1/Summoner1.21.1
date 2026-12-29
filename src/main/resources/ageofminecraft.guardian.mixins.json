@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "io.github.mcdia1.engender.compat.draconicevolution.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["DraconicBodyMixin", "DraconicPhaseAccess", "DraconicVoidMixin"],
+  "mixins": ["DraconicBodyMixin", "DraconicPhaseAccess", "DraconicGuardianDamageMixin"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -4,6 +4,7 @@ import io.github.mcdia1.engender.dialogue.Dialogue;
 import io.github.mcdia1.engender.dialogue.Translations;
 import io.github.mcdia1.engender.entity.BeamHitbox;
 import io.github.mcdia1.engender.entity.base.MultipartBoss;
+import io.github.mcdia1.engender.entity.tier6.GuardianDamage;
 import io.github.mcdia1.engender.music.BossTheme;
 import io.github.mcdia1.engender.registry.EngenderRegistries;
 import java.util.ArrayDeque;
@@ -68,7 +69,7 @@ public final class EntityDarkness extends MultipartBoss implements BeamHitbox.Ha
     }
 
     @Override protected void actuallyHurt(DamageSource source, float amount) {
-        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || GuardianDamage.bypassesDefense(source)) {
             super.actuallyHurt(source, amount);
             return;
         }

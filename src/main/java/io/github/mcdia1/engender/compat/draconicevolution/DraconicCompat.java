@@ -55,8 +55,8 @@ public final class DraconicCompat {
         return loaded && DraconicIntegration.drainArmor(stack, amount);
     }
 
-    public static DamageSource melee(EntityChaosGuardian guardian) {
-        return loaded ? DraconicIntegration.melee(guardian) : guardian.damageSources().mobAttack(guardian);
+    public static boolean chaoticArmor(LivingEntity victim) {
+        return loaded && DraconicIntegration.chaoticArmor(victim);
     }
 
     public static boolean isDraconicEntity(LivingEntity target) {

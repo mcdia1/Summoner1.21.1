@@ -1,5 +1,7 @@
 package io.github.mcdia1.engender.entity.projectile;
 
+import java.util.function.BooleanSupplier;
+import java.util.function.DoubleConsumer;
 import net.minecraft.world.phys.Vec3;
 import static io.github.mcdia1.engender.entity.projectile.ChaosBolt.*;
 
@@ -37,9 +39,21 @@ final class GuardianProjectileRules {
     }
 
     static float damage(int type, float power, double distance) {
-        float base = power * (type == FIREBOMB || type == FIRE_CHASER ? 2 : 3);
+        if (type == CHAOS_CHASER) return 600;
+        if (type == MINI_CHAOS_CHASER) return 6;
+        float base = power * (type == ENERGY_CHASER ? 3 : 2);
         // A coincident victim would produce infinity, rejected by modern hurt() handlers.
         return Math.min(Float.MAX_VALUE, base / (float) (distance / power));
+    }
+
+    static boolean applyPulse(int type, float power, double distance, BooleanSupplier valid, DoubleConsumer hurt) {
+        if (!valid.getAsBoolean()) return false;
+        int hits = type == ENERGY_CHASER ? 2 : 1;
+        float amount = damage(type, power, distance) / hits;
+        // Freeze the total before knockback, but recheck eligibility after each damage event.
+        hurt.accept(amount);
+        if (hits == 2 && valid.getAsBoolean()) hurt.accept(amount);
+        return true;
     }
 
     static float blastDamage(double exposure) {

@@ -3,6 +3,7 @@ package io.github.mcdia1.engender.registry;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
+import io.github.mcdia1.engender.entity.tier6.GuardianDamage;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -111,7 +112,9 @@ public final class EngenderEffects {
         float amount = event.getAmount();
         if (amount <= 0 || !impact && amount <= 1.5F || target.getRandom().nextFloat() < .3F) return;
         int amp = amount > 10 ? 3 : amount > 6 ? 2 : amount > 4 ? 1 : 0;
-        if (impact) {
+        // Keep the existing blast bonus. Don't add a separate bonus to both energy halves
+        // or alter the fixed damage of chaos fragments. Bleeding itself is unchanged.
+        if (impact && (!GuardianDamage.isGuardianAttack(source) || source.is(DamageTypeTags.IS_EXPLOSION))) {
             amount += amount > 15 ? 3 : amount > 8 ? 2 : amount > 3 ? 1 : 0;
             event.setAmount(amount);
         }

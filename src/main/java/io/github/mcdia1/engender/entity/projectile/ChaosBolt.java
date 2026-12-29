@@ -148,12 +148,13 @@ public final class ChaosBolt extends Projectile {
                 if (hit != null || distance <= 1) teleport(world, caster, hit == null ? target : (LivingEntity) hit.getEntity());
             }
             case FIREBOMB, FIRE_CHASER -> {
-                blast(world, caster);
-                pulse(world, caster);
+                var source = GuardianDamage.ranged(caster, this, type);
+                blast(world, caster, source);
+                pulse(world, caster, source);
             }
             case ENERGY_CHASER, CHAOS_CHASER, MINI_CHAOS_CHASER -> {
                 particles(world);
-                pulse(world, caster);
+                pulse(world, caster, GuardianDamage.ranged(caster, this, type));
                 if (type == CHAOS_CHASER) split(world, caster);
             }
         }
@@ -191,9 +192,8 @@ public final class ChaosBolt extends Projectile {
     }
 
     // Strength-two blast, restricted to enemies. A world explosion would affect buildings and allies.
-    private void blast(ServerLevel world, EntityChaosGuardian caster) {
+    private void blast(ServerLevel world, EntityChaosGuardian caster, DamageSource source) {
         particles(world);
-        var source = damageSources().explosion(this, caster);
         for (LivingEntity victim : world.getEntitiesOfClass(LivingEntity.class, new AABB(position(), position()).inflate(4))) {
             double distance = distanceTo(victim);
             if (distance > 4 || !caster.validTarget(victim)) continue;
@@ -206,16 +206,15 @@ public final class ChaosBolt extends Projectile {
         }
     }
 
-    private void pulse(ServerLevel world, EntityChaosGuardian caster) {
+    private void pulse(ServerLevel world, EntityChaosGuardian caster, DamageSource source) {
         int type = shotType();
         boolean chaos = type == CHAOS_CHASER || type == MINI_CHAOS_CHASER;
-        DamageSource source = GuardianDamage.ranged(caster, this, type);
-        // This second pulse uses the entire cube, without line-of-sight or spherical clipping.
+        // The radial pulse uses the entire cube, without line-of-sight or spherical clipping.
         AABB area = new AABB(position(), position()).inflate(power);
         for (LivingEntity victim : world.getEntitiesOfClass(LivingEntity.class, area)) {
-            if (!caster.validTarget(victim)) continue;
-            victim.hurt(source, GuardianProjectileRules.damage(type, power, position().distanceTo(victim.position())));
-            if (chaos && victim instanceof Player player) {
+            boolean applied = GuardianProjectileRules.applyPulse(type, power, position().distanceTo(victim.position()),
+                    () -> caster.validTarget(victim), amount -> victim.hurt(source, (float) amount));
+            if (applied && chaos && victim instanceof Player player) {
                 for (var stack : player.getArmorSlots()) {
                     if (stack.isEmpty()) continue;
                     int amount = 30000 + random.nextInt(10000);
@@ -235,7 +234,7 @@ public final class ChaosBolt extends Projectile {
         if (tickCount > 5 && amount > 0 && (health -= amount) <= 0) {
             EntityChaosGuardian caster = caster();
             discard();
-            if (caster != null) blast(world, caster);
+            if (caster != null) blast(world, caster, damageSources().explosion(this, caster));
         }
         return true;
     }

@@ -2,14 +2,17 @@ package io.github.mcdia1.engender.compat.cataclysm.mixin;
 
 import io.github.mcdia1.engender.compat.cataclysm.LeviathanCompat;
 import io.github.mcdia1.engender.compat.cataclysm.LeviathanHooks;
+import io.github.mcdia1.engender.compat.cataclysm.LeviathanRiding;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -42,6 +45,12 @@ abstract class LeviathanBodyMixin implements LeviathanHooks {
                 if (!passenger.isAlive() || passenger.isSpectator()) passenger.stopRiding();
             } else if (boss.isAlliedTo(passenger)) passenger.stopRiding();
         }
+    }
+
+    // Apply the rider's axes after native look control and before travel rotates local input.
+    @ModifyVariable(method = "travel(Lnet/minecraft/world/phys/Vec3;)V", at = @At("HEAD"), argsOnly = true)
+    private Vec3 engender$pilotInput(Vec3 input) {
+        return LeviathanRiding.steer((Mob) (Object) this, input);
     }
 
     // Cataclysm normally puts every passenger in the jaws and releases them on

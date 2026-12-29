@@ -1,6 +1,7 @@
 package io.github.mcdia1.engender.entity.base;
 
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
+import io.github.mcdia1.engender.entity.tier6.GuardianDamage;
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.compat.cataclysm.LeviathanCompat;
 import com.mojang.logging.LogUtils;
@@ -517,7 +518,8 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
         Entity attacker = source.getEntity();
         if (attacker == this || source.is(DamageTypes.CRAMMING)) return false;
         if (source.is(DamageTypeTags.IS_EXPLOSION)
-                && (tickCount <= 20 || protection > 0 || isHero() || isNoAi() || ownerUnavailable)) return false;
+                && (tickCount <= 20 || protection > 0 || isNoAi() || ownerUnavailable
+                    || isHero() && !GuardianDamage.bypassesDefense(source))) return false;
         if (isHero() && (source.is(DamageTypes.WITHER) || source.is(DamageTypes.IN_FIRE)
                 || source.is(DamageTypes.ON_FIRE) || source.is(DamageTypes.LAVA) || source.is(DamageTypes.HOT_FLOOR)
                 || source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC))) return false;

@@ -1,5 +1,7 @@
 package io.github.mcdia1.engender.entity.projectile;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 import static io.github.mcdia1.engender.entity.projectile.ChaosBolt.*;
@@ -61,9 +63,31 @@ class GuardianProjectileRulesTest {
         assertEquals(20, damage(FIREBOMB, 10, 10));
         assertEquals(40, damage(FIRE_CHASER, 10, 5));
         assertEquals(15, damage(ENERGY_CHASER, 5, 5));
-        assertEquals(300, damage(CHAOS_CHASER, 10, 1));
-        assertEquals(75, damage(MINI_CHAOS_CHASER, 5, 1));
         assertEquals(20, damage(ENERGY_CHASER, 10, 15));
-        assertTrue(Float.isFinite(damage(CHAOS_CHASER, 10, 0)));
+        assertTrue(Float.isFinite(damage(ENERGY_CHASER, 10, 0)));
+    }
+
+    @Test void energySplitsTheOriginalTotalAndRechecksTargetsBetweenHits() {
+        var hits = new ArrayList<Double>();
+        applyPulse(ENERGY_CHASER, 5, 5, () -> true, hits::add);
+        assertEquals(List.of(7.5, 7.5), hits);
+        hits.clear();
+        applyPulse(ENERGY_CHASER, 10, 15, hits::isEmpty, hits::add);
+        assertEquals(List.of(10.0), hits);
+        for (int type : new int[]{FIREBOMB, FIRE_CHASER, ENERGY_CHASER, CHAOS_CHASER, MINI_CHAOS_CHASER}) {
+            applyPulse(type, 10, 1, () -> false, hits::add);
+        }
+        assertEquals(List.of(10.0), hits);
+    }
+
+    @Test void chaosPulsesDealOneFixedHitRegardlessOfDistanceAndPower() {
+        for (float power : new float[]{2.5F, 5, 10, 15}) {
+            for (double distance : new double[]{0, .5, power, power * 1.5}) {
+                var hits = new ArrayList<Double>();
+                applyPulse(CHAOS_CHASER, power, distance, () -> true, hits::add);
+                applyPulse(MINI_CHAOS_CHASER, power / 2, distance, () -> true, hits::add);
+                assertEquals(List.of(600.0, 6.0), hits);
+            }
+        }
     }
 }

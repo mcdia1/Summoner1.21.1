@@ -1,5 +1,7 @@
 # 友方混沌守卫的 1.7.10 攻击移植
 
+下表记录 indev.12 的移植基线。当前伤害见 [indev.14 伤害规则](GUARDIAN_DAMAGE.md)。
+
 [下载 0.8.5-indev.12](../dist/Engender_Mod-0.8.5-indev.12.jar) · [SHA-256](../dist/Engender_Mod-0.8.5-indev.12.jar.sha256) · [合成、融合与收回](GUARDIAN_AND_CARRIER.md)
 
 运行环境为 Minecraft 1.21.1、NeoForge 21.1.268 和 Java 21。客户端和服务端一起更新。使用提供的《混沌守卫_攻击_火球.zip》中的两个实体类作为行为依据，保留现有召唤物、命名、模型、动画、音效、音乐和血条。没有引入野生混沌岛、区块加载器或旧版客户端资源。

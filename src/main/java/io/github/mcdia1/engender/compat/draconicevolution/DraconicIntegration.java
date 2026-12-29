@@ -4,6 +4,7 @@ import com.brandon3055.brandonscore.api.TechLevel;
 import com.brandon3055.draconicevolution.DEConfig;
 import com.brandon3055.draconicevolution.entity.guardian.DraconicGuardianEntity;
 import com.brandon3055.draconicevolution.entity.guardian.control.PhaseType;
+import com.brandon3055.draconicevolution.init.DEContent;
 import com.brandon3055.draconicevolution.init.DEDamage;
 import com.brandon3055.draconicevolution.items.equipment.IModularArmor;
 import com.brandon3055.draconicevolution.items.equipment.IModularItem;
@@ -62,8 +63,9 @@ final class DraconicIntegration {
         return true;
     }
 
-    static DamageSource melee(EntityChaosGuardian guardian) {
-        return DEDamage.guardian(guardian.level(), guardian);
+    static boolean chaoticArmor(LivingEntity victim) {
+        // DE 3.1.4 uses a single modular chestpiece, including equipment manager slots.
+        return IModularArmor.getArmor(victim).is(DEContent.CHESTPIECE_CHAOTIC.get());
     }
 
     static int guardianShieldCapacity() { return Math.max(0, DEConfig.guardianShield); }

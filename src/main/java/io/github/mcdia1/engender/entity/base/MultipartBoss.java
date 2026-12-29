@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.entity.base;
 
+import io.github.mcdia1.engender.entity.tier6.GuardianDamage;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
@@ -87,6 +88,9 @@ public abstract class MultipartBoss extends FlyingBoss {
     }
 
     @Override public final boolean hurt(DamageSource source, float amount) {
+        // Guardian blasts and pulses already select the parent once per stage. A second stage
+        // is intentional even when the projectile and tick are the same. Part hits still deduplicate.
+        if (GuardianDamage.bypassesDefense(source)) return hurtParent(source, amount);
         return forward(bodySlot(), source, amount);
     }
 
@@ -103,7 +107,10 @@ public abstract class MultipartBoss extends FlyingBoss {
         // A piercing shot can construct a different damage source for each overlapping part.
         if (source.getDirectEntity() instanceof Projectile shot && !projectiles.add(shot)) return false;
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount);
-        float adjusted = partDamage(slot, source, amount);
+        return hurtParent(source, partDamage(slot, source, amount));
+    }
+
+    private boolean hurtParent(DamageSource source, float adjusted) {
         float before = getHealth();
         boolean taken = adjusted > 0 && super.hurt(source, adjusted);
         if (taken && isAlive()) afterPartHit(source, before - getHealth());

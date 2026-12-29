@@ -450,7 +450,8 @@ public final class EntityChaosGuardian extends DragonCompanion {
         if (attack.behaviour != Behaviour.CHARGING || hurtTime != 0) return;
         boolean hit = false;
         for (LivingEntity victim : world.getEntitiesOfClass(LivingEntity.class, parts[0].getBoundingBox().inflate(1), this::validTarget)) {
-            victim.hurt(DraconicCompat.melee(this), 50);
+            float amount = GuardianDamage.chargeAmount(DraconicCompat.chaoticArmor(victim));
+            victim.hurt(GuardianDamage.charge(this), amount);
             playSound(SoundEvents.GENERIC_EAT, 3, 1);
             world.sendParticles(ParticleTypes.EXPLOSION, victim.getX(), victim.getY(.5), victim.getZ(), 1, 0, 0, 0, 0);
             hit = true;

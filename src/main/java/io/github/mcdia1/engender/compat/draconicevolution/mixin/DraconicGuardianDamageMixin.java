@@ -9,17 +9,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Legacy absolute chaos damage bypasses both stages of DE module absorption. */
+/** Skip both DE shield passes only for the companion attacks that ignore defenses. */
 @Pseudo
 @Mixin(targets = "com.brandon3055.draconicevolution.handlers.ModularArmorEventHandler", remap = false)
-abstract class DraconicVoidMixin {
+abstract class DraconicGuardianDamageMixin {
     @Inject(method = "onEntityAttacked", at = @At("HEAD"), cancellable = true)
-    private static void engender$voidIncoming(LivingIncomingDamageEvent event, CallbackInfo ci) {
-        if (GuardianDamage.isVoid(event.getSource())) ci.cancel();
+    private static void engender$guardianIncoming(LivingIncomingDamageEvent event, CallbackInfo ci) {
+        if (GuardianDamage.bypassesDefense(event.getSource())) ci.cancel();
     }
 
     @Inject(method = "onEntityDamaged", at = @At("HEAD"), cancellable = true)
-    private static void engender$voidAfterArmor(LivingDamageEvent.Pre event, CallbackInfo ci) {
-        if (GuardianDamage.isVoid(event.getSource())) ci.cancel();
+    private static void engender$guardianAfterArmor(LivingDamageEvent.Pre event, CallbackInfo ci) {
+        if (GuardianDamage.bypassesDefense(event.getSource())) ci.cancel();
     }
 }

@@ -58,7 +58,7 @@ public final class FriendlyDamage {
                 attacker.hurt(attacker.damageSources().playerAttack(owner), 1);
             }
         }
-        if (!training && GuardianDamage.isVoid(event.getSource())) {
+        if (!training && GuardianDamage.bypassesDefense(event.getSource())) {
             event.addReductionModifier(DamageContainer.Reduction.ABSORPTION, (container, reduction) -> 0F);
             return;
         }
@@ -88,7 +88,7 @@ public final class FriendlyDamage {
     public static void guardianShield(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof EntityChaosGuardian guardian) || guardian.level().isClientSide()
                 || event.isCanceled() || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                || GuardianDamage.isVoid(event.getSource()) || guardian.trainingWith(event.getSource().getEntity())) return;
+                || GuardianDamage.bypassesDefense(event.getSource()) || guardian.trainingWith(event.getSource().getEntity())) return;
         float remaining = guardian.absorbHit(event.getSource(), event.getAmount());
         if (remaining <= 0) event.setCanceled(true);
         else event.setAmount(remaining);
@@ -103,7 +103,7 @@ public final class FriendlyDamage {
             if (event.getSource().getEntity() instanceof EntityFriendlyCreature partner && victim.trainingWith(partner)) {
                 event.setNewDamage(absorbed);
                 victim.train(partner, damage - absorbed);
-            } else if (damage > absorbed && !GuardianDamage.isVoid(event.getSource())) {
+            } else if (damage > absorbed && !GuardianDamage.bypassesDefense(event.getSource())) {
                 event.setNewDamage(absorbed + (damage - absorbed) / victim.getFittness());
                 victim.setEnergy(victim.getEnergy() - 0.1F);
             }

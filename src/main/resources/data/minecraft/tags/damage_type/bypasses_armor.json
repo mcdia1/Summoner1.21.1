@@ -4,7 +4,10 @@
     "ageofminecraft:void",
     "ageofminecraft:erasure",
     "ageofminecraft:bleed",
+    "ageofminecraft:guardian_charge",
+    "ageofminecraft:guardian_fireball",
+    "ageofminecraft:guardian_energy",
     "ageofminecraft:guardian_void",
-    "ageofminecraft:guardian_energy"
+    "ageofminecraft:guardian_mini_chaos"
   ]
 }
