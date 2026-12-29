@@ -33,3 +33,13 @@ side="BOTH"
 
 [[mixins]]
 config="ageofminecraft.guardian.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId="cataclysm"
+type="optional"
+versionRange="[3.33]"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="ageofminecraft.leviathan.mixins.json"

@@ -2,6 +2,7 @@ package io.github.mcdia1.engender.item;
 
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
+import io.github.mcdia1.engender.compat.cataclysm.LeviathanCompat;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.combat.FriendlyDamage;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
@@ -67,10 +68,16 @@ public final class SummonItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (form.equals("chaosguardian") && !DraconicCompat.loaded()) return InteractionResult.FAIL;
+        if (form.equals("the_leviathan") && !LeviathanCompat.available()) return InteractionResult.FAIL;
         BlockPos pos = placement(context);
         if (pos == null) return InteractionResult.FAIL;
         if (!(context.getLevel() instanceof ServerLevel world)) return InteractionResult.SUCCESS;
         Player player = context.getPlayer();
+        if (form.equals("the_leviathan")) {
+            if (!LeviathanCompat.summon(world, pos, player)) return InteractionResult.FAIL;
+            context.getItemInHand().consume(1, player);
+            return InteractionResult.CONSUME;
+        }
         if (form.equals("chaosguardian")) {
             pos = pos.above(8);
             if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || !world.mayInteract(player, pos)

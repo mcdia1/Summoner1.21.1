@@ -1,5 +1,6 @@
 package io.github.mcdia1.engender.event;
 
+import io.github.mcdia1.engender.compat.cataclysm.LeviathanHooks;
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.config.EngenderConfig;
@@ -71,7 +72,7 @@ public final class WorldEvents {
                 dropped.setInvulnerable(true);
         }
         if (!(entity instanceof Mob mob) || mob instanceof EntityFriendlyCreature || mob instanceof StormPart
-                || !TARGETS.add(mob)) return;
+                || mob instanceof LeviathanHooks || !TARGETS.add(mob)) return;
         if (mob instanceof Monster monster) {
             monster.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(monster,
                     EntityFriendlyCreature.class, 0, false, false, target -> target.isAlive() && !monster.isAlliedTo(target)));

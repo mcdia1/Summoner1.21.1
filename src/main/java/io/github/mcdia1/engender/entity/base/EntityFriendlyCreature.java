@@ -2,6 +2,7 @@ package io.github.mcdia1.engender.entity.base;
 
 import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
+import io.github.mcdia1.engender.compat.cataclysm.LeviathanCompat;
 import com.mojang.logging.LogUtils;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.combat.EngenderCombat;
@@ -397,6 +398,7 @@ public abstract class EntityFriendlyCreature extends PathfinderMob implements Ow
     @Override
     public boolean isAlliedTo(Entity other) {
         if (other instanceof StormPart part) return part.parent() == null || isAlliedTo(part.parent());
+        if (LeviathanCompat.bound(other)) return LeviathanCompat.alliedTo(this, other);
         if (other == this || !(other instanceof LivingEntity living) || isOwner(living)) return true;
         if (super.isAlliedTo(other)) return true;
         if (other instanceof EntityFriendlyCreature ally) {

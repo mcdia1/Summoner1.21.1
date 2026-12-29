@@ -1,6 +1,7 @@
 package io.github.mcdia1.engender.registry;
 
 import io.github.mcdia1.engender.compat.draconicevolution.DraconicCompat;
+import io.github.mcdia1.engender.compat.cataclysm.LeviathanCompat;
 import io.github.mcdia1.engender.item.CarrierItem;
 import io.github.mcdia1.engender.item.CleaverItem;
 import io.github.mcdia1.engender.item.FusionItem;
@@ -56,6 +57,7 @@ public final class EngenderItems {
                     output.accept(EngenderBlocks.GUARD.get());
                     ENTRIES.forEach((id, item) -> {
                         if (!DraconicCompat.loaded() && (id.equals("fusionchaosguardian") || id.equals("chaosguardian"))) return;
+                        if (id.equals("the_leviathan") && !LeviathanCompat.available()) return;
                         if (item.get() instanceof OrderItem order && order.ranked()) {
                             for (int rank = 0; rank <= 4; rank++) output.accept(OrderItem.rankedStack(order, rank));
                         } else if (item.get() instanceof ManaCollector collector) {
@@ -115,6 +117,7 @@ public final class EngenderItems {
         add("abomniablesnowman", () -> new SummonItem("abomniablesnowmanhelpful", "abomniablesnowman", 300, 12000));
         add("elderguardian", () -> new SummonItem("elderguardianhelpful", "elderguardian", 60, 10000));
         add("chaosguardian", () -> new SummonItem("chaosguardianhelpful", "chaosguardian", 1200, 360000));
+        add("the_leviathan", () -> new SummonItem("the_leviathan", "the_leviathan", 0, 0));
         add("enderdragon", () -> new SummonItem("enderdragonhelpful", "enderdragon", 720, 360000));
         add("eversource", () -> new SummonItem("eversourcehelpful", "eversource", 240, 12000));
         add("evoker", () -> new SummonItem("evokerhelpful", "evoker", 300, 12000));
