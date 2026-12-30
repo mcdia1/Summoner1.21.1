@@ -39,6 +39,15 @@ final class GuardianShield {
         return true;
     }
 
+    // DE already absorbed and capped this hit. Do not subtract health overflow a second time.
+    float apply(GuardianBody.Hit hit) {
+        if (hit.remainingShield() < power) {
+            power = Math.max(0, hit.remainingShield());
+            restartRecovery();
+        }
+        return hit.healthDamage();
+    }
+
     float absorb(float incoming) {
         if (incoming <= 0 || !Float.isFinite(incoming) || power <= 0) return incoming;
         float absorbed = Math.min(incoming, power);

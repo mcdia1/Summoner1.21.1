@@ -62,6 +62,8 @@ public final class FriendlyDamage {
             event.addReductionModifier(DamageContainer.Reduction.ABSORPTION, (container, reduction) -> 0F);
             return;
         }
+        // Native guardian hits use the same incoming amount on all difficulties.
+        if (!training && victim instanceof EntityChaosGuardian guardian && guardian.body() != null) return;
         float amount = event.getAmount();
         if (!training && source instanceof LivingEntity living && living.isBaby()) amount *= 2;
         if (victim instanceof EntityFriendlyCreature friendly) {
@@ -87,8 +89,11 @@ public final class FriendlyDamage {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void guardianShield(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof EntityChaosGuardian guardian) || guardian.level().isClientSide()
-                || event.isCanceled() || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                || GuardianDamage.bypassesDefense(event.getSource()) || guardian.trainingWith(event.getSource().getEntity())) return;
+                || event.isCanceled() || guardian.trainingWith(event.getSource().getEntity())
+                || event.getSource().is(DamageTypes.GENERIC_KILL)) return;
+        // Resolve even armor-piercing hits through the active crystal and DE's source filter.
+        if (guardian.body() == null && (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                || GuardianDamage.bypassesDefense(event.getSource()))) return;
         float remaining = guardian.absorbHit(event.getSource(), event.getAmount());
         if (remaining <= 0) event.setCanceled(true);
         else event.setAmount(remaining);
@@ -103,7 +108,8 @@ public final class FriendlyDamage {
             if (event.getSource().getEntity() instanceof EntityFriendlyCreature partner && victim.trainingWith(partner)) {
                 event.setNewDamage(absorbed);
                 victim.train(partner, damage - absorbed);
-            } else if (damage > absorbed && !GuardianDamage.bypassesDefense(event.getSource())) {
+            } else if (damage > absorbed && !GuardianDamage.bypassesDefense(event.getSource())
+                    && !(victim instanceof EntityChaosGuardian guardian && guardian.body() != null)) {
                 event.setNewDamage(absorbed + (damage - absorbed) / victim.getFittness());
                 victim.setEnergy(victim.getEnergy() - 0.1F);
             }

@@ -3,6 +3,7 @@ package io.github.mcdia1.engender.registry;
 import io.github.mcdia1.engender.EngenderMod;
 import io.github.mcdia1.engender.config.EngenderConfig;
 import io.github.mcdia1.engender.entity.base.EntityFriendlyCreature;
+import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.tier6.GuardianDamage;
 import java.util.Set;
 import net.minecraft.core.Holder;
@@ -105,6 +106,7 @@ public final class EngenderEffects {
         LivingEntity target = event.getEntity();
         DamageSource source = event.getSource();
         if (target.level().isClientSide() || !EngenderConfig.BLEEDING.get() || immune(target)
+                || target instanceof EntityChaosGuardian guardian && guardian.body() != null
                 || source.is(BLEED) || source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypes.MAGIC)
                 || source.is(DamageTypes.INDIRECT_MAGIC) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 || target instanceof EntityFriendlyCreature mob && mob.trainingWith(source.getEntity())) return;

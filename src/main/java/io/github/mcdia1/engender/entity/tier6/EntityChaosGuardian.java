@@ -203,6 +203,7 @@ public final class EntityChaosGuardian extends DragonCompanion {
             initialized = true;
             syncShield();
         }
+        if (level() instanceof ServerLevel world) followCrystal(world);
     }
 
     public float shieldPower() { return entityData.get(SHIELD); }
@@ -210,6 +211,20 @@ public final class EntityChaosGuardian extends DragonCompanion {
     public float shieldRatio() { return shieldCapacity() <= 0 ? 0 : shieldPower() / shieldCapacity(); }
 
     public float absorbHit(DamageSource source, float amount) {
+        if (body != null) {
+            if (source.getEntity() == this || isDeadOrDying() || !Float.isFinite(amount) || amount <= 0) return 0;
+            float before = shield.power();
+            boolean protectedByCrystal = crystal != null && ownsCrystal(crystal);
+            float overflow = shield.apply(body.defend(hitSlot(), source, amount, before, protectedByCrystal));
+            if (before != shield.power()) {
+                playSound(SoundEvents.SHIELD_BLOCK, 1, .65F);
+                syncShield();
+                DraconicCompat.syncBar(bar, this, protectedByCrystal);
+                if (overflow <= 0) reactToHit(source);
+            }
+            return overflow;
+        }
+        // A save loaded without DE has no breakable crystal and keeps the standalone shield.
         float remainder = shield.absorb(amount);
         syncShield();
         if (remainder < amount) playSound(SoundEvents.SHIELD_BLOCK, 1, .65F);

@@ -5,6 +5,36 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GuardianShieldTest {
+    @Test void nativeImmunityPreservesRecoveryProgress() {
+        GuardianShield shield = new GuardianShield();
+        shield.restore(2400, 0);
+        for (int i = 0; i < 1200; i++) {
+            shield.recover(true, 0);
+            assertEquals(0, shield.apply(new GuardianBody.Hit(shield.power(), 0)));
+        }
+        assertEquals(1200, shield.power());
+        for (int i = 0; i < 1200; i++) shield.recover(true, 0);
+        assertEquals(2400, shield.power());
+    }
+
+    @Test void nativeShieldCanBreakWithNoAcceptedHealthHit() {
+        GuardianShield shield = new GuardianShield();
+        shield.restore(1000, 625);
+        assertEquals(0, shield.apply(new GuardianBody.Hit(125, 0)));
+        assertEquals(125, shield.power());
+        assertEquals(0, shield.apply(new GuardianBody.Hit(0, 0)));
+        assertEquals(0, shield.power());
+        assertEquals(0, shield.apply(new GuardianBody.Hit(0, 0)));
+    }
+
+    @Test void nativeOverflowIsAlreadyReducedForThePart() {
+        GuardianShield shield = new GuardianShield();
+        shield.restore(1000, 400);
+        assertEquals(26, shield.apply(new GuardianBody.Hit(0, 26)));
+        assertEquals(0, shield.power());
+        assertEquals(100, shield.apply(new GuardianBody.Hit(0, 100)));
+    }
+
     @Test void onlyOverflowReachesHealth() {
         GuardianShield shield = new GuardianShield();
         shield.restore(100, 75);

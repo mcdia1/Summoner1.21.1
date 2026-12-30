@@ -26,6 +26,10 @@ public abstract class MultipartBoss extends FlyingBoss {
     private final Set<DamageSource> contacts = Collections.newSetFromMap(new IdentityHashMap<>());
     private final Set<Projectile> projectiles = Collections.newSetFromMap(new IdentityHashMap<>());
     private long contactTick = Long.MIN_VALUE;
+    private int hitSlot = -1;
+
+    /** The part for this synchronous damage event, including nested hits. */
+    protected final int hitSlot() { return hitSlot < 0 ? bodySlot() : hitSlot; }
 
     protected MultipartBoss(EntityType<? extends MultipartBoss> type, Level world, int xp, double speed, float... sizes) {
         super(type, world, xp, speed);
@@ -90,7 +94,7 @@ public abstract class MultipartBoss extends FlyingBoss {
     @Override public final boolean hurt(DamageSource source, float amount) {
         // Guardian blasts and pulses already select the parent once per stage. A second stage
         // is intentional even when the projectile and tick are the same. Part hits still deduplicate.
-        if (GuardianDamage.bypassesDefense(source)) return hurtParent(source, amount);
+        if (GuardianDamage.bypassesDefense(source)) return hurtParent(bodySlot(), source, amount);
         return forward(bodySlot(), source, amount);
     }
 
@@ -106,15 +110,25 @@ public abstract class MultipartBoss extends FlyingBoss {
         if (!contacts.add(source)) return false;
         // A piercing shot can construct a different damage source for each overlapping part.
         if (source.getDirectEntity() instanceof Projectile shot && !projectiles.add(shot)) return false;
-        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount);
-        return hurtParent(source, partDamage(slot, source, amount));
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return hurtAtSlot(slot, source, amount);
+        return hurtParent(slot, source, partDamage(slot, source, amount));
     }
 
-    private boolean hurtParent(DamageSource source, float adjusted) {
+    private boolean hurtParent(int slot, DamageSource source, float adjusted) {
         float before = getHealth();
-        boolean taken = adjusted > 0 && super.hurt(source, adjusted);
+        boolean taken = adjusted > 0 && hurtAtSlot(slot, source, adjusted);
         if (taken && isAlive()) afterPartHit(source, before - getHealth());
         return taken;
+    }
+
+    private boolean hurtAtSlot(int slot, DamageSource source, float amount) {
+        int outerSlot = hitSlot;
+        hitSlot = slot;
+        try {
+            return super.hurt(source, amount);
+        } finally {
+            hitSlot = outerSlot;
+        }
     }
 
     protected abstract void afterPartHit(DamageSource source, float lost);

@@ -2,6 +2,7 @@ package io.github.mcdia1.engender.compat.draconicevolution;
 
 import com.brandon3055.draconicevolution.DEConfig;
 import com.brandon3055.draconicevolution.entity.guardian.DraconicGuardianEntity;
+import com.brandon3055.draconicevolution.entity.guardian.GuardianFightManager;
 import com.brandon3055.draconicevolution.entity.guardian.control.ChargeUpPhase;
 import com.brandon3055.draconicevolution.entity.guardian.control.IPhase;
 import com.brandon3055.draconicevolution.entity.guardian.control.Phase;
@@ -12,20 +13,57 @@ import io.github.mcdia1.engender.entity.tier6.EntityChaosGuardian;
 import io.github.mcdia1.engender.entity.tier6.GuardianBody;
 import io.github.mcdia1.engender.entity.tier6.GuardianPhase;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Runs DE's aiStep, including wing cycle, latency trail and all eight part transforms.
- * Never added to a level, assigned a fight, saved, or used as a damage source. */
+ * Never spawned, saved or registered with a world or an island fight. */
 final class DraconicGuardianBody extends DraconicGuardianEntity implements GuardianBody {
     private final EntityChaosGuardian host;
     private final Flight flight = new Flight();
     private final Charge charge = new Charge();
+    private CompanionFight defense;
+    private float healthDamage;
+
+    // Attached only during a hit. DE's own onGuardianAttacked reads this count.
+    // Never register, tick, scan for crystals, update a second bar or load island chunks.
+    private static final class CompanionFight extends GuardianFightManager {
+        private boolean crystalAlive;
+
+        @Override public int getNumAliveCrystals() { return crystalAlive ? 1 : 0; }
+        @Override public void guardianUpdate(DraconicGuardianEntity guardian) {}
+    }
 
     DraconicGuardianBody(EntityChaosGuardian host) {
         super(DEContent.ENTITY_DRACONIC_GUARDIAN.get(), host.level());
         this.host = host;
+    }
+
+    @Override public Hit defend(int slot, DamageSource source, float amount, float shield, boolean crystalAlive) {
+        if (defense == null) defense = new CompanionFight();
+        defense.crystalAlive = crystalAlive;
+        healthDamage = 0;
+        // step() scales the visual shield to the DE config. Damage always uses actual points.
+        float displayPower = getShieldPower();
+        setFightManager(defense);
+        try {
+            setShieldPower(shield);
+            super.attackEntityPartFrom(getDragonParts()[slot], source, amount);
+            // DE can consume the last shield point and still return false (no health overflow).
+            return new Hit(getShieldPower(), healthDamage);
+        } finally {
+            setFightManager(null);
+            setShieldPower(displayPower);
+        }
+    }
+
+    // DE calls this only for permitted health damage after applying its caps and part multiplier.
+    // The host already has a live NeoForge damage event. Never hurt the untracked body.
+    @Override protected boolean attackDragonFrom(DamageSource source, float amount) {
+        healthDamage = amount;
+        return true;
     }
 
     // The untracked body poses the parts. Only the parent integrates legacy flight.
